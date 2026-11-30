@@ -4,7 +4,7 @@
 
 An LLM multi-agent autonomous penetration-testing system (Go backend + Next.js frontend)
 
-English · [한국어](README.ko.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [Español](README.es.md)
+English · [한국어](README.ko.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md)
 
 </div>
 
@@ -17,11 +17,11 @@ English · [한국어](README.ko.md) · [简体中文](README.zh-Hans.md) · [�
 ## Language
 
 English is the default. Select English, Korean, Simplified Chinese (`zh-Hans`), Traditional Chinese
-(`zh-Hant`), Japanese (`ja`) or Spanish (`es`) in the interface.
+(`zh-Hant`), Japanese (`ja`), Spanish (`es`) or Brazilian Portuguese (`pt-BR`) in the interface.
 Bare `zh`, `zh-CN` and `zh-SG` resolve to Simplified Chinese; explicit Hans tags keep their script even
 with a Traditional region. `zh-TW`, `zh-HK` and `zh-MO` select Traditional Chinese;
 explicit Hant tags keep their script even with a Simplified region. Japanese and Spanish regional
-tags resolve to `ja` and `es`. Unsupported languages fall through to the next preference. See the
+tags resolve to `ja` and `es`. Portuguese tags, including `pt` and `pt-PT`, resolve to `pt-BR`. Unsupported languages fall through to the next preference. See the
 [contributor locale guide](web/src/i18n/README.md). The server's durable default is
 `language` in system settings; `SCOPEWEAVER_LANGUAGE` supplies the environment
 fallback. Operating-system `LANG` does not select the application language.

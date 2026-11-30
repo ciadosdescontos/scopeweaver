@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/cskwork/scopeweaver/locale"
 	actool "github.com/Autumn-27/norma/tool"
+	"github.com/cskwork/scopeweaver/locale"
 )
 
 // Upgrades of the built-in planner/worker templates must keep recognizing the exact
@@ -19,6 +19,8 @@ import (
 // and stops receiving the corrected guidance, silently becoming "custom" text.
 // Fixtures: agent/testdata/legacy_stock_prompts.json (captured read-only from the
 // authoritative baseline refs; source revision recorded inside).
+
+var legacyStockLanguages = []locale.Lang{locale.En, locale.Ko, locale.ZhHans, locale.ZhHant, locale.Ja, locale.Es}
 
 func loadLegacyStockPrompts(t *testing.T) map[string]map[string]string {
 	t.Helper()
@@ -33,7 +35,7 @@ func loadLegacyStockPrompts(t *testing.T) map[string]map[string]string {
 	if err := json.Unmarshal(raw, &fixture); err != nil {
 		t.Fatal(err)
 	}
-	for _, lang := range locale.Languages() {
+	for _, lang := range legacyStockLanguages {
 		if fixture.Planner[string(lang)] == "" || fixture.Worker[string(lang)] == "" {
 			t.Fatalf("missing prior planner/worker stock fixture for %s", lang)
 		}
@@ -108,7 +110,7 @@ func TestPriorStockPromptRendersEveryShippedLanguage(t *testing.T) {
 		if key == "worker" {
 			vars = WorkerVars{ProxyAddr: "http://127.0.0.1:1", WorkerName: "fixture-worker", DataDir: "proof-data", Now: "fixed fixture time"}
 		}
-		for _, sourceLang := range locale.Languages() {
+		for _, sourceLang := range legacyStockLanguages {
 			body := bodies[key][string(sourceLang)]
 			if _, err := renderTmpl(body, vars); err != nil {
 				t.Fatalf("%s/%s prior fixture cannot render with its role variables: %v", key, sourceLang, err)
@@ -165,7 +167,7 @@ func loadLegacyAddIntentSchemas(t *testing.T) map[string]struct {
 	if err := json.Unmarshal(raw, &fixture); err != nil {
 		t.Fatal(err)
 	}
-	for _, lang := range locale.Languages() {
+	for _, lang := range legacyStockLanguages {
 		if fixture.AddIntent[string(lang)].InputSchema == nil {
 			t.Fatalf("missing prior add_intent stock fixture for %s", lang)
 		}

@@ -1,6 +1,6 @@
 # Documentación
 
-[English](../README.md) · [한국어](../ko/README.md) · [简体中文](../zh-Hans/README.md) · [繁體中文](../zh-Hant/README.md) · [日本語](../ja/README.md) · Español
+[English](../README.md) · [한국어](../ko/README.md) · [简体中文](../zh-Hans/README.md) · [繁體中文](../zh-Hant/README.md) · [日本語](../ja/README.md) · Español · [Português (Brasil)](../pt-BR/README.md)
 
 - [Configuración y operación](../../README.es.md)
 - [Procedencia y modificaciones](PROVENANCE.md)

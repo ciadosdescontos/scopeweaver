@@ -31,7 +31,7 @@ func localizedMessage(lang locale.Lang) Message {
 }
 
 func TestNotificationRenderLanguagesPreserveRawContent(t *testing.T) {
-	for _, lang := range []locale.Lang{locale.En, locale.Ko} {
+	for _, lang := range []locale.Lang{locale.En, locale.Ko, locale.PtBR} {
 		t.Run(string(lang), func(t *testing.T) {
 			m := localizedMessage(lang)
 			md, kept := markdownBody(m, 0)
@@ -59,6 +59,9 @@ func TestNotificationRenderLanguagesPreserveRawContent(t *testing.T) {
 				expected := "Status change"
 				if lang == locale.Ko {
 					expected = "상태 변경"
+				}
+				if lang == locale.PtBR {
+					expected = "Alteração de status"
 				}
 				if !strings.Contains(body, expected) {
 					t.Errorf("%s/%s missing localized status label: %s", lang, name, body)

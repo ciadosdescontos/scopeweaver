@@ -4,7 +4,7 @@
 - [LLM 제공자 템플릿](llm-providers.md)
 - [Claude Code·Codex·Pi 어댑터](agent-adapter.md)
 
-[English](../README.md) · 한국어 · [简体中文](../zh-Hans/README.md) · [繁體中文](../zh-Hant/README.md) · [日本語](../ja/README.md) · [Español](../es/README.md)
+[English](../README.md) · 한국어 · [简体中文](../zh-Hans/README.md) · [繁體中文](../zh-Hant/README.md) · [日本語](../ja/README.md) · [Español](../es/README.md) · [Português (Brasil)](../pt-BR/README.md)
 
 - [설치와 운영](../../README.ko.md)
 - [출처와 변경 사항](PROVENANCE.md)

@@ -9,6 +9,7 @@ func init() {
 			ZhHant: "%w：永久刪除前必須停止正在執行的意圖 %d",
 			Ja:     "%w：完全削除する前に実行中のインテント %d を停止してください",
 			Es:     "%w: debe detener la intención %d en ejecución antes de la eliminación permanente",
+			PtBR:   "%w: interrompa a intenção %d em execução antes da exclusão definitiva",
 		},
 	})
 }

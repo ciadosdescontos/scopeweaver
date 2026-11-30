@@ -1,6 +1,6 @@
 # Presentación ScopeWeaver — DESIGN.md
 
-[English](../../DESIGN.md) · [한국어](../ko/DESIGN.md) · [简体中文](../zh-Hans/DESIGN.md) · [繁體中文](../zh-Hant/DESIGN.md) · [日本語](../ja/DESIGN.md) · Español
+[English](../../DESIGN.md) · [한국어](../ko/DESIGN.md) · [简体中文](../zh-Hans/DESIGN.md) · [繁體中文](../zh-Hant/DESIGN.md) · [日本語](../ja/DESIGN.md) · Español · [Português (Brasil)](../pt-BR/DESIGN.md)
 
 <!-- impeccable:design-schema 1 -->
 

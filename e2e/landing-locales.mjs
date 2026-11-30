@@ -11,7 +11,7 @@ const landing = path.join(root, "landing");
 const locales = JSON.parse(fs.readFileSync(path.join(root, "locale/definitions.json"))).locales;
 const out = path.resolve(process.env.E2E_OUT || path.join(root, "e2e/e2e-results"), "landing-locales");
 fs.mkdirSync(out, { recursive: true });
-const copied = { en: "Copied", ko: "복사됨", "zh-Hans": "已复制", "zh-Hant": "已複製", ja: "コピーしました", es: "Copiado" };
+const copied = { en: "Copied", ko: "복사됨", "zh-Hans": "已复制", "zh-Hant": "已複製", ja: "コピーしました", es: "Copiado", "pt-BR": "Copiado" };
 const contentTypes = {
   ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript",
   ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".woff2": "font/woff2",
@@ -39,7 +39,7 @@ try {
   await new Promise((resolve, reject) => { server.once("error", reject); server.listen(0, "127.0.0.1", resolve); });
   const base = `http://127.0.0.1:${server.address().port}${mount}`;
   browser = await chromium.launch();
-  for (const [index, { id }] of locales.entries()) for (const width of [1440, 390]) {
+  for (const [index, { id }] of locales.entries()) for (const width of id === "pt-BR" ? [1440, 390, 320] : [1440, 390]) {
     const context = await browser.newContext({ viewport: { width, height: 900 } });
     await context.addInitScript(() => Object.defineProperty(navigator, "clipboard", {
       configurable: true, value: { writeText: async text => { window.__copiedText = text; } },

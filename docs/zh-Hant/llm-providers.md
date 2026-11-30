@@ -1,4 +1,4 @@
-[English](../llm-providers.md) · [한국어](../ko/llm-providers.md) · [简体中文](../zh-Hans/llm-providers.md) · 繁體中文 · [日本語](../ja/llm-providers.md) · [Español](../es/llm-providers.md)
+[English](../llm-providers.md) · [한국어](../ko/llm-providers.md) · [简体中文](../zh-Hans/llm-providers.md) · 繁體中文 · [日本語](../ja/llm-providers.md) · [Español](../es/llm-providers.md) · [Português (Brasil)](../pt-BR/llm-providers.md)
 
 <a id="llm-provider-templates"></a>
 

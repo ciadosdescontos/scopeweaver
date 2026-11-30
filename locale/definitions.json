@@ -61,6 +61,15 @@
         "es-MX",
         "es-419"
       ]
+    },
+    {
+      "id": "pt-BR",
+      "nativeName": "Português (Brasil)",
+      "intlLocale": "pt-BR",
+      "aliases": [
+        "pt",
+        "pt-BR"
+      ]
     }
   ]
 }

@@ -11,7 +11,8 @@
     "zh-Hans": { copy: "复制", copied: "已复制", copyFail: "请手动选择", menu: "菜单" },
     "zh-Hant": { copy: "複製", copied: "已複製", copyFail: "請手動選取", menu: "選單" },
     ja: { copy: "コピー", copied: "コピーしました", copyFail: "手動で選択してください", menu: "メニュー" },
-    es: { copy: "Copiar", copied: "Copiado", copyFail: "Selecciona manualmente", menu: "Menú" }
+    es: { copy: "Copiar", copied: "Copiado", copyFail: "Selecciona manualmente", menu: "Menú" },
+    "pt-BR": { copy: "Copiar", copied: "Copiado", copyFail: "Selecione manualmente", menu: "Menu" }
   };
   const T = translations[document.documentElement.lang] || translations.en;
 

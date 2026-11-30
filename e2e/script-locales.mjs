@@ -21,7 +21,7 @@ const run = (shell, command, overrides = {}, options = {}) => spawnSync(shell, [
 });
 const success = result => assert.equal(result.status, 0, result.stderr || result.stdout);
 const quoted = String.raw`(?:'(?:[^']*)'|"(?:\\.|[^"\\])*")`;
-const calls = new RegExp(String.raw`\bmsg\s+(${quoted}(?:\s+${quoted}){5})`, 'g');
+const calls = new RegExp(String.raw`\bmsg\s+(${quoted}(?:\s+${quoted}){${languages.length - 1}})`, 'g');
 let messageCount = 0;
 
 for (const name of scripts) {
@@ -48,16 +48,16 @@ for (const name of scripts) {
   }
   const matches = [...source.matchAll(calls)];
   const callStarts = [...source.matchAll(/\$\(msg\s/g)];
-  assert.equal(matches.length, callStarts.length, `${name}: every message needs six arguments`);
+  assert.equal(matches.length, callStarts.length, `${name}: every message needs ${languages.length} arguments`);
   assert.ok(matches.length > 0, `${name}: no message calls found`);
   for (const match of matches) {
     const args = match[1].match(new RegExp(quoted, 'g'));
-    assert.equal(args.length, 6);
+    assert.equal(args.length, languages.length);
     const variables = value => [...value.matchAll(/\$(?:\{[^}]+\}|[A-Za-z_][A-Za-z_0-9]*|[1-9*])/g)].map(m => m[0].replace(/[{}]/g, '')).sort();
     const placeholders = variables(args[0]);
     for (const arg of args) assert.deepEqual(variables(arg), placeholders, `${name}: ${args[0]}`);
     // Spanish uses the same word "Error"; identical wording here is intentional.
-    for (let i = 2; i < 6; i++) if (!(i === 5 && args[0].slice(1, -1) === 'Error: $*')) assert.notEqual(args[i].slice(1, -1), args[0].slice(1, -1), `${name}: English fallback`);
+    for (let i = 2; i < languages.length; i++) if (!(languages[i].id === 'es' && args[0].slice(1, -1) === 'Error: $*')) assert.notEqual(args[i].slice(1, -1), args[0].slice(1, -1), `${name}: English fallback`);
     // Exercise actual interpolation with harmless fixture values and no application commands.
     for (const language of languages) {
       const values = Object.fromEntries(['BIN','binary','before','after','archive','target','goos','goarch','SCOPEWEAVER_BUILD_VERSION','output','checksum_file','SCOPEWEAVER_PACKAGE_DIR','code','delay','MODE','cfg','CONTAINER','DUSER','DNAME','EXEC_KIND'].map(key => [key, `fixture_${key}`]));
@@ -68,7 +68,7 @@ for (const name of scripts) {
     messageCount++;
   }
 }
-console.log(`PASS: six script helpers, matching vectors/aliases/precedence, ${messageCount} six-language messages and unchanged interpolation`);
+console.log(`PASS: six script helpers, matching vectors/aliases/precedence, ${messageCount} messages in ${languages.length} languages and unchanged interpolation`);
 
 const fixture = mkdtempSync(join(tmpdir(), 'scopeweaver-script-locales-'));
 const executable = (name, body) => writeFileSync(join(fixture, name), body, { mode: 0o755 });
@@ -92,9 +92,15 @@ try {
     const missing = execute('start.sh', [], '', language.id);
     assert.equal(missing.status, 1, missing.stderr);
     assert.ok(missing.stderr.includes('./scopeweaver'));
+    if (language.id === 'pt-BR') assert.match(missing.stderr, /Executável não encontrado: \.\/scopeweaver/);
     executable('scopeweaver', `#!/bin/sh\nn=0\n[ ! -f "$FIXTURE/count" ] || n=$(cat "$FIXTURE/count")\nn=$((n+1))\nprintf '%s' "$n" > "$FIXTURE/count"\nprintf '%s\\n' "$@" > "$FIXTURE/argv"\ncase "$n" in 1|10) exit 75 ;; 2|3|4|5|6|7|8|9|11) exit 7 ;; *) exit 0 ;; esac\n`);
     const result = execute('start.sh', ['argument with spaces', '--literal=*'], '', language.id);
     success(result);
+    if (language.id === 'pt-BR') {
+      assert.match(result.stdout, /Reinício solicitado\. Aplicando a atualização…/);
+      assert.match(result.stdout, /Encerrado normalmente/);
+      assert.match(result.stderr, /Encerrado com o código 7\. Reiniciando em 1 s/);
+    }
     assert.equal(contents('count'), '12');
     assert.equal(contents('sleeps'), expectedSleeps);
     assert.equal(contents('argv'), 'argument with spaces\n--literal=*\n');
@@ -135,7 +141,7 @@ try {
     success(buildHelp);
     for (const token of ['--target OS/ARCH', '--release', '--upx', '--no-compress', 'SCOPEWEAVER_TARGETS=linux/amd64,windows/amd64 ./build.sh --release']) assert.ok(buildHelp.stdout.includes(token));
   }
-  console.log('PASS: all-six supervisor exits/restarts/capped backoff/argument forwarding; stubbed reset confirmation/cancellation/password safety; update default/config preservation and help');
+  console.log('PASS: supervisor exits/restarts/capped backoff/argument forwarding in all shipped locales; stubbed reset confirmation/cancellation/password safety; update default/config preservation and help');
 
   clean('ready', 'forwarded');
   executable('scopeweaver', `#!/bin/sh\ntrap 'printf forwarded > "$FIXTURE/forwarded"; exit 0' TERM\nprintf ready > "$FIXTURE/ready"\nwhile :; do /bin/sleep 0.05; done\n`);
@@ -162,7 +168,7 @@ try {
     for (const language of languages.filter(l => l.id !== 'en')) assert.ok(block.includes(`"${language.id}"`), `${name}: Windows ${language.id}`);
   }
   for (const line of ['"%BIN%" %*', 'set "code=!ERRORLEVEL!"', 'set "RESTART_CODE=75"', 'set "MAX_DELAY=60"', 'ping -n !pings! 127.0.0.1 >nul 2>&1', 'set /a delay=!delay!*2']) assert.ok(batch.includes(line));
-  console.log('PASS: Windows UTF-8, six-language message branches and supervisor control-flow inspection (native execution unverified)');
+  console.log('PASS: Windows UTF-8, localized message branches and supervisor control-flow inspection (native execution unverified)');
 } finally {
   rmSync(fixture, { recursive: true, force: true });
 }

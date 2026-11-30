@@ -1,6 +1,6 @@
 # Varios registros de tráfico como pruebas de hallazgo
 
-[English](../traffic-evidence.md) · [한국어](../ko/traffic-evidence.md) · [简体中文](../zh-Hans/traffic-evidence.md) · [繁體中文](../zh-Hant/traffic-evidence.md) · [日本語](../ja/traffic-evidence.md) · Español
+[English](../traffic-evidence.md) · [한국어](../ko/traffic-evidence.md) · [简体中文](../zh-Hans/traffic-evidence.md) · [繁體中文](../zh-Hant/traffic-evidence.md) · [日本語](../ja/traffic-evidence.md) · Español · [Português (Brasil)](../pt-BR/traffic-evidence.md)
 
 Los detalles de hallazgo admiten seleccionar tráfico entre páginas, asignar funciones y notas, ordenar registros y quitar vínculos. La página de tráfico también permite seleccionar varios registros y adjuntarlos a un hallazgo existente. Las pruebas heredadas son de solo lectura; edítalas en la tarea de origen.
 

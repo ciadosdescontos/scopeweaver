@@ -1,4 +1,4 @@
-[English](../../DESIGN.md) | [한국어](../ko/DESIGN.md) | [简体中文](../zh-Hans/DESIGN.md) | [繁體中文](../zh-Hant/DESIGN.md) | [日本語](DESIGN.md) | [Español](../es/DESIGN.md)
+[English](../../DESIGN.md) | [한국어](../ko/DESIGN.md) | [简体中文](../zh-Hans/DESIGN.md) | [繁體中文](../zh-Hant/DESIGN.md) | [日本語](DESIGN.md) | [Español](../es/DESIGN.md) | [Português (Brasil)](../pt-BR/DESIGN.md)
 
 <a id="scopeweaver-landing--designmd"></a>
 # ScopeWeaver ランディングページ — DESIGN.md

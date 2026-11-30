@@ -19,12 +19,12 @@ import (
 	"time"
 	"unicode"
 
+	actool "github.com/Autumn-27/norma/tool"
 	"github.com/cskwork/scopeweaver/agent"
 	"github.com/cskwork/scopeweaver/db"
 	"github.com/cskwork/scopeweaver/internal/dbtest"
 	"github.com/cskwork/scopeweaver/locale"
 	"github.com/cskwork/scopeweaver/traffic"
-	actool "github.com/Autumn-27/norma/tool"
 )
 
 func trafficEvidenceServer(t *testing.T) (*Server, *db.RecordedFinding, func(string, string, string) *httptest.ResponseRecorder) {
@@ -238,6 +238,51 @@ func TestFindingTrafficAPIAndExport(t *testing.T) {
 	if binaries != 3 || !linked {
 		t.Fatalf("missing attachments/links: %d %v", binaries, linked)
 	}
+	t.Run("Brazilian Portuguese export preserves evidence", func(t *testing.T) {
+		for _, tc := range []struct{ format, heading string }{
+			{"md-single", "# Relatório de achados de segurança"},
+			{"csv", "Quantidade de evidências de tráfego"},
+		} {
+			path := strings.Replace(exportURL, "format=md-zip", "format="+tc.format, 1) + "&lang=pt-BR"
+			response := req("GET", path, "")
+			if response.Code != 200 || !strings.Contains(response.Body.String(), tc.heading) ||
+				!strings.Contains(response.Body.String(), "bound evidence") {
+				t.Errorf("%s: localized heading or original value missing: %d %s", tc.format, response.Code, response.Body)
+			}
+		}
+		response := req("GET", exportURL+"&lang=pt-BR", "")
+		if response.Code != 200 {
+			t.Fatal(response.Code, response.Body)
+		}
+		ptArchive, err := zip.NewReader(bytes.NewReader(response.Body.Bytes()), int64(response.Body.Len()))
+		if err != nil {
+			t.Fatal(err)
+		}
+		translated, attachments := false, 0
+		for _, entry := range ptArchive.File {
+			file, err := entry.Open()
+			if err != nil {
+				t.Fatal(err)
+			}
+			content, err := io.ReadAll(file)
+			file.Close()
+			if err != nil {
+				t.Fatal(err)
+			}
+			if strings.HasSuffix(entry.Name, ".md") {
+				translated = bytes.Contains(content, []byte("## Visão geral")) && bytes.Contains(content, []byte("bound evidence"))
+			}
+			if strings.HasSuffix(entry.Name, "/response.bin") {
+				attachments++
+				if !bytes.Equal(content, body) {
+					t.Fatal("localized export changed binary evidence")
+				}
+			}
+		}
+		if !translated || attachments != 3 {
+			t.Fatalf("localized report or attachments missing: translated=%v attachments=%d", translated, attachments)
+		}
+	})
 	// Reports can use snapshots with capture stopped and original rows gone.
 	result, err := s.toolGetFindingTraffic().Call(context.Background(), json.RawMessage(fmt.Sprintf(`{"finding_id":"%d"}`, f.FindingID)), nil)
 	if err != nil || !strings.Contains(result.Flatten(), "proof note") {

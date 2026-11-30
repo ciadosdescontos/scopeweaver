@@ -1,4 +1,4 @@
-[English](../traffic-evidence.md) · [한국어](../ko/traffic-evidence.md) · [简体中文](../zh-Hans/traffic-evidence.md) · 繁體中文 · [日本語](../ja/traffic-evidence.md) · [Español](../es/traffic-evidence.md)
+[English](../traffic-evidence.md) · [한국어](../ko/traffic-evidence.md) · [简体中文](../zh-Hans/traffic-evidence.md) · 繁體中文 · [日本語](../ja/traffic-evidence.md) · [Español](../es/traffic-evidence.md) · [Português (Brasil)](../pt-BR/traffic-evidence.md)
 
 <a id="multiple-traffic-records-as-finding-evidence"></a>
 

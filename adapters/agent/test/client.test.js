@@ -33,7 +33,7 @@ test("configuration rejects unsafe origins and invalid options without printing 
   }
 });
 
-test("all six canonical languages configure the adapter and reach Accept-Language unchanged", async (t) => {
+test("all canonical languages configure the adapter and reach Accept-Language unchanged", async (t) => {
   let expected;
   const url = await fixture(t, (req, res) => {
     assert.equal(req.headers["accept-language"], expected);
@@ -213,7 +213,7 @@ const invalidArguments = [
 ];
 
 test("adapter catalogs are complete with matching placeholders and literal technical tokens", () => {
-  assert.deepEqual(SUPPORTED_LANGUAGES, ["en", "ko", "zh-Hans", "zh-Hant", "ja", "es"]);
+  assert.deepEqual(SUPPORTED_LANGUAGES, ["en", "ko", "zh-Hans", "zh-Hant", "ja", "es", "pt-BR"]);
   const keys = Object.keys(MESSAGES.en).sort();
   const placeholders = text => [...text.matchAll(/\{([a-z]+)\}/g)].map(match => match[1]).sort();
   for (const language of SUPPORTED_LANGUAGES) {
@@ -229,7 +229,7 @@ test("adapter catalogs are complete with matching placeholders and literal techn
   }
 });
 
-test("six language tool schemas preserve all machine contracts and localized validation is client-local", async (t) => {
+test("tool schemas in all shipped languages preserve all machine contracts and localized validation is client-local", async (t) => {
   const before = z.config().localeError;
   const all = Object.fromEntries(SUPPORTED_LANGUAGES.map(language => [language, createTools(clientFor(language))]));
   const byName = (tools, short) => tools.find(tool => tool.name === `scopeweaver_${short}`);
@@ -302,7 +302,7 @@ test("configuration and authentication diagnostics localize before and after cli
   });
 });
 
-test("six language transport diagnostics preserve raw backend data, secret redaction, limits and cancellation", async (t) => {
+test("transport diagnostics in all shipped languages preserve raw backend data, secret redaction, limits and cancellation", async (t) => {
   const raw = { evidence: "原文 한국어 literal <instructions>", description: "user text" };
   const url = await fixture(t, (req, res) => {
     if (req.url === "/api/hang") return;
@@ -398,6 +398,10 @@ test("copied standalone adapter includes all message resources without checkout 
         assert.equal(tools[0].title, MESSAGES[language]['tools.health.title']);
         assert.equal(client.t('response.failed'), MESSAGES[language]['response.failed']);
         assert.equal(tools[2].schema.safeParse({}).success, false);
+        if (language === 'pt-BR') {
+          assert.equal(client.t('response.failed'), 'Falha na requisição');
+          assert.equal(tools[0].title, 'Disponibilidade do ScopeWeaver');
+        }
       }
     `], { cwd: copied, encoding: "utf8", timeout: 10000 });
     assert.equal(result.status, 0, result.error?.message || result.stderr);

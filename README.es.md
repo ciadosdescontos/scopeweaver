@@ -4,7 +4,7 @@
 
 Sistema autónomo multiagente de pruebas de penetración con LLM (backend Go + frontend Next.js)
 
-[English](README.md) · [한국어](README.ko.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · Español
+[English](README.md) · [한국어](README.ko.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · Español · [Português (Brasil)](README.pt-BR.md)
 
 </div>
 

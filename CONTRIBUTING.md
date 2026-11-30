@@ -1,6 +1,6 @@
 # Contributing to ScopeWeaver
 
-English · [한국어](CONTRIBUTING.ko.md) · [简体中文](CONTRIBUTING.zh-Hans.md) · [繁體中文](CONTRIBUTING.zh-Hant.md) · [日本語](CONTRIBUTING.ja.md) · [Español](CONTRIBUTING.es.md)
+English · [한국어](CONTRIBUTING.ko.md) · [简体中文](CONTRIBUTING.zh-Hans.md) · [繁體中文](CONTRIBUTING.zh-Hant.md) · [日本語](CONTRIBUTING.ja.md) · [Español](CONTRIBUTING.es.md) · [Português (Brasil)](CONTRIBUTING.pt-BR.md)
 
 Contributions are welcome: bug fixes, upstream ARTEX backports, dependency upgrades, documentation,
 and tests.
@@ -14,10 +14,10 @@ and tests.
 
 ## Requirements for a pull request
 
-- **Complete shipped languages and corresponding documentation.** User-facing text and maintained user/contributor guides need English, Korean, Simplified Chinese (`zh-Hans`), Traditional Chinese (`zh-Hant`), Japanese (`ja`) and Spanish (`es`):
+- **Complete shipped languages and corresponding documentation.** User-facing text and maintained user/contributor guides need English, Korean, Simplified Chinese (`zh-Hans`), Traditional Chinese (`zh-Hant`), Japanese (`ja`), Spanish (`es`) and Brazilian Portuguese (`pt-BR`):
   - server messages: keep `locale.Register(key, en, ko)` compatible and include additional shipped languages through `locale.RegisterAll` and the language-keyed resources in `locale/`
-  - web UI: all current English keys in the EN/KO tables and `messages/{zh-hans,zh-hant,ja,es}.ts`
-  - documentation: `README.md`, `CONTRIBUTING.md` and maintained guides with corresponding `ko`, `zh-Hans`, `zh-Hant`, `ja` and `es` editions; preserve executable English skill entries
+  - web UI: all current English keys in the EN/KO tables and `messages/{zh-hans,zh-hant,ja,es,pt-br}.ts`
+  - documentation: `README.md`, `CONTRIBUTING.md` and maintained guides with corresponding `ko`, `zh-Hans`, `zh-Hant`, `ja`, `es` and `pt-BR` editions; preserve executable English skill entries
 - **Tests for changed behavior.** Add or update tests that would fail without your change. Do not
   disable, skip, or loosen existing checks to make them pass.
 - **Disposable databases only.** Tests that write to PostgreSQL must use a fresh database named
@@ -36,7 +36,7 @@ catalogs, date-fns mapping, focused tests and browser smoke. Bare `zh`, `zh-CN` 
 Keep English as the source for keys, meaning, placeholders and rich tags. Backend runtime English/key
 fallback is a compatibility safeguard, not proof that a language is ready to ship. Do not translate
 user content, drafts, raw evidence, identifiers or historical data. Review translations and record
-concerns; do not claim native-speaker approval without evidence. Keep maintained feature guidance complete in all six languages, including the English/Korean pair. Keep the standalone adapter canonical-ID list and root shell/batch message helpers synchronized too. Run `node e2e/script-locales.mjs` and the native Windows fixture `node e2e/windows-launcher.mjs`/Windows CI; packaged adapters must not depend at runtime on repository-root JSON.
+concerns; do not claim native-speaker approval without evidence. Keep maintained feature guidance complete in all seven languages, including the English/Korean pair. Keep the standalone adapter canonical-ID list and root shell/batch message helpers synchronized too. Run `node e2e/script-locales.mjs` and the native Windows fixture `node e2e/windows-launcher.mjs`/Windows CI; packaged adapters must not depend at runtime on repository-root JSON.
 
 ## Checks to run
 
@@ -77,7 +77,7 @@ isolated copy of that binary on a free loopback port against the same test datab
 English/Korean Legacy/New token stacks and profile filters, then stops its server and removes its
 fixtures. Dashboard evidence and the child server log are saved in `e2e/e2e-results/dashboard-token-chart/`.
 
-The essential smoke covers all six languages for preference restore, setup/login/task/settings/chat drafts,
+The essential smoke covers all seven languages for preference restore, setup/login/task/settings/chat drafts,
 first API language, SSE reconnect/filter preservation and rendered number formatting.
 
 Describe in the PR what you ran and anything you could not run.
@@ -93,7 +93,7 @@ from `dev`. The `branch-policy` check rejects other PR routes.
 1. All required checks must pass on the current candidate: `branch-policy`, `frontend`,
    `agent-adapter`, `backend`, `windows`, `chat-browser`, and `smoke`. Both `dev` and `main` run
    CI and E2E after merge. For first-time contributors, the maintainer approves the CI run.
-2. The PR is reviewed against its diff for correctness, security, complete shipped translations, and six-language documentation parity.
+2. The PR is reviewed against its diff for correctness, security, complete shipped translations, and seven-language documentation parity.
 3. **The maintainer performs a final human check of every PR before merging.** Nothing is merged
    without it.
 

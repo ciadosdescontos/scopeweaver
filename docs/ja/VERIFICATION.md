@@ -1,4 +1,4 @@
-[English](../VERIFICATION.md) | [한국어](../ko/VERIFICATION.md) | [简体中文](../zh-Hans/VERIFICATION.md) | [繁體中文](../zh-Hant/VERIFICATION.md) | [日本語](VERIFICATION.md) | [Español](../es/VERIFICATION.md)
+[English](../VERIFICATION.md) | [한국어](../ko/VERIFICATION.md) | [简体中文](../zh-Hans/VERIFICATION.md) | [繁體中文](../zh-Hant/VERIFICATION.md) | [日本語](VERIFICATION.md) | [Español](../es/VERIFICATION.md) | [Português (Brasil)](../pt-BR/VERIFICATION.md)
 
 <a id="verification-and-known-limitations"></a>
 # 検証と既知の制限

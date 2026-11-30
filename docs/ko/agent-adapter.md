@@ -1,7 +1,7 @@
 <a id="scopeweaver-agent-adapter"></a>
 # ScopeWeaver 에이전트 어댑터
 
-[English](../../adapters/agent/README.md) · 한국어 · [简体中文](../zh-Hans/agent-adapter.md) · [繁體中文](../zh-Hant/agent-adapter.md) · [日本語](../ja/agent-adapter.md) · [Español](../es/agent-adapter.md)
+[English](../../adapters/agent/README.md) · 한국어 · [简体中文](../zh-Hans/agent-adapter.md) · [繁體中文](../zh-Hant/agent-adapter.md) · [日本語](../ja/agent-adapter.md) · [Español](../es/agent-adapter.md) · [Português (Brasil)](../pt-BR/agent-adapter.md)
 
 Claude Code와 Codex는 로컬 stdio MCP 서버로, Pi는 기본 확장 인터페이스로 연결합니다. 세 클라이언트는 동일하게 검증된 도구와 인증된 ScopeWeaver HTTP API를 사용합니다. 이 어댑터는 코딩 에이전트가 ScopeWeaver를 제어하게 합니다. ScopeWeaver 내부의 플래너·워커를 대체하거나 코딩 에이전트 구독을 모델 API 키로 바꾸지는 않습니다.
 

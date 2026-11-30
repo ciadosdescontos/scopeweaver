@@ -1,6 +1,6 @@
 # Adaptador de agentes de ScopeWeaver
 
-[English](../../adapters/agent/README.md) · [한국어](../ko/agent-adapter.md) · [简体中文](../zh-Hans/agent-adapter.md) · [繁體中文](../zh-Hant/agent-adapter.md) · [日本語](../ja/agent-adapter.md) · Español
+[English](../../adapters/agent/README.md) · [한국어](../ko/agent-adapter.md) · [简体中文](../zh-Hans/agent-adapter.md) · [繁體中文](../zh-Hant/agent-adapter.md) · [日本語](../ja/agent-adapter.md) · Español · [Português (Brasil)](../pt-BR/agent-adapter.md)
 
 Conecta Claude Code y Codex con un servidor MCP stdio local, o Pi con su extensión nativa. Los tres usan herramientas validadas y API HTTP autenticada iguales. Permite controlar ScopeWeaver desde el agente de programación; no sustituye sus planificadores/trabajadores ni convierte una suscripción en clave API de modelo.
 

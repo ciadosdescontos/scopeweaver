@@ -1,4 +1,4 @@
-[English](../PROVENANCE.md) | [한국어](../ko/PROVENANCE.md) | [简体中文](../zh-Hans/PROVENANCE.md) | [繁體中文](../zh-Hant/PROVENANCE.md) | [日本語](PROVENANCE.md) | [Español](../es/PROVENANCE.md)
+[English](../PROVENANCE.md) | [한국어](../ko/PROVENANCE.md) | [简体中文](../zh-Hans/PROVENANCE.md) | [繁體中文](../zh-Hant/PROVENANCE.md) | [日本語](PROVENANCE.md) | [Español](../es/PROVENANCE.md) | [Português (Brasil)](../pt-BR/PROVENANCE.md)
 
 <a id="scopeweaver-provenance-and-modifications"></a>
 # ScopeWeaver の出典と変更内容

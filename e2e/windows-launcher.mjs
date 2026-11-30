@@ -17,6 +17,7 @@ const messages = {
   'zh-Hant': ['找不到執行檔：scopeweaver.exe', '已正常結束', '收到重新啟動要求；正在套用更新...', '結束代碼為 7；1 秒後重新啟動'],
   ja: ['実行ファイルが見つかりません: scopeweaver.exe', '正常終了しました', '再起動が要求されました。更新を適用中...', '終了コード 7。1 秒後に再起動します'],
   es: ['No se ha encontrado el ejecutable: scopeweaver.exe', 'Finalizó normalmente', 'Se ha solicitado reiniciar; aplicando la actualización...', 'Finalizó con el código 7; se reiniciará en 1 s'],
+  'pt-BR': ['Executável não encontrado: scopeweaver.exe', 'Encerrado normalmente', 'Reinício solicitado. Aplicando a atualização...', 'Encerrado com o código 7. Reiniciando em 1 s'],
 };
 const definitions = JSON.parse(readFileSync(join(repo, 'locale/definitions.json')));
 assert.deepEqual(Object.keys(messages), definitions.locales.map(language => language.id));

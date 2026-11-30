@@ -1,0 +1,20 @@
+# Documentação
+
+[English](../README.md) · [한국어](../ko/README.md) · [简体中文](../zh-Hans/README.md) · [繁體中文](../zh-Hant/README.md) · [日本語](../ja/README.md) · [Español](../es/README.md) · Português (Brasil)
+
+- [Instalação e operação](../../README.pt-BR.md)
+- [Como contribuir](../../CONTRIBUTING.pt-BR.md)
+- [Localização da interface](i18n.md)
+- [Proveniência e licença](PROVENANCE.md)
+- [Verificação e limitações](VERIFICATION.md)
+- [Provedores de LLM](llm-providers.md)
+- [Adaptador para Claude Code, Codex e Pi](agent-adapter.md)
+- [Integração com OpenCode SDK](../../adapters/opencode-sdk/README.pt-BR.md)
+- [Evidências de tráfego](traffic-evidence.md)
+- [Perguntas paralelas](sidequestion/README.md)
+- [Recuperação de avisos de licença](release-notice-repair.md)
+- [Requisitos do produto](PRODUCT.md)
+- [Design da página de apresentação](DESIGN.md)
+- [Integração ScopeSentry](skills/scopesentry.md)
+- [Contexto de rotas de API](skills/api-recon.md)
+- [Referências de Playwright CLI](skills/playwright-cli/README.md)

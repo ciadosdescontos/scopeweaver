@@ -165,6 +165,42 @@
       "expected": ""
     },
     {
+      "input": "pt",
+      "expected": "pt-BR"
+    },
+    {
+      "input": "pt-BR",
+      "expected": "pt-BR"
+    },
+    {
+      "input": " PT_br ",
+      "expected": "pt-BR"
+    },
+    {
+      "input": "pt-PT",
+      "expected": "pt-BR"
+    },
+    {
+      "input": "pt-AO",
+      "expected": "pt-BR"
+    },
+    {
+      "input": "pt-Latn-PT",
+      "expected": "pt-BR"
+    },
+    {
+      "input": "ptx",
+      "expected": ""
+    },
+    {
+      "input": "pt--BR",
+      "expected": ""
+    },
+    {
+      "input": "pt-",
+      "expected": ""
+    },
+    {
       "input": "de-DE",
       "expected": ""
     }

@@ -39,6 +39,13 @@ func TestShippedSettingsPersistenceAndValidation(t *testing.T) {
 			locale.SetServerDefault(previousDefault)
 		}()
 		s := &Server{m: m}
+		if _, err := m.pg.Exec("DELETE FROM settings WHERE key=$1", settingLanguage); err != nil {
+			t.Fatal(err)
+		}
+		t.Setenv("SCOPEWEAVER_LANGUAGE", "pt-PT")
+		if err := loadLanguage(m.pg); err != nil || locale.ServerDefault() != locale.PtBR {
+			t.Fatalf("Portuguese environment preference did not load: %s, %v", locale.ServerDefault(), err)
+		}
 		handler := withLocale(http.HandlerFunc(s.putSettings))
 		for _, language := range locale.Languages() {
 			for _, tc := range []struct {
@@ -47,7 +54,7 @@ func TestShippedSettingsPersistenceAndValidation(t *testing.T) {
 			}{
 				{`{"language":"` + string(language) + `"}`, 200}, {`{}`, 200}, {`{"language":null}`, 200},
 				{`{"language":""}`, 400}, {`{"language":"zh-CN"}`, 400}, {`{"language":"zh-TW"}`, 400}, {`{"language":"zh-hant"}`, 400},
-				{`{"language":"ja-JP"}`, 400}, {`{"language":"es-MX"}`, 400}, {`{"language":"fr"}`, 400},
+				{`{"language":"ja-JP"}`, 400}, {`{"language":"es-MX"}`, 400}, {`{"language":"pt-PT"}`, 400}, {`{"language":"fr"}`, 400},
 			} {
 				r := httptest.NewRequest("PUT", "/api/settings?lang=zh-Hans", strings.NewReader(tc.body))
 				w := httptest.NewRecorder()

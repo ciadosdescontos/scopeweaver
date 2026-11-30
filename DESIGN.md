@@ -1,12 +1,12 @@
 # ScopeWeaver landing — DESIGN.md
 
-English · [한국어](docs/ko/DESIGN.md) · [简体中文](docs/zh-Hans/DESIGN.md) · [繁體中文](docs/zh-Hant/DESIGN.md) · [日本語](docs/ja/DESIGN.md) · [Español](docs/es/DESIGN.md)
+English · [한국어](docs/ko/DESIGN.md) · [简体中文](docs/zh-Hans/DESIGN.md) · [繁體中文](docs/zh-Hant/DESIGN.md) · [日本語](docs/ja/DESIGN.md) · [Español](docs/es/DESIGN.md) · [Português (Brasil)](docs/pt-BR/DESIGN.md)
 
 <!-- impeccable:design-schema 1 -->
 
 Static GitHub Pages landing page for ScopeWeaver. English is the default
-(`landing/index.html`); Korean, Simplified Chinese, Traditional Chinese, Japanese and Spanish are peers
-(`landing/{ko,zh-Hans,zh-Hant,ja,es}/index.html`). Plain
+(`landing/index.html`); Korean, Simplified Chinese, Traditional Chinese, Japanese, Spanish and Brazilian Portuguese are peers
+(`landing/{ko,zh-Hans,zh-Hant,ja,es,pt-BR}/index.html`). Plain
 HTML/CSS/JS, no framework, no CDN, no tracker, no backend. Served under the
 project base `/scopeweaver/` (and its language subdirectories) with relative asset paths.
 

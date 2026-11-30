@@ -1,4 +1,4 @@
-[English](CONTRIBUTING.md) · [한국어](CONTRIBUTING.ko.md) · [简体中文](CONTRIBUTING.zh-Hans.md) · 繁體中文 · [日本語](CONTRIBUTING.ja.md) · [Español](CONTRIBUTING.es.md)
+[English](CONTRIBUTING.md) · [한국어](CONTRIBUTING.ko.md) · [简体中文](CONTRIBUTING.zh-Hans.md) · 繁體中文 · [日本語](CONTRIBUTING.ja.md) · [Español](CONTRIBUTING.es.md) · [Português (Brasil)](CONTRIBUTING.pt-BR.md)
 
 <a id="contributing-to-scopeweaver"></a>
 

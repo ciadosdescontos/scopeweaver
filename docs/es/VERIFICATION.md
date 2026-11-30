@@ -1,6 +1,6 @@
 # Verificación y limitaciones conocidas
 
-[English](../VERIFICATION.md) · [한국어](../ko/VERIFICATION.md) · [简体中文](../zh-Hans/VERIFICATION.md) · [繁體中文](../zh-Hant/VERIFICATION.md) · [日本語](../ja/VERIFICATION.md) · Español
+[English](../VERIFICATION.md) · [한국어](../ko/VERIFICATION.md) · [简体中文](../zh-Hans/VERIFICATION.md) · [繁體中文](../zh-Hant/VERIFICATION.md) · [日本語](../ja/VERIFICATION.md) · Español · [Português (Brasil)](../pt-BR/VERIFICATION.md)
 
 <a id="current-dev-pr-40-reconstruction--2026-10-25"></a>
 ## Reconstrucción de la PR #40 sobre el dev actual — 2026-10-25

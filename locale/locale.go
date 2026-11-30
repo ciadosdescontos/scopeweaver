@@ -33,6 +33,8 @@ const (
 	Ja Lang = "ja"
 	// Es is Spanish.
 	Es Lang = "es"
+	// PtBR is Brazilian Portuguese.
+	PtBR Lang = "pt-BR"
 )
 
 // Default is the fallback language when nothing else is negotiated.

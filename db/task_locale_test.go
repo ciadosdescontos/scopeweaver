@@ -90,7 +90,7 @@ func TestShippedTaskLanguagePersistenceAndCanonicalValidation(t *testing.T) {
 			}
 		})
 	}
-	for _, input := range []locale.Lang{"zh-CN", "zh-TW", "zh-hant", "ja-JP", "es-MX", "fr", ""} {
+	for _, input := range []locale.Lang{"zh-CN", "zh-TW", "zh-hant", "ja-JP", "es-MX", "pt-PT", "fr", ""} {
 		created, err := d.CreateTaskWithOptions("canonical language fixture", raw, TaskCreateOptions{Language: input})
 		if input == "" {
 			if err != nil {

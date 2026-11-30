@@ -11,6 +11,32 @@ import (
 	"testing"
 )
 
+func TestPortugueseTaskLocaleRemainsDurable(t *testing.T) {
+	database, err := db.Open(dbtest.DSN(t))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer database.Close()
+	previous := locale.ServerDefault()
+	defer locale.SetServerDefault(previous)
+	locale.SetServerDefault(locale.PtBR)
+	for _, language := range []locale.Lang{locale.PtBR, ""} {
+		task, err := database.CreateTaskWithOptions("locale test", "fixture", db.TaskCreateOptions{Language: language})
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer database.DeleteTask(task.ID)
+		locale.SetServerDefault(locale.En)
+		want := language
+		if want == "" {
+			want = locale.En
+		}
+		if got := taskLanguage(database, strconv.FormatInt(task.ID, 10)); got != want {
+			t.Errorf("stored %q: resolved %q, want %q", language, got, want)
+		}
+	}
+}
+
 func TestSpawnTaskInheritsRunOrParentLanguage(t *testing.T) {
 	dbtest.DSN(t) // skip unless ARTEX_TEST_DSN points at a throwaway DB
 	previousDefault := locale.ServerDefault()

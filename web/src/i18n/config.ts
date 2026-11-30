@@ -6,7 +6,7 @@ import definition from "../../../locale/definitions.json" with { type: "json" };
 
 // The union provides compile-time catalog coverage; the shared declaration
 // controls runtime support, labels, Intl mappings and aliases.
-export type Locale = "en" | "ko" | "zh-Hans" | "zh-Hant" | "ja" | "es";
+export type Locale = "en" | "ko" | "zh-Hans" | "zh-Hant" | "ja" | "es" | "pt-BR";
 export const LOCALE_DEFINITIONS = definition.locales;
 export const LOCALES = definition.locales.map(({ id }) => id as Locale);
 export const DEFAULT_LOCALE = definition.default as Locale;
@@ -25,9 +25,10 @@ export const LOCALE_NATIVE_NAMES = Object.fromEntries(
   LOCALE_DEFINITIONS.map(({ id, nativeName }) => [id, nativeName]),
 ) as Record<Locale, string>;
 
-const INTL_LOCALES = Object.fromEntries(
-  LOCALE_DEFINITIONS.map(({ id, intlLocale }) => [id, intlLocale]),
-) as Record<Locale, string>;
+const INTL_LOCALES = Object.fromEntries(LOCALE_DEFINITIONS.map(({ id, intlLocale }) => [id, intlLocale])) as Record<
+  Locale,
+  string
+>;
 
 export function isLocale(value: unknown): value is Locale {
   return typeof value === "string" && (LOCALES as readonly string[]).includes(value);
@@ -44,7 +45,8 @@ export function normalizeLocale(value: unknown): Locale | null {
   if ([base, ...parts].some((part) => !part || /[ ;]/.test(part))) return null;
   const declared = (candidate: string): Locale | null => {
     const found = LOCALE_DEFINITIONS.find(({ id, aliases }) =>
-      [id, ...aliases].some((alias) => alias.toLowerCase() === candidate));
+      [id, ...aliases].some((alias) => alias.toLowerCase() === candidate),
+    );
     return found && isLocale(found.id) ? found.id : null;
   };
   if (base === "zh") {
@@ -57,8 +59,9 @@ export function normalizeLocale(value: unknown): Locale | null {
   }
   const exact = declared(tag);
   if (exact) return exact;
-  const prefixes = LOCALE_DEFINITIONS.flatMap(({ id, aliases }) => [id, ...aliases])
-    .sort((a, b) => b.length - a.length);
+  const prefixes = LOCALE_DEFINITIONS.flatMap(({ id, aliases }) => [id, ...aliases]).sort(
+    (a, b) => b.length - a.length,
+  );
   for (const prefix of prefixes) {
     if (tag.startsWith(`${prefix.toLowerCase()}-`)) return declared(prefix.toLowerCase());
   }
@@ -77,8 +80,11 @@ export function readCookieLocale(cookie: string): Locale | null {
   for (const part of cookie.split(";")) {
     const [name, ...rest] = part.trim().split("=");
     if (name === LOCALE_COOKIE) {
-      try { return normalizeLocale(decodeURIComponent(rest.join("="))); }
-      catch { return null; }
+      try {
+        return normalizeLocale(decodeURIComponent(rest.join("=")));
+      } catch {
+        return null;
+      }
     }
   }
   return null;

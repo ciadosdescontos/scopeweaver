@@ -148,6 +148,7 @@ test("output-limit help states what 0 actually sends on each call path", () => {
     "zh-Hant": [/代理|Agent|智慧體|智能體/i],
     ja: [/エージェント|agent/i],
     es: [/agent/i],
+    "pt-BR": [/agente/i],
   };
   for (const locale of LOCALES) {
     const key = "interface.m1411";
@@ -446,7 +447,7 @@ test("Chinese Intl and date-fns formatters map calendars, ranges and explicit ca
   assert.equal(formatRangeDate("zh-Hans", date), "2 10月 2026");
   assert.equal(calendarLocale("zh-Hans").code, "zh-CN");
   assert.equal(calendarLocale("zh-Hans", DATE_FNS_LOCALES.en), DATE_FNS_LOCALES.en);
-  const codes = { en: "en-US", ko: "ko", "zh-Hans": "zh-CN", "zh-Hant": "zh-TW", ja: "ja", es: "es" };
+  const codes = { en: "en-US", ko: "ko", "zh-Hans": "zh-CN", "zh-Hant": "zh-TW", ja: "ja", es: "es", "pt-BR": "pt-BR" };
   for (const locale of LOCALES) {
     const fmt = createFormatters(locale);
     assert.equal(fmt.date(date), date.toLocaleDateString(intlLocale(locale)), locale);
@@ -457,8 +458,36 @@ test("Chinese Intl and date-fns formatters map calendars, ranges and explicit ca
   }
 });
 
-test("all six languages restore preferences and carry the first API/SSE locale without altering content", async () => {
-  assert.deepEqual(LOCALES, ["en", "ko", "zh-Hans", "zh-Hant", "ja", "es"]);
+test("Brazilian Portuguese cookie fallback and explicit browser selection", () => {
+  reset();
+  try {
+    browser();
+    window.navigator = { language: "pt-BR" };
+    initializeLocale();
+    assert.equal(getLocale(), "en");
+
+    reset();
+    browser(null, "scopeweaver_locale=pt-BR");
+    const storageBlocked = () => { throw new Error("storage blocked"); };
+    window.localStorage = { getItem: storageBlocked, setItem: storageBlocked };
+    assert.equal(localeHeaders()["Accept-Language"], "pt-BR");
+    initializeLocale();
+    assert.equal(getLocale(), "pt-BR");
+    assert.equal(document.documentElement.lang, "pt-BR");
+    assert.equal(translate("common.save"), "Salvar");
+  } finally { reset(); }
+});
+
+test("Brazilian Portuguese decimal and calendar formatting", async () => {
+  const { calendarLocale, formatRangeDate } = await import("./calendar.ts");
+  const fmt = createFormatters("pt-BR");
+  assert.equal(fmt.number(1234.56, { minimumFractionDigits: 2, maximumFractionDigits: 2 }), "1.234,56");
+  assert.equal(calendarLocale("pt-BR").code, "pt-BR");
+  assert.equal(formatRangeDate("pt-BR", new Date(2026, 9, 2)), "2 out 2026");
+});
+
+test("all shipped languages restore preferences and carry the first API/SSE locale without altering content", async () => {
+  assert.deepEqual(LOCALES, ["en", "ko", "zh-Hans", "zh-Hant", "ja", "es", "pt-BR"]);
   const original = globalThis.fetch;
   try {
     for (const locale of LOCALES) {

@@ -4,7 +4,7 @@
 
 由 LLM 驅動的多代理程式自主滲透測試系統（Go 後端 + Next.js 前端）
 
-[English](README.md) · [한국어](README.ko.md) · [简体中文](README.zh-Hans.md) · 繁體中文 · [日本語](README.ja.md) · [Español](README.es.md)
+[English](README.md) · [한국어](README.ko.md) · [简体中文](README.zh-Hans.md) · 繁體中文 · [日本語](README.ja.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md)
 
 </div>
 

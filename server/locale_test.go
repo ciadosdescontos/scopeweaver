@@ -41,6 +41,25 @@ func TestLocaleMiddlewarePreservesUnknownUserError(t *testing.T) {
 	}
 }
 
+func TestPortugueseLocaleMiddlewarePrecedenceAndFallback(t *testing.T) {
+	handler := withLocale(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		writeErr(w, http.StatusUnauthorized, "Unauthorized")
+	}))
+	for _, tc := range []struct{ query, header, language, message string }{
+		{"pt-PT", "en", "pt-BR", "Não autorizado"},
+		{"ptx", "pt--BR, es;q=0.8", "es", "No autorizado"},
+	} {
+		request := httptest.NewRequest(http.MethodGet, "/api/settings?lang="+tc.query, nil)
+		request.Header.Set("Accept-Language", tc.header)
+		response := httptest.NewRecorder()
+		handler.ServeHTTP(response, request)
+		if response.Code != http.StatusUnauthorized || response.Header().Get("Content-Language") != tc.language ||
+			!strings.Contains(response.Body.String(), tc.message) {
+			t.Errorf("%s: status %d, language %q, body %s", tc.query, response.Code, response.Header().Get("Content-Language"), response.Body)
+		}
+	}
+}
+
 func TestDynamicErrorLocalizesBeforeInterpolation(t *testing.T) {
 	const template = "Asset %s is outside the authorized scope (task %d)"
 	locale.Register(template, template, "자산 %s은(는) 승인 범위 밖입니다(작업 %d)")
