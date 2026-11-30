@@ -84,13 +84,24 @@ async function switchLocale(p, locale) {
 async function checkDraftSwitches(p, selector, draft) {
   await p.locator(selector).fill(draft);
   await p.locator(selector).evaluate((node) => {window.__i18nDraftNode=node;});
-  for (const locale of LOCALES) {
+  for (const locale of ["en", "pt-BR", ...LOCALES.filter(id => id !== "en" && id !== "pt-BR")]) {
     await switchLocale(p, locale);
     check(await p.locator(selector).inputValue() === draft, `${locale} lost draft`);
     check(await p.locator(selector).evaluate((node) => node === window.__i18nDraftNode), `${locale} remounted draft control`);
   }
   await switchLocale(p, "zh-Hans");
 }
+
+await step("[pt-BR] browser language alone keeps the selector in English", async () => {
+  const context = await browser.newContext({ locale: "pt-BR" });
+  try {
+    const p = await context.newPage();
+    await p.goto(`${base}/setup`);
+    await localeSelector(p).waitFor();
+    check(await p.evaluate(() => navigator.language) === "pt-BR", "Portuguese browser locale not set");
+    check(await localeSelector(p).inputValue() === "en", "browser language changed the explicit preference");
+  } finally { await context.close(); }
+});
 
 // 1. A database outage must not expose the first-time setup form.
 for (const locale of LOCALES) {

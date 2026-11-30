@@ -60,6 +60,19 @@ func TestPortugueseLocaleMiddlewarePrecedenceAndFallback(t *testing.T) {
 	}
 }
 
+func TestPortugueseActionErrorsPreserveContractValues(t *testing.T) {
+	for _, tc := range []struct{ source, expected string }{
+		{"pause|resume", "pause|resume"},
+		{"pause|resume|cancel", "pause|resume|cancel"},
+		{"block or allow", "block ou allow"},
+	} {
+		local, ok := locale.Raw(locale.PtBR, "action must be "+tc.source)
+		if !ok || local != "A ação deve ser "+tc.expected {
+			t.Errorf("Portuguese diagnostic changed %q: %q", tc.source, local)
+		}
+	}
+}
+
 func TestDynamicErrorLocalizesBeforeInterpolation(t *testing.T) {
 	const template = "Asset %s is outside the authorized scope (task %d)"
 	locale.Register(template, template, "자산 %s은(는) 승인 범위 밖입니다(작업 %d)")

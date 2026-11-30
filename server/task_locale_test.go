@@ -20,18 +20,22 @@ func TestPortugueseTaskLocaleRemainsDurable(t *testing.T) {
 	previous := locale.ServerDefault()
 	defer locale.SetServerDefault(previous)
 	locale.SetServerDefault(locale.PtBR)
+	tasks := make(map[locale.Lang]string)
 	for _, language := range []locale.Lang{locale.PtBR, ""} {
 		task, err := database.CreateTaskWithOptions("locale test", "fixture", db.TaskCreateOptions{Language: language})
 		if err != nil {
 			t.Fatal(err)
 		}
 		defer database.DeleteTask(task.ID)
-		locale.SetServerDefault(locale.En)
+		tasks[language] = strconv.FormatInt(task.ID, 10)
+	}
+	locale.SetServerDefault(locale.En)
+	for language, id := range tasks {
 		want := language
 		if want == "" {
 			want = locale.En
 		}
-		if got := taskLanguage(database, strconv.FormatInt(task.ID, 10)); got != want {
+		if got := taskLanguage(database, id); got != want {
 			t.Errorf("stored %q: resolved %q, want %q", language, got, want)
 		}
 	}

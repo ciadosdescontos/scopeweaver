@@ -93,7 +93,9 @@ for (const { file, lang } of pages) {
   for (const { id: other } of locales) {
     if (other === lang) continue;
     const href = lang === "en" ? `${other}/` : other === "en" ? "../" : `../${other}/`;
-    if (!html.includes(`href="${href}"`) && !html.includes(`href="${href}index.html"`)) fail(`${lang}: missing language link to ${other}`);
+    const matches = [...html.matchAll(/<a\b[^>]+>/g)].some(([tag]) => tag.includes(`hreflang="${other}"`) &&
+      (tag.includes(`href="${href}"`) || tag.includes(`href="${href}index.html"`)));
+    if (!matches) fail(`${lang}: missing language link to ${other}`);
     else ok(`${lang}: links to ${other}`);
     if (!html.includes(`hreflang="${other}" href="${publicURL(other)}"`)) fail(`${lang}: missing alternate metadata for ${other}`);
   }
@@ -102,8 +104,10 @@ for (const { file, lang } of pages) {
   if (captions < figures) fail(`${lang}: ${figures} figures but only ${captions} demo captions`);
   else ok(`${lang}: ${captions} demo captions for ${figures} figures`);
   if (lang === "pt-BR") {
-    const englishDemoCaptions = (html.match(/<figcaption\b[^>]*class="demo"[^>]*>[^<]*em inglês[^<]*dados fictícios/g) || []).length;
-    if (englishDemoCaptions !== figures) fail(`${lang}: every figure must identify the English demo screenshot`);
+    for (const [fig] of html.matchAll(/<figure\b[^>]*>[\s\S]*?<\/figure>/g)) {
+      if (!/<figcaption\b[^>]*class="demo"[^>]*>[^<]*em inglês[^<]*dados fictícios/.test(fig))
+        fail(`${lang}: every figure must identify the English demo screenshot`);
+    }
   }
 }
 

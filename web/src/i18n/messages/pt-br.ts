@@ -6,11 +6,11 @@ export const providers: Record<keyof typeof providersSource, string> = {
   general: "Z.ai GLM-5.3 · API geral (recomendada)",
   coding: "Z.ai GLM-5.3 · Coding Plan (referência)",
   introduction:
-    "Os modelos preenchem um novo perfil sem salvá-lo ou ativá-lo. Os modelos de nuvem mantêm uma chave inserida; os modelos Ollama e SDK o limpam. Ollama lê os modelos instalados automaticamente; a descoberta de modelos de SDK requer modelos de carga. O SDK também limpa as configurações de cabeçalho de proxy e sessão. Outras preferências permanecem editáveis.",
+    "Os modelos de configuração preenchem um perfil novo sem salvar nem ativar o perfil. Os modelos de nuvem preservam a chave digitada. Os modelos Ollama e SDK limpam a chave. O Ollama consulta os modelos instalados automaticamente. Para o SDK, selecione Carregar modelos. O modelo do SDK também limpa o proxy e o cabeçalho de sessão. As outras preferências continuam editáveis.",
   generalHelp:
-    "Usa o ponto de extremidade da API Geral e a cobrança da API, separados da cota de assinatura do Plano de Codificação. Confirme o acesso ao modelo e a cobrança da sua conta Z.ai.",
+    "Usa o endpoint geral e a cobrança da API. A cota do Coding Plan é separada. Confirme o acesso ao modelo e a cobrança da conta Z.ai.",
   codingHelp:
-    "Somente referência: O plano de codificação usa um ponto final e uma cota de assinatura separadas. Z.ai restringe-o a ferramentas oficialmente suportadas; ScopeWeaver não está listado. Obtenha a autorização Z.ai antes de usar este ponto final com ScopeWeaver.",
+    "O Coding Plan usa outro endpoint e tem sua própria cota de assinatura. A Z.ai restringe o uso a ferramentas oficialmente compatíveis. Consulte a política da Z.ai antes de usar esse endpoint com o ScopeWeaver.",
   modelHelp:
     "O GLM-5.3 aceita apenas texto e tem uma janela de contexto de 1 milhão de tokens. Mantenha o raciocínio ativado. Os níveis de esforço são low, high e max. O modelo de configuração usa low, limite de saída de 16,384 tokens e janela de contexto 0 (padrão de 200K). Em uma medição do ScopeWeaver, low usou menos da metade dos tokens de max para o mesmo resultado. Revise os valores ao alterar o modelo.",
   deepseek: "DeepSeek · deepseek-flash (econômico)",
@@ -22,21 +22,21 @@ export const providers: Record<keyof typeof providersSource, string> = {
   opencodeGo: "OpenCode Go · glm-5.3-flash",
   cheaperInference: "Cheaper Inference · gpt-5.4-mini",
   deepseekHelp:
-    "Opt-in defaults da economia: esforço de raciocínio baixo, limite de saída 16,384 tokens enviados como max_tokens, janela de contexto 0 (padrão 200K). Pensar permanece no padrão DeepSeek. Economias não são medidas; aumentar o esforço ou o limite se os resultados são cortados ou muito raso.",
+    "Perfil econômico opcional. Define esforço de raciocínio low, saída de 16,384 tokens em max_tokens e janela de contexto 0 (padrão de 200K). A opção de raciocínio segue o padrão do DeepSeek. A economia ainda precisa ser medida.",
   claudeHelp:
-    "Opt-in economy defaults: pensar desativado, esforço baixo, limite de saída 16,384 tokens, janela de contexto 0 (padrão 200K). Pensar está desligado para salvar tokens de saída; escolha Adaptive ou Não enviar para tarefas mais difíceis (Sonnet e Opus 5.5 precisam de um destes). As economias não são medidas.",
+    "Perfil econômico opcional. Usa raciocínio desativado, esforço low, saída de 16,384 tokens e janela de contexto 0 (padrão de 200K). Sonnet e Opus 5.5 exigem Adaptativo ou Não enviar. A economia ainda precisa ser medida.",
   openaiHelp:
-    "Opt-in economy defaults on the Responses API: esforço de raciocínio baixo, limite de saída 16,384 tokens enviados como max_output_tokens, janela de contexto 0 (padrão 200K). Poupanças não são medidas; aumentar o esforço se os resultados forem muito superficiais.",
+    "Perfil econômico opcional para a Responses API. Usa esforço de raciocínio low, saída de 16,384 tokens em max_output_tokens e janela de contexto 0 (padrão de 200K). A economia ainda precisa ser medida.",
   qwenHelp:
-    "Opt-in economy defaults on the international compatible endpoint: raciocinando esforço baixo, limite de saída 16,384 tokens enviados como max_completion_tokens, janela de contexto 0 (padrão 200K). Use o endpoint da sua região se ele difere. As economias não são medidas.",
+    "Perfil econômico opcional para o endpoint internacional compatível. Usa esforço de raciocínio low, saída de 16,384 tokens em max_completion_tokens e janela de contexto 0 (padrão de 200K). Se houver um endpoint diferente para sua região, use-o. A economia ainda precisa ser medida.",
   kimiHelp:
-    "Opt-in economy defaults: esforço de raciocínio baixo, limite de saída 16,384 tokens enviados como max_completion_tokens, janela de contexto 0 (padrão 200K). Poupanças não são medidas; aumentar o esforço se os resultados forem muito superficiais.",
+    "Perfil econômico opcional. Usa esforço de raciocínio low, saída de 16,384 tokens em max_completion_tokens e janela de contexto 0 (padrão de 200K). A economia ainda precisa ser medida.",
   openrouterHelp:
-    "DeepSeek V4.1 Flash através OpenRouter. Baixo esforço, limite de saída 16,384 tokens enviados como max_tokens, janela de contexto 0 (padrão 200K). OpenRouter caches prefixos repetidos automaticamente. Poupanças não são medidas.",
+    "DeepSeek V4.1 Flash via OpenRouter. Usa esforço low, saída de 16,384 tokens em max_tokens e janela de contexto 0 (padrão de 200K). O OpenRouter mantém prefixos repetidos em cache automaticamente. A economia ainda precisa ser medida.",
   opencodeGoHelp:
     "Gateway de assinatura OpenCode Go (https://opencode.ai/zen/go/v1, compatível com OpenAI). Usa esforço de raciocínio max, limite de saída de 16,384 tokens em max_tokens e janela de contexto 0 (padrão de 200K). O modelo preenche o cabeçalho de sessão x-opencode-session exigido pelo gateway. Use sua chave de assinatura OpenCode (OPENCODE_API_KEY no opencode) e confirme se os termos da assinatura permitem o uso com o ScopeWeaver antes de salvar.",
   cheaperInferenceHelp:
-    "Inferência mais barata, um gateway compatível com OpenAI (https://api.cheaperinference.com/v1). Esforço de raciocínio omitido (padrão do modelo), tokens 16,384 de limite de saída enviados como max_completion_tokens, janela de contexto 0 (padrão 200K). Carregar modelos lista os outros IDs do modelo disponíveis para sua chave. Escolhendo este modelo, ou alterando o URL base de ou para o gateway, limpa uma chave inserida para outro ponto final; insira sua chave API de Inferência mais barata explicitamente.",
+    "Cheaper Inference é um gateway compatível com OpenAI (https://api.cheaperinference.com/v1). Usa o esforço padrão do modelo, saída de 16,384 tokens em max_completion_tokens e janela de contexto 0 (padrão de 200K). Carregar modelos mostra os outros IDs disponíveis para sua chave. A escolha deste modelo de configuração e a troca da URL base para este gateway ou para outro endpoint limpam a chave anterior. Digite a chave de API do Cheaper Inference para este endpoint.",
   opencodeSdk: "OpenCode SDK · ponte",
   sdkGroup: "Ponte do SDK",
   sdkHelp:
@@ -70,13 +70,13 @@ export const providers: Record<keyof typeof providersSource, string> = {
   ollamaComposeHelp:
     "Use esta opção para o contêiner Ollama opcional iniciado com docker compose --profile local-llm. O serviço define OLLAMA_NO_CLOUD=1. No macOS, os contêineres usam apenas a CPU. Para modelos grandes, execute o Ollama diretamente na máquina e use o modelo de configuração correspondente.",
   ollamaDefaultsHelp:
-    "Valores de modelo: API Ollama nativa, sem chave de API, janela de contexto 32 K (num_ctx 32,768), uma solicitação de cada vez, manter-vivo 30m, limite de saída 4,096 tokens e pensando à esquerda para o modelo. Seleciona um modelo instalado a partir deste servidor, preferindo declarado suporte a ferramentas. Se a descoberta falhar ou a lista estiver vazia, o modelo permanece em branco: verifique o servidor e use modelos de carga, ou digite um modelo ou tag.",
+    "Usa a API nativa do Ollama sem chave, janela de 32 K (num_ctx 32,768), uma requisição por vez, keep-alive de 30m e saída de 4,096 tokens. O raciocínio segue o padrão do modelo. O formulário dá preferência aos modelos instalados que declaram suporte a ferramentas. Se a lista estiver vazia ou a consulta falhar, use Carregar modelos ou digite a tag do modelo. O formulário consulta os modelos existentes e aguarda sua escolha para salvar o perfil. Nenhum modelo é baixado ou executado automaticamente.",
   ollamaCloudWarning:
-    "Ollama pode encaminhar solicitações para modelos de nuvem Ollama. ScopeWeaver não pode desativar isso no seu servidor: set OLLAMA_NO_CLOUD=1 on every Ollama server used for work that must not leave your network.",
+    "O Ollama pode encaminhar requisições a modelos na nuvem. Para manter o processamento na sua rede, configure OLLAMA_NO_CLOUD=1 em cada servidor Ollama usado pelo aplicativo.",
   officialOllama: "Documentação da API Ollama",
   keyOptional: "Opcional para Ollama",
   ollamaKeyHelp:
-    "Deixe em branco para um Ollama local. Digite um token somente quando um proxy reverso na frente de Ollama requer um; ele é enviado como um cabeçalho de portador. Ao editar um perfil nativo de Ollama, um campo em branco mantém o token salvo; mudar um perfil de nuvem para Ollama com um campo em branco exclui a chave de nuvem antiga.",
+    "Deixe em branco para Ollama local. Se houver um proxy reverso que exija autenticação, informe o token enviado no cabeçalho Bearer. Ao editar um perfil Ollama nativo, deixar o campo vazio preserva o token salvo. Se estiver mudando um perfil de nuvem para Ollama, o campo vazio remove a chave anterior.",
   keyless: "Nenhuma chave é necessária",
   keepAlive: "Mantenha-vivo",
   keepAliveHelp:
@@ -131,12 +131,12 @@ export const settings: Record<keyof typeof settingsSource, string> = {
   judgeUsageCacheWrite: "Cache escrever",
   thinkingAdaptive: "Adaptativo",
   judgeUsageRecent: "Tokens diários de entrada e saída nos últimos 30 dias",
-  judgeUsageDay: "{date} · {calls} calls · {tokens} tokens",
+  judgeUsageDay: "{date} · {calls} chamadas · {tokens} tokens",
   setupUnavailableTitle: "Não é possível confirmar o status de configuração",
   setupUnavailableHelp:
     "O back-end ou banco de dados está temporariamente indisponível. A configuração está desativada para proteger qualquer senha existente. Restaure o serviço e tente novamente.",
   captureDisabled:
-    "Quando desabilitado (o padrão), nenhum tráfego é gravado. Agentes recebem configurações de proxy <b>nOther nem ferramentas de tráfego</b>, e seus prompts contêm instruções de proxy <b>no</b>. Alternar reconstrói agentes imediatamente para aplicar a alteração.",
+    "Com a captura desativada, o tráfego deixa de ser gravado. Os agentes ficam <b>sem configuração de proxy e sem ferramentas de tráfego</b>, e seus prompts ficam <b>sem instruções de proxy</b>. A alteração reinicializa os agentes para aplicar a configuração.",
   binding:
     "Desativado por padrão. Quando ativado, o agente de relatório acionado na criação de vulnerabilidades analisa as solicitações e respostas HTTP existentes, vincula o tráfego relevante e grava o relatório. <b>Inspecting packages and making extra tool calls increases token use.</b>",
   proxy:
@@ -154,7 +154,7 @@ export const settings: Record<keyof typeof settingsSource, string> = {
   webSearch:
     "Esta é a pesquisa na Web <b>master switch e configuração de origem </b>. Ative-o primeiro e, em seguida, ative <b>web_search nas configurações de cada agente </b>. A pesquisa retorna títulos, links e trechos; WebFetch recupera conteúdo completo. A pesquisa na Web <b> não usa o proxy de gravação </b> e é independente da captura de tráfego.",
   searchSources:
-    "As fontes disponíveis são <b>DuckDuckGo (ddgs)</b> sem uma chave de API, o tier</b> gratuito do <b>Brave com uma chave de API Brave, <b>Tavily</b> com uma chave de API Tavily ou <b>DeepSeek</b> usando o perfil LLM atual.",
+    "As fontes disponíveis são <b>DuckDuckGo (ddgs)</b> sem chave de API, <b>Brave no plano gratuito</b> com uma chave de API da Brave, <b>Tavily</b> com uma chave de API da Tavily e <b>DeepSeek</b> com o perfil LLM atual. A opção global precisa estar ativa para permitir a busca nas configurações de cada agente.",
   deepseekRequirements:
     "Esta fonte reutiliza o <b>perfil LLM atualmente ativo</b>. Ele suporta <b>Apenas modelos oficiais do DeepSeek</b>E o perfil <b>Deve usar o protocolo Antrópico</b>O ponto de extremidade OpenAI do DeepSeek não oferece suporte à pesquisa no lado do servidor. Alternar perfis LLM pode tornar essa fonte indisponível.",
   deepseekBehavior:
@@ -345,11 +345,11 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   chatContextClose: "Inspector de contexto próximo",
   chatRetry: "Tentar novamente",
   chatEdit: "Editar mensagem",
-  chatBranch: "Conversa de ramificação",
-  chatSaveAndRun: "Salve e corra",
+  chatBranch: "Ramificar conversa",
+  chatSaveAndRun: "Salvar e executar",
   chatRetryEffect:
     "Isso inicia uma nova tentativa e pode executar ferramentas novamente. Tentativas anteriores e seu uso permanecem na história.",
-  chatEditEarlier: "Editar uma mensagem anterior cria uma conversa infantil.",
+  chatEditEarlier: "Editar uma mensagem anterior cria uma nova conversa a partir daquele ponto.",
   chatBranchEffect: "Cria uma criança nessa troca completa. A nova conversa começa ociosa.",
   chatSharedTask: "Este ramo compartilha o estado da tarefa e os arquivos. Ele não reverte a tarefa.",
   chatBranchTitle: "Título do ramo",
@@ -1121,9 +1121,9 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   m0694: "Agente Principal",
   m0695: "Planejador",
   m0696: "Auditoria do sistema",
-  m0697: "Main Agent · Session #{p0}",
-  m0698: "Planner · Situation assessment",
-  m0699: "System events · LLM failover",
+  m0697: "Agente principal · Sessão nº {p0}",
+  m0698: "Planejador · Avaliação da situação",
+  m0699: "Eventos do sistema · Alternância de LLM",
   m0700: "Apagado",
   m0701: "Eliminar esta intenção (razão necessária; deleção suave ou permanente)",
   m0702: "Ativo atual: ",
@@ -1738,10 +1738,10 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   m1279:
     "Envia a mesma solicitação inalterada. Uma vez que o fluxo começa (HTTP 200 recebido), as interrupções são tratadas por outra camada.",
   m1280: "Contagem de repetição",
-  m1281: "Exponential 0.5s → 1s → 2s (max 8s)",
-  m1282: "-1 = no retries; propagate failures immediately",
+  m1281: "Espera exponencial de 0,5 s → 1 s → 2 s (máx. 8 s)",
+  m1282: "-1 = nenhuma nova tentativa. A falha é retornada imediatamente.",
   m1283: "Repetições de resposta vazia",
-  m1284: "SDK · OpenAI format only",
+  m1284: "SDK · Somente formato OpenAI",
   m1285:
     "HTTP 200 com finish_reason de parada normal, mas sem blocos de conteúdo. Molduras de gateway vazias, campos de raciocínio ausentes e falhas de amostragem podem causar isso.",
   m1286:
@@ -2147,8 +2147,8 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   m1649: "receber configurações de proxy ou ferramentas de tráfego e solicitações",
   m1650: "excluir",
   m1651: "A troca reconstrói agentes imediatamente para aplicar a mudança.",
-  m1652: "Enabled · Recording traffic and injecting proxy settings",
-  m1653: "Disabled · No recording or proxy injection",
+  m1652: "Ativado · Gravação de tráfego e aplicação da configuração de proxy",
+  m1653: "Desativado · Gravação e configuração de proxy suspensas",
   m1654: "Ligação automática de tráfego do agente",
   m1655:
     "Desativado por padrão. Quando ativado, o agente de relatório acionado na criação de vulnerabilidades revisa as solicitações/respostas HTTP existentes e vincula o tráfego antes de escrever o relatório.",

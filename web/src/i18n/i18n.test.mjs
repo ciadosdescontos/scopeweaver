@@ -87,7 +87,15 @@ function checkCatalog(source, translated, locale) {
     assert.equal(typeof translated[key], "string", `${locale}:${key}`);
     assert.ok(translated[key].trim().length, `${locale}:${key}: empty`);
     assert.deepEqual(placeholders(source[key]), placeholders(translated[key]), `${locale}:${key}: placeholders`);
-    assert.deepEqual(tags(source[key]), tags(translated[key]), `${locale}:${key}: tags`);
+    const expectedTags = tags(source[key]);
+    assert.deepEqual(expectedTags, tags(translated[key]), `${locale}:${key}: tags`);
+    const openTags = [];
+    for (const [, close, tag] of translated[key].matchAll(/<(\/?)([A-Za-z][A-Za-z0-9]*)>/g)) {
+      if (!expectedTags.includes(tag)) continue;
+      if (close) assert.equal(openTags.pop(), tag, `${locale}:${key}: mismatched rich tags`);
+      else openTags.push(tag);
+    }
+    assert.deepEqual(openTags, [], `${locale}:${key}: unclosed rich tags`);
     assert.doesNotMatch(translated[key], /Untranslated|미번역|未翻译/u, `${locale}:${key}`);
     if (locale === "en" || locale === "ko") assert.doesNotMatch(translated[key], /\p{Script=Han}/u, `${locale}:${key}`);
   }
@@ -137,6 +145,16 @@ test("SDK bridge guidance preserves runtime, credential and model boundaries in 
     assert.ok(catalog["providers.sdkTokenHelp"].includes("SCOPEWEAVER_OPENCODE_TOKEN"), `${locale}: separate bridge credential`);
     assert.ok(catalog["providers.sdkModelHelp"].includes("providerID/modelID"), `${locale}: explicit native model ID`);
   }
+});
+
+test("Brazilian settings and provider text preserves controls and machine literals", () => {
+  const pt = catalogs["pt-BR"];
+  assert.equal(pt["interface.chatSaveAndRun"], "Salvar e executar");
+  assert.match(pt["settings.captureDisabled"], /<b>sem configuração de proxy e sem ferramentas de tráfego<\/b>/);
+  assert.match(pt["providers.ollamaKeyHelp"], /cabeçalho Bearer/);
+  assert.match(pt["providers.ollamaCloudWarning"], /OLLAMA_NO_CLOUD=1/);
+  assert.match(pt["providers.ollamaDefaultsHelp"], /Nenhum modelo é baixado ou executado automaticamente/);
+  assert.match(pt["providers.cheaperInferenceHelp"], /^Cheaper Inference .*max_completion_tokens/);
 });
 
 test("output-limit help states what 0 actually sends on each call path", () => {

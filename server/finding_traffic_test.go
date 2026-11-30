@@ -4,6 +4,7 @@ import (
 	"archive/zip"
 	"bytes"
 	"context"
+	"encoding/csv"
 	"encoding/json"
 	"fmt"
 	"go/ast"
@@ -13,6 +14,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -239,16 +241,28 @@ func TestFindingTrafficAPIAndExport(t *testing.T) {
 		t.Fatalf("missing attachments/links: %d %v", binaries, linked)
 	}
 	t.Run("Brazilian Portuguese export preserves evidence", func(t *testing.T) {
-		for _, tc := range []struct{ format, heading string }{
-			{"md-single", "# Relatório de achados de segurança"},
-			{"csv", "Quantidade de evidências de tráfego"},
-		} {
-			path := strings.Replace(exportURL, "format=md-zip", "format="+tc.format, 1) + "&lang=pt-BR"
-			response := req("GET", path, "")
-			if response.Code != 200 || !strings.Contains(response.Body.String(), tc.heading) ||
-				!strings.Contains(response.Body.String(), "bound evidence") {
-				t.Errorf("%s: localized heading or original value missing: %d %s", tc.format, response.Code, response.Body)
+		csvURL := strings.Replace(exportURL, "format=md-zip", "format=csv", 1)
+		readCSV := func(language string) [][]string {
+			t.Helper()
+			response := req("GET", csvURL+"&lang="+language, "")
+			if response.Code != 200 {
+				t.Fatal(response.Code, response.Body)
 			}
+			rows, err := csv.NewReader(response.Body).ReadAll()
+			if err != nil || len(rows) != 2 {
+				t.Fatalf("%s CSV: %v %v", language, rows, err)
+			}
+			return rows
+		}
+		enCSV, ptCSV := readCSV("en"), readCSV("pt-BR")
+		if !slices.Contains(ptCSV[0], "Quantidade de evidências de tráfego") || !slices.Equal(ptCSV[1], enCSV[1]) || ptCSV[1][0] != strconv.FormatInt(f.FindingID, 10) {
+			t.Fatalf("localized CSV altered stored fields: %v", ptCSV)
+		}
+		mdURL := strings.Replace(exportURL, "format=md-zip", "format=md-single", 1)
+		md := req("GET", mdURL+"&lang=pt-BR", "")
+		if md.Code != 200 || !strings.HasPrefix(md.Body.String(), "# Relatório de achados de segurança") ||
+			!strings.Contains(md.Body.String(), "Evidence API") || !strings.Contains(md.Body.String(), "bound evidence") {
+			t.Fatalf("localized Markdown lost a heading or stored value: %d %s", md.Code, md.Body)
 		}
 		response := req("GET", exportURL+"&lang=pt-BR", "")
 		if response.Code != 200 {
@@ -257,6 +271,9 @@ func TestFindingTrafficAPIAndExport(t *testing.T) {
 		ptArchive, err := zip.NewReader(bytes.NewReader(response.Body.Bytes()), int64(response.Body.Len()))
 		if err != nil {
 			t.Fatal(err)
+		}
+		if len(ptArchive.File) != len(archive.File) {
+			t.Fatal("localized archive changed the number of entries")
 		}
 		translated, attachments := false, 0
 		for _, entry := range ptArchive.File {
@@ -271,6 +288,16 @@ func TestFindingTrafficAPIAndExport(t *testing.T) {
 			}
 			if strings.HasSuffix(entry.Name, ".md") {
 				translated = bytes.Contains(content, []byte("## Visão geral")) && bytes.Contains(content, []byte("bound evidence"))
+			} else {
+				original, err := archive.Open(entry.Name)
+				if err != nil {
+					t.Fatal(err)
+				}
+				originalContent, err := io.ReadAll(original)
+				original.Close()
+				if err != nil || !bytes.Equal(content, originalContent) {
+					t.Fatalf("localized archive changed %s: %v", entry.Name, err)
+				}
 			}
 			if strings.HasSuffix(entry.Name, "/response.bin") {
 				attachments++

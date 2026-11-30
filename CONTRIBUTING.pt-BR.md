@@ -19,6 +19,22 @@ PostgreSQL descartáveis, com prefixo `scopeweaver_test_` ou
 verificado e eventuais pendências. Ao portar uma mudança do ARTEX, credite o
 commit e a autoria conforme o [guia original](CONTRIBUTING.md#requirements-for-a-pull-request).
 
+Use os comandos abaixo a partir da raiz do repositório. `make test-db` requer o
+PostgreSQL de testes e cria uma base descartável para a execução.
+
+```bash
+(cd third_party/norma && go test ./... -count=1)
+make test-db
+(cd web && npm ci && npm test && npm run build:static)
+(cd adapters/agent && npm ci && npm test && npm run check)
+node e2e/script-locales.mjs
+node tools/validate-landing.mjs
+```
+
+No Windows, execute `node e2e/windows-launcher.mjs` para conferir o launcher
+nativo. O [guia de verificação](docs/pt-BR/VERIFICATION.md) descreve os cenários
+de navegador e a configuração do banco descartável.
+
 ## Revisão e integração
 
 1. Crie uma branch `feat/*` ou `fix/*` a partir do `dev` atualizado.

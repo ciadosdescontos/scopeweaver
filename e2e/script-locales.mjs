@@ -114,6 +114,7 @@ try {
     for (const answer of ['y\n', 'Y\n']) {
       const reset = execute('reset-password.sh', ['--dsn', 'fixture-only', '-p', 'fixture-password'], answer, language.id);
       success(reset);
+      if (language.id === 'pt-BR') assert.match(reset.stdout, /Senha de administrador redefinida\./);
       assert.equal(contents('password'), 'fixture-password');
       assert.ok(!contents('psql-args').includes('fixture-password'));
       assert.ok(contents('sql').includes("crypt(:'newpw', gen_salt('bf', 10))"));
@@ -130,6 +131,7 @@ try {
     clean('docker');
     const updated = execute('update.sh', [], '\n', language.id);
     success(updated);
+    if (language.id === 'pt-BR') assert.match(updated.stdout, /Atualizado: http:\/\/localhost:8787\./);
     assert.equal(contents('docker'), 'compose version\ncompose build scopeweaver\ncompose up -d scopeweaver\n');
     assert.equal(contents('.env'), 'POSTGRES_PASSWORD=fixture-existing\n');
     const invalid = execute('update.sh', [], 'invalid\n', language.id);

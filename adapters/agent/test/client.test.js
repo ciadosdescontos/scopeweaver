@@ -42,13 +42,13 @@ test("all canonical languages configure the adapter and reach Accept-Language un
     res.end(JSON.stringify({ language: req.headers["accept-language"] }));
   });
   assert.equal(configFromEnv({}).language, "en");
-  for (const language of ["en", "ko", "zh-Hans", "zh-Hant", "ja", "es"]) {
+  for (const language of SUPPORTED_LANGUAGES) {
     expected = language;
     const config = configFromEnv({ SCOPEWEAVER_URL: url, SCOPEWEAVER_TOKEN: "fixture-token", SCOPEWEAVER_LANGUAGE: language });
     assert.equal(config.language, language);
     assert.deepEqual(await new ScopeWeaverClient(config).request("/api/settings"), { language });
   }
-  for (const language of ["xx", "zh", "zh-CN", "zh-TW", "ja-JP", "es-MX", "EN", "en-US", "en\n"]) {
+  for (const language of ["xx", "zh", "zh-CN", "zh-TW", "ja-JP", "es-MX", "pt-PT", "EN", "en-US", "en\n"]) {
     assert.throws(() => configFromEnv({ SCOPEWEAVER_LANGUAGE: language }), /SCOPEWEAVER_LANGUAGE/);
   }
 });
@@ -401,6 +401,7 @@ test("copied standalone adapter includes all message resources without checkout 
         if (language === 'pt-BR') {
           assert.equal(client.t('response.failed'), 'Falha na requisição');
           assert.equal(tools[0].title, 'Disponibilidade do ScopeWeaver');
+          assert.throws(() => configFromEnv({ SCOPEWEAVER_LANGUAGE: language, SCOPEWEAVER_TIMEOUT_MS: '0' }), /deve ser um número inteiro/);
         }
       }
     `], { cwd: copied, encoding: "utf8", timeout: 10000 });
