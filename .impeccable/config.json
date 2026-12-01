@@ -1,3 +1,27 @@
 {
-  "buildPath": "code"
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "landing/pt-BR/index.html"
+        ],
+        "createdAt": "2026-11-30T20:08:05.678Z",
+        "reason": "Agent: Chromium at 320, 390 and 1440px measured 17.93:1 for the skip link with keyboard focus, including simultaneous hover. The hidden unfocused state cannot be hovered."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "landing/pt-BR/index.html"
+        ],
+        "createdAt": "2026-11-30T20:08:05.808Z",
+        "reason": "Agent: Chromium at 320, 390 and 1440px verified the inherited screenshot frames, code bars and lightbox have visible text insets of at least 10px vertically. The full-width band has at least 52px block padding; its edge-to-edge background is intentional in DESIGN.md."
+      }
+    ]
+  }
 }

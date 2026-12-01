@@ -35,6 +35,29 @@ No Windows, execute `node e2e/windows-launcher.mjs` para conferir o launcher
 nativo. O [guia de verificação](docs/pt-BR/VERIFICATION.md) descreve os cenários
 de navegador e a configuração do banco descartável.
 
+## Manutenção do fork
+
+`origin` aponta para [ciadosdescontos/scopeweaver](https://github.com/ciadosdescontos/scopeweaver).
+`upstream` traz as atualizações de
+[cskwork/scopeweaver](https://github.com/cskwork/scopeweaver).
+
+Depois de clonar o fork, configure o remoto de consulta.
+
+```bash
+git remote add upstream https://github.com/cskwork/scopeweaver.git
+git remote set-url --push upstream DISABLED
+git config remote.pushDefault origin
+git fetch upstream --no-tags
+```
+
+Execute o `fetch` novamente para consultar atualizações. Revise as mudanças
+em `upstream/dev` e integre-as em `dev` do fork pelo fluxo abaixo. Use `origin`
+para publicar as branches do fork. Se o GitHub tiver apenas `main`, publique a
+base revisada de `dev` antes de abrir um PR para essa branch.
+
+Mantenha arquivos de ambiente, dados de execução e logs gerados de verificação
+fora do Git. Versione os exemplos de configuração com o código que os usa.
+
 ## Revisão e integração
 
 1. Crie uma branch `feat/*` ou `fix/*` a partir do `dev` atualizado.

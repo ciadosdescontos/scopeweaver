@@ -14,6 +14,14 @@ English · [한국어](README.ko.md) · [简体中文](README.zh-Hans.md) · [�
 
 ---
 
+## Fork
+
+This fork adds Brazilian Portuguese and tracks changes from the original
+ScopeWeaver repository. Clone [the fork](https://github.com/ciadosdescontos/scopeweaver)
+and follow the [fork maintenance guide](CONTRIBUTING.md#maintaining-the-fork).
+Build from the fork checkout to run its changes. The inherited release links,
+container image references, and in-app updater point to upstream distributions.
+
 ## Language
 
 English is the default. Select English, Korean, Simplified Chinese (`zh-Hans`), Traditional Chinese

@@ -82,6 +82,29 @@ first API language, SSE reconnect/filter preservation and rendered number format
 
 Describe in the PR what you ran and anything you could not run.
 
+## Maintaining the fork
+
+`origin` is [ciadosdescontos/scopeweaver](https://github.com/ciadosdescontos/scopeweaver).
+`upstream` is the source of updates from
+[cskwork/scopeweaver](https://github.com/cskwork/scopeweaver).
+
+After cloning the fork, set up the fetch-only upstream remote.
+
+```bash
+git remote add upstream https://github.com/cskwork/scopeweaver.git
+git remote set-url --push upstream DISABLED
+git config remote.pushDefault origin
+git fetch upstream --no-tags
+```
+
+Fetch upstream again when checking for updates. Review changes against
+`upstream/dev` and integrate them into the fork's `dev` through the review process
+below. Use `origin` to publish the fork's branches. If the fork has only `main`
+on GitHub, publish its reviewed `dev` base before opening a PR against it.
+
+Keep local environment files, runtime data, and generated proof logs out of Git.
+Commit changes to example configuration alongside the source that uses it.
+
 ## Review and merging
 
 Create each `feat/*` or `fix/*` branch from the latest `dev`, and open its PR against `dev`.

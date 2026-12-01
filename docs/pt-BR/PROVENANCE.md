@@ -6,6 +6,10 @@ commit `160fe13`. O projeto é mantido separadamente em
 [licença AGPL-3.0](../../LICENSE), os créditos dos autores e o histórico do
 projeto original acompanham a distribuição.
 
+[ciadosdescontos/scopeweaver](https://github.com/ciadosdescontos/scopeweaver) é
+um fork de `cskwork/scopeweaver` no GitHub e acrescenta o português do Brasil.
+Consulte o [guia de manutenção](../../CONTRIBUTING.pt-BR.md#manutenção-do-fork).
+
 O módulo Go é `github.com/cskwork/scopeweaver`. O ponto de entrada é
 `./cmd/scopeweaver`, e os pacotes seguem
 `scopeweaver-<version>-<os>-<arch>.zip`. Variáveis `ARTEX_*`, algumas opções de

@@ -99,6 +99,7 @@ await step("[pt-BR] browser language alone keeps the selector in English", async
     await p.goto(`${base}/setup`);
     await localeSelector(p).waitFor();
     check(await p.evaluate(() => navigator.language) === "pt-BR", "Portuguese browser locale not set");
+    check(await localeSelector(p).locator("option").first().getAttribute("value") === "pt-BR", "Brazilian Portuguese is not the first option");
     check(await localeSelector(p).inputValue() === "en", "browser language changed the explicit preference");
   } finally { await context.close(); }
 });

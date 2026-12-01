@@ -8,6 +8,15 @@ integrada e PostgreSQL. Use-o somente para pesquisa em sistemas próprios em
 ambientes locais isolados. As condições completas constam na
 [licença e nas regras de uso](README.md#license-and-disclaimer).
 
+## Fork
+
+Este fork adiciona português do Brasil e acompanha as mudanças do repositório
+original do ScopeWeaver. Clone [o fork](https://github.com/ciadosdescontos/scopeweaver)
+e consulte o [guia de manutenção](CONTRIBUTING.pt-BR.md#manutenção-do-fork).
+Compile a partir do checkout do fork para rodar suas mudanças. Os links de
+releases, as referências a imagens publicadas e o atualizador do aplicativo
+apontam para as distribuições do projeto original.
+
 ## Idioma
 
 Selecione **Português (Brasil)** no seletor da interface. O navegador lembra sua

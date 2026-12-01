@@ -4,6 +4,10 @@ English · [한국어](ko/PROVENANCE.md) · [简体中文](zh-Hans/PROVENANCE.md
 
 ScopeWeaver is a standalone derivative of [Autumn-27/ARTEX](https://github.com/Autumn-27/ARTEX), based on commit `160fe13`. It is maintained separately at [cskwork/scopeweaver](https://github.com/cskwork/scopeweaver), without a GitHub fork-network relationship.
 
+[ciadosdescontos/scopeweaver](https://github.com/ciadosdescontos/scopeweaver) is
+a GitHub fork of `cskwork/scopeweaver`. It adds the Brazilian Portuguese locale.
+See the [fork maintenance guide](../CONTRIBUTING.md#maintaining-the-fork).
+
 The ScopeWeaver modifications dated **2026-10-02** cover the product name, English-default/Korean-selectable interface and messages, documentation and bundled agent guidance, setup/build/start/update/password-reset prompts, report and agent language handling, and distribution naming. The executable is `scopeweaver` (`scopeweaver.exe` on Windows); archive names follow `scopeweaver-<version>-<os>-<arch>.zip`. Docker Compose builds the checked-out source locally. The configured release workflow targets this repository and GHCR.
 
 The original `LICENSE` is retained unchanged. Original authorship, contributor acknowledgments and upstream changelog history remain attributed to ARTEX. The Go module is `github.com/cskwork/scopeweaver`, the source entry point is `./cmd/scopeweaver`, and `SCOPEWEAVER_*` configuration variables are primary; legacy `ARTEX_*` environment variable fallbacks, `artex` database defaults, and the `ARTEX` login username remain for upgrade compatibility.
