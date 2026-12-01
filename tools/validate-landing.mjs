@@ -2,7 +2,7 @@
 /* Integrity check for the ScopeWeaver landing page.
    Lives outside landing/ so it is never published. Verifies that every
    referenced asset exists, that relative paths resolve under /scopeweaver/
-   and each locale subdirectory, that six-language structural parity holds, and that no
+   and each locale subdirectory, that seven-language structural parity holds, and that no
    planning/seed/contract metadata leaked into the shipped folder. */
 
 import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
@@ -25,6 +25,7 @@ const ok = (m) => {
 
 /* --- 1. Referenced assets resolve relative to each HTML file --- */
 const locales = JSON.parse(readFileSync(join(root, "locale", "definitions.json"), "utf8")).locales;
+const publicURL = id => `https://cskwork.github.io/scopeweaver/${id === "en" ? "" : `${id}/`}`;
 const pages = locales.map(({id: lang}) => {
   const base = lang === "en" ? landing : join(landing, lang);
   return { file: join(base, "index.html"), base, lang };
@@ -43,6 +44,9 @@ for (const { file, base, lang } of pages) {
   if (!new RegExp(`<html lang="${lang}"`).test(html))
     fail(`${lang}: <html lang="${lang}"> missing`);
   else ok(`${lang}: html lang is "${lang}"`);
+  const canonical = [...html.matchAll(/<link\b[^>]+>/g)].find(([tag]) => tag.includes('rel="canonical"'))?.[0];
+  if (!canonical?.includes(`href="${publicURL(lang)}"`))
+    fail(`${lang}: missing canonical URL`);
 
   let m;
   const refs = new Set();
@@ -89,16 +93,29 @@ for (const { file, lang } of pages) {
   for (const { id: other } of locales) {
     if (other === lang) continue;
     const href = lang === "en" ? `${other}/` : other === "en" ? "../" : `../${other}/`;
-    if (!html.includes(`href="${href}"`) && !html.includes(`href="${href}index.html"`)) fail(`${lang}: missing language link to ${other}`);
+    const matches = [...html.matchAll(/<a\b[^>]+>/g)].some(([tag]) => tag.includes(`hreflang="${other}"`) &&
+      (tag.includes(`href="${href}"`) || tag.includes(`href="${href}index.html"`)));
+    if (!matches) fail(`${lang}: missing language link to ${other}`);
     else ok(`${lang}: links to ${other}`);
-    const canonical = `https://cskwork.github.io/scopeweaver/${other === "en" ? "" : `${other}/`}`;
-    if (!html.includes(`hreflang="${other}" href="${canonical}"`)) fail(`${lang}: missing alternate metadata for ${other}`);
+    if (!html.includes(`hreflang="${other}" href="${publicURL(other)}"`)) fail(`${lang}: missing alternate metadata for ${other}`);
   }
   const figures = (html.match(/<figure/g) || []).length;
   const captions = (html.match(/figcaption class="demo"/g) || []).length;
   if (captions < figures) fail(`${lang}: ${figures} figures but only ${captions} demo captions`);
   else ok(`${lang}: ${captions} demo captions for ${figures} figures`);
+  if (lang === "pt-BR") {
+    for (const [fig] of html.matchAll(/<figure\b[^>]*>[\s\S]*?<\/figure>/g)) {
+      if (!/<figcaption\b[^>]*class="demo"[^>]*>[^<]*em inglês[^<]*dados fictícios/.test(fig))
+        fail(`${lang}: every figure must identify the English demo screenshot`);
+    }
+  }
 }
+
+const sitemap = readFileSync(join(landing, "sitemap.xml"), "utf8");
+const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);
+if (JSON.stringify(locations.sort()) !== JSON.stringify(locales.map(({ id }) => publicURL(id)).sort()))
+  fail("sitemap must list each shipped locale once");
+else ok("sitemap lists each shipped locale once");
 
 /* --- 3. Copy buttons preserve executable source commands, including casing --- */
 function copiedCodeChanges(source, translated) {

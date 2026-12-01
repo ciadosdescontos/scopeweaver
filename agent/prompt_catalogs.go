@@ -28,6 +28,13 @@ func init() {
 		"workerTaskTimeoutDefault":  workerTaskTimeoutDefault,
 		"plannerTaskTimeoutDefault": plannerTaskTimeoutDefault,
 	}
+	// Keep operational instructions verbatim for the Brazilian presentation locale.
+	for _, source := range templates {
+		locale.RegisterAll(map[string]map[locale.Lang]string{source: {locale.PtBR: source}})
+	}
+	locale.RegisterAll(map[string]map[locale.Lang]string{DefaultAssistantPrompt: {
+		locale.PtBR: "Você é um assistente de IA. Responda com clareza e precisão. Use as ferramentas disponíveis quando necessário, cumpra somente o pedido do usuário e jamais invente informações.",
+	}})
 	for _, lang := range []locale.Lang{locale.ZhHans, locale.ZhHant, locale.Ja, locale.Es} {
 		raw, err := translatedPromptFiles.ReadFile("prompt_" + string(lang) + ".json")
 		if err != nil {

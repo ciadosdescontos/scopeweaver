@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>ScopeWeaver — console auto-hospedado para pesquisa de segurança com múltiplos agentes</title>
+    <meta
+      name="description"
+      content="O ScopeWeaver é um console auto-hospedado que reúne planejamento, atividade dos agentes, escopo dos ativos, cobertura e achados para pesquisa de segurança em ambientes locais isolados. Backend em Go, Next.js integrado e PostgreSQL. Licença AGPL-3.0."
+    />
+    <link rel="canonical" href="https://cskwork.github.io/scopeweaver/pt-BR/" />
+    <link rel="alternate" hreflang="en" href="https://cskwork.github.io/scopeweaver/" />
+    <link rel="alternate" hreflang="ko" href="https://cskwork.github.io/scopeweaver/ko/" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://cskwork.github.io/scopeweaver/zh-Hans/" />
+    <link rel="alternate" hreflang="zh-Hant" href="https://cskwork.github.io/scopeweaver/zh-Hant/" />
+    <link rel="alternate" hreflang="ja" href="https://cskwork.github.io/scopeweaver/ja/" />
+    <link rel="alternate" hreflang="es" href="https://cskwork.github.io/scopeweaver/es/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://cskwork.github.io/scopeweaver/pt-BR/" />
+    <link rel="alternate" hreflang="x-default" href="https://cskwork.github.io/scopeweaver/" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ScopeWeaver" />
+    <meta
+      property="og:title"
+      content="ScopeWeaver — console auto-hospedado para pesquisa de segurança com múltiplos agentes"
+    />
+    <meta
+      property="og:description"
+      content="Planejamento, atividade dos agentes, escopo dos ativos, cobertura e achados em um console auto-hospedado para pesquisa em ambientes locais isolados."
+    />
+    <meta property="og:url" content="https://cskwork.github.io/scopeweaver/pt-BR/" />
+    <meta property="og:image" content="https://cskwork.github.io/scopeweaver/assets/img/og-en.jpg" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale:alternate" content="ko_KR" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link
+      rel="preload"
+      href="../assets/fonts/schibsted-grotesk-latin-wght.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Ir para o conteúdo</a>
+
+    <header class="site-header">
+      <div class="wrap site-header__inner">
+        <a class="brand" href="./" aria-label="Página inicial do ScopeWeaver">
+          <img src="../assets/img/scopeweaver.svg" alt="" width="30" height="30" />
+          ScopeWeaver
+        </a>
+
+        <nav class="primary-nav" aria-label="Navegação principal">
+          <button
+            class="nav-toggle"
+            type="button"
+            popovertarget="primary-nav"
+            popovertargetaction="toggle"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+            aria-label="Menu"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+            <span class="nav-toggle__label">Menu</span>
+          </button>
+          <ul class="primary-nav__list" id="primary-nav" popover="auto">
+            <li><a href="#walkthrough">Visão geral</a></li>
+            <li><a href="#bridge">Integração com agentes</a></li>
+            <li><a href="#install">Instalar</a></li>
+            <li><a href="#requirements">Requisitos</a></li>
+            <li><a href="#limits">Limites</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-tools">
+          <details class="lang-switch language-menu">
+            <summary aria-label="Idioma">PT</summary>
+            <div class="language-options">
+              <a href="../" lang="en" hreflang="en">English</a>
+              <a href="../ko/" lang="ko" hreflang="ko">한국어</a>
+              <a href="../zh-Hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+              <a href="../zh-Hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+              <a href="../ja/" lang="ja" hreflang="ja">日本語</a>
+              <a href="../es/" lang="es" hreflang="es">Español</a>
+              <span aria-current="page">Português (Brasil)</span>
+            </div>
+          </details>
+          <a
+            class="ghlink"
+            href="https://github.com/cskwork/scopeweaver"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z" />
+            </svg>
+            <span class="ghlink-text">GitHub</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <!-- ============ HERO ============ -->
+      <section class="hero">
+        <div class="wrap hero__inner">
+          <div class="hero__lede">
+            <h1>
+              Um console auto-hospedado para
+              <span class="accent">pesquisa de segurança com múltiplos agentes</span>.
+            </h1>
+            <p class="hero__offer">
+              O ScopeWeaver reúne planejamento, atividade dos agentes, escopo dos ativos, cobertura e achados em uma interface de revisão. Ele roda na sua máquina e é destinado a laboratórios locais isolados.
+            </p>
+            <div class="hero__actions">
+              <a
+                class="btn btn--primary"
+                href="https://github.com/cskwork/scopeweaver/releases/tag/v0.1.0"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" />
+                </svg>
+                Baixar v0.1.0
+              </a>
+              <a class="btn btn--ghost" href="#install">Guia de instalação</a>
+            </div>
+            <p class="hero__stack">
+              <strong>Backend em Go · Next.js integrado · PostgreSQL.</strong>
+              Licença AGPL-3.0.
+            </p>
+          </div>
+
+          <div class="hero__media">
+            <figure class="shot">
+              <div class="shot__frame">
+                <div class="shot__bar">
+                  <span class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="shot__label">localhost:8787 · Painel</span>
+                  <button class="shot__zoom" type="button" aria-label="Ampliar captura do painel em localhost:8787">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
+                    <span>Ampliar</span>
+                  </button>
+                </div>
+                <picture>
+                  <source media="(min-width: 700px)" srcset="../assets/img/en-dashboard-1440.webp" type="image/webp" width="1440" height="1000" />
+                  <img
+                    src="../assets/img/en-dashboard-960.webp"
+                    width="1440"
+                    height="1000"
+                    alt="Painel do ScopeWeaver com tarefas ativas, atividade dos agentes e resumos de cobertura na interface em inglês."
+                    fetchpriority="high"
+                  />
+                </picture>
+              </div>
+              <figcaption class="demo">
+                Interface em inglês com dados fictícios de demonstração.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ WALKTHROUGH ============ -->
+      <section class="section" id="walkthrough" aria-labelledby="walk-h" tabindex="-1">
+        <div class="wrap">
+          <div class="section__head">
+            <h2 id="walk-h">Acompanhe uma tarefa pelas telas do aplicativo</h2>
+            <p>
+              O ScopeWeaver representa <em>os ativos</em> e
+              <em>a cobertura dos testes</em> em dois grafos relacionados. O grafo de ativos é compartilhado e cada tarefa tem seu próprio grafo de exploração. Selecione uma tela para ver cada etapa.
+            </p>
+          </div>
+
+          <div class="walk-wrap"><div class="walk">
+            <div class="walk__media">
+              <figure class="tabpanel" id="panel-dashboard" role="tabpanel" aria-labelledby="tab-dashboard" tabindex="0">
+                <div class="shot__frame">
+                  <div class="shot__bar">
+                  <span class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="shot__label">Painel</span>
+                  <button class="shot__zoom" type="button" aria-label="Ampliar captura do painel">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
+                    <span>Ampliar</span>
+                  </button>
+                </div>
+                  <picture>
+                    <source media="(min-width: 700px)" srcset="../assets/img/en-dashboard-1440.webp" type="image/webp" width="1440" height="1000" />
+                    <img src="../assets/img/en-dashboard-960.webp" width="1440" height="1000" alt="Painel com visão geral das tarefas e atividade recente dos agentes." loading="lazy" decoding="async" />
+                  </picture>
+                </div>
+                <figcaption class="demo">Interface em inglês com dados fictícios de demonstração.</figcaption>
+              </figure>
+
+              <figure class="tabpanel" id="panel-tasks" role="tabpanel" aria-labelledby="tab-tasks" hidden="until-found">
+                <div class="shot__frame">
+                  <div class="shot__bar">
+                  <span class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="shot__label">Tarefas</span>
+                  <button class="shot__zoom" type="button" aria-label="Ampliar captura da lista de tarefas">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
+                    <span>Ampliar</span>
+                  </button>
+                </div>
+                  <picture>
+                    <source media="(min-width: 700px)" srcset="../assets/img/en-tasks-1440.webp" type="image/webp" width="1440" height="1000" />
+                    <img src="../assets/img/en-tasks-960.webp" width="1440" height="1000" alt="Lista de tarefas com status, quantidade de agentes e exploração por tarefa." loading="lazy" decoding="async" />
+                  </picture>
+                </div>
+                <figcaption class="demo">Interface em inglês com dados fictícios de demonstração.</figcaption>
+              </figure>
+
+              <figure class="tabpanel" id="panel-findings" role="tabpanel" aria-labelledby="tab-findings" hidden="until-found">
+                <div class="shot__frame">
+                  <div class="shot__bar">
+                  <span class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="shot__label">Achados</span>
+                  <button class="shot__zoom" type="button" aria-label="Ampliar captura da lista de achados">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
+                    <span>Ampliar</span>
+                  </button>
+                </div>
+                  <picture>
+                    <source media="(min-width: 700px)" srcset="../assets/img/en-findings-1440.webp" type="image/webp" width="1440" height="1000" />
+                    <img src="../assets/img/en-findings-960.webp" width="1440" height="1000" alt="Lista de achados com evidências registradas e detalhes do relatório." loading="lazy" decoding="async" />
+                  </picture>
+                </div>
+                <figcaption class="demo">Interface em inglês com dados fictícios de demonstração.</figcaption>
+              </figure>
+
+              <figure class="tabpanel" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" hidden="until-found">
+                <div class="shot__frame">
+                  <div class="shot__bar">
+                  <span class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="shot__label">Configurações do sistema</span>
+                  <button class="shot__zoom" type="button" aria-label="Ampliar captura das configurações do sistema">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
+                    <span>Ampliar</span>
+                  </button>
+                </div>
+                  <picture>
+                    <source media="(min-width: 700px)" srcset="../assets/img/en-settings-1440.webp" type="image/webp" width="1440" height="1000" />
+                    <img src="../assets/img/en-settings-960.webp" width="1440" height="1000" alt="Configurações do sistema com simultaneidade de agentes, versão e opções de atualização." loading="lazy" decoding="async" />
+                  </picture>
+                </div>
+                <figcaption class="demo">Interface em inglês com dados fictícios de demonstração.</figcaption>
+              </figure>
+
+              <figure class="tabpanel" id="panel-llm" role="tabpanel" aria-labelledby="tab-llm" hidden="until-found">
+                <div class="shot__frame">
+                  <div class="shot__bar">
+                  <span class="shot__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="shot__label">LLM · Novo</span>
+                  <button class="shot__zoom" type="button" aria-label="Ampliar captura do formulário de LLM">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
+                    <span>Ampliar</span>
+                  </button>
+                </div>
+                  <picture>
+                    <source media="(min-width: 700px)" srcset="../assets/img/en-llm-templates-1440.webp" type="image/webp" width="1440" height="1000" />
+                    <img src="../assets/img/en-llm-templates-960.webp" width="1440" height="1000" alt="Formulário de configuração de LLM com modelos para o provedor GLM-5.3." loading="lazy" decoding="async" />
+                  </picture>
+                </div>
+                <figcaption class="demo">Interface em inglês com dados fictícios de demonstração.</figcaption>
+              </figure>
+            </div>
+
+            <div class="tablist" role="tablist" aria-orientation="vertical" aria-label="Telas do aplicativo">
+              <button class="tab" id="tab-dashboard" role="tab" aria-selected="true" aria-controls="panel-dashboard" tabindex="0" type="button">
+                <span class="tab__title"><span class="tab__step">acompanhar</span> Painel</span>
+                <span class="tab__desc">O painel reúne as tarefas, seus agentes e as atividades recentes para que você possa retomar o trabalho de onde parou.</span>
+              </button>
+              <button class="tab" id="tab-tasks" role="tab" aria-selected="false" aria-controls="panel-tasks" tabindex="-1" type="button">
+                <span class="tab__title"><span class="tab__step">consultar</span> Tarefas</span>
+                <span class="tab__desc">A lista mostra o andamento de cada tarefa. Nos detalhes, você pode consultar os registros de ativos, observações e achados.</span>
+              </button>
+              <button class="tab" id="tab-findings" role="tab" aria-selected="false" aria-controls="panel-findings" tabindex="-1" type="button">
+                <span class="tab__title"><span class="tab__step">revisar</span> Achados</span>
+                <span class="tab__desc">Consulte as evidências e o relatório de cada achado. A interface mantém o registro das aprovações e dos resultados da revisão.</span>
+              </button>
+              <button class="tab" id="tab-settings" role="tab" aria-selected="false" aria-controls="panel-settings" tabindex="-1" type="button">
+                <span class="tab__title"><span class="tab__step">configurar</span> Configurações do sistema</span>
+                <span class="tab__desc">Ajuste a quantidade de agentes por tarefa, cujo padrão é três, selecione o idioma da interface e gerencie a versão e as atualizações.</span>
+              </button>
+              <button class="tab" id="tab-llm" role="tab" aria-selected="false" aria-controls="panel-llm" tabindex="-1" type="button">
+                <span class="tab__title"><span class="tab__step">provedores</span> Modelos de configuração de LLM</span>
+                <span class="tab__desc">O formulário LLM → Novo oferece modelos de configuração para GLM-5.3. Você fornece sua própria chave de API. Selecionar um modelo apenas preenche o formulário.</span>
+              </button>
+            </div>
+          </div>
+</div>
+        </div>
+      </section>
+
+      <!-- ============ AGENT BRIDGE ============ -->
+      <section class="section section--deferred band-dark" id="bridge" aria-labelledby="bridge-h" tabindex="-1">
+        <div class="wrap">
+          <div class="section__head">
+            <h2 id="bridge-h">Integração com seu agente de programação</h2>
+            <p>
+              Um adaptador local conecta Claude Code, Codex e Pi à API autenticada do ScopeWeaver para consultar progresso, cobertura e achados.
+            </p>
+          </div>
+
+          <div class="bridge-wrap"><div class="bridge">
+            <div class="bridge__body">
+              <p class="agent-line">
+                <strong>Controle pelo adaptador.</strong>
+                O ScopeWeaver mantém o planejador, os agentes e a configuração do modelo em seu próprio servidor. Use uma chave de API do seu provedor de LLM. As consultas estão disponíveis por padrão. As operações de escrita exigem
+                <code>SCOPEWEAVER_ALLOW_WRITES=true</code>.
+              </p>
+
+              <div class="agent-tabs" role="tablist" aria-label="Agente de programação">
+                <button class="agent-tab" id="at-claude" role="tab" aria-selected="true" aria-controls="ap-claude" tabindex="0" type="button">Claude Code</button>
+                <button class="agent-tab" id="at-codex" role="tab" aria-selected="false" aria-controls="ap-codex" tabindex="-1" type="button">Codex</button>
+                <button class="agent-tab" id="at-pi" role="tab" aria-selected="false" aria-controls="ap-pi" tabindex="-1" type="button">Pi</button>
+              </div>
+
+              <div class="agent-panel" id="ap-claude" role="tabpanel" aria-labelledby="at-claude" tabindex="0">
+                <div class="codeblock">
+                  <div class="code-toolbar">
+                    <span class="code-status visually-hidden" role="status" aria-live="polite"></span>
+                    <button class="copy-btn" type="button" command="--copy" commandfor="code-claude" data-copy-target="#code-claude" aria-label="Copiar">
+                      <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a2 2 0 012-2h10" /></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                      <span class="copy-btn__text">Copiar</span>
+                    </button>
+                  </div>
+                  <pre class="code-scroll" tabindex="0" role="region" aria-label="Comando do adaptador para Claude Code"><code id="code-claude"><span class="tok-cmd">claude</span> mcp add <span class="tok-flag">--transport</span> stdio scopeweaver \
+  -- node /absolute/path/scopeweaver/adapters/agent/src/mcp.js</code></pre>
+                </div>
+              </div>
+
+              <div class="agent-panel" id="ap-codex" role="tabpanel" aria-labelledby="at-codex" hidden="until-found">
+                <div class="codeblock">
+                  <div class="code-toolbar">
+                    <span class="code-status visually-hidden" role="status" aria-live="polite"></span>
+                    <button class="copy-btn" type="button" command="--copy" commandfor="code-codex" data-copy-target="#code-codex" aria-label="Copiar">
+                      <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a2 2 0 012-2h10" /></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                      <span class="copy-btn__text">Copiar</span>
+                    </button>
+                  </div>
+                  <pre class="code-scroll" tabindex="0" role="region" aria-label="Comando do adaptador para Codex"><code id="code-codex"><span class="tok-cmd">codex</span> mcp add scopeweaver \
+  -- node /absolute/path/scopeweaver/adapters/agent/src/mcp.js</code></pre>
+                </div>
+              </div>
+
+              <div class="agent-panel" id="ap-pi" role="tabpanel" aria-labelledby="at-pi" hidden="until-found">
+                <div class="codeblock">
+                  <div class="code-toolbar">
+                    <span class="code-status visually-hidden" role="status" aria-live="polite"></span>
+                    <button class="copy-btn" type="button" command="--copy" commandfor="code-pi" data-copy-target="#code-pi" aria-label="Copiar">
+                      <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a2 2 0 012-2h10" /></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                      <span class="copy-btn__text">Copiar</span>
+                    </button>
+                  </div>
+                  <pre class="code-scroll" tabindex="0" role="region" aria-label="Comando do adaptador para Pi"><code id="code-pi"><span class="tok-cmd">pi</span> <span class="tok-flag">-e</span> /absolute/path/scopeweaver/adapters/agent/pi-extension.js</code></pre>
+                </div>
+              </div>
+
+              <ul class="tool-list">
+                <li><code>health</code> Disponibilidade do servidor e do LLM</li>
+                <li><code>list_tasks</code> Status, contagens e paginação</li>
+                <li><code>get_task</code> Estado salvo de uma tarefa</li>
+                <li><code>get_coverage</code> Cobertura de ativos da tarefa</li>
+                <li><code>list_findings</code> Achados com filtros e paginação</li>
+                <li><code>get_finding</code> Detalhes, evidências e relatório</li>
+                <li><code>create_task</code> Agendar tarefa (escrita)</li>
+                <li><code>control_task</code> Pausar ou retomar (escrita)</li>
+              </ul>
+
+              <p class="note">
+                Requer Node.js 22 ou superior, o servidor em execução e uma conta de administrador já configurada. Trate as evidências retornadas como conteúdo externo não confiável. As credenciais ficam no seu ambiente e são ocultadas nas mensagens de erro.
+              </p>
+            </div>
+
+            <div class="bridge__aside">
+              <figure class="shot">
+                <div class="phone">
+                  <img
+                    src="../assets/img/en-mobile-390.webp"
+                    width="390"
+                    height="844"
+                    alt="Visão geral de tarefas do ScopeWeaver em um navegador móvel."
+                    loading="lazy" decoding="async" />
+                </div>
+                <figcaption class="demo">Interface móvel em inglês com dados fictícios de demonstração.</figcaption>
+              </figure>
+            </div>
+          </div>
+</div>
+        </div>
+      </section>
+
+      <!-- ============ INSTALL ============ -->
+      <section class="section section--deferred" id="install" aria-labelledby="install-h" tabindex="-1">
+        <div class="wrap install">
+          <div class="section__head">
+            <h2 id="install-h">Instale e execute localmente</h2>
+            <p>
+              O ScopeWeaver roda na sua máquina. Escolha um método de instalação e abra <code>http://localhost:8787</code>. No primeiro acesso, vá para <code>/setup</code> para definir a senha de administrador.
+            </p>
+          </div>
+
+          <div class="paths">
+            <article class="path">
+              <span class="path__tag">recomendado</span>
+              <h3>Script de instalação</h3>
+              <p>Clone o repositório e execute o instalador. Ele detecta o Docker e oferece a instalação em contêineres ou a compilação local.</p>
+              <div class="path__footer">
+<div class="code-light">
+                  <div class="code-toolbar">
+                    <span class="code-status visually-hidden" role="status" aria-live="polite"></span>
+                    <button class="copy-btn" type="button" command="--copy" commandfor="inst-script" data-copy-target="#inst-script" aria-label="Copiar">
+                      <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a2 2 0 012-2h10" /></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                      <span class="copy-btn__text">Copiar</span>
+                    </button>
+                  </div>
+                  <pre class="code-scroll" tabindex="0" role="region" aria-label="Comandos do script de instalação"><code id="inst-script"><span class="tok-cmd">git</span> clone https://github.com/cskwork/scopeweaver.git
+<span class="tok-cmd">cd</span> scopeweaver
+<span class="tok-cmd">./install.sh</span></code></pre>
+                </div>
+              </div>
+            </article>
+
+            <article class="path">
+              <span class="path__tag">Docker</span>
+              <h3>Docker Compose</h3>
+              <p>Defina uma senha para o PostgreSQL em <code>.env</code>. O Compose compila a imagem a partir do código-fonte e inicia o PostgreSQL junto com o aplicativo.</p>
+              <div class="path__footer">
+<div class="code-light">
+                  <div class="code-toolbar">
+                    <span class="code-status visually-hidden" role="status" aria-live="polite"></span>
+                    <button class="copy-btn" type="button" command="--copy" commandfor="inst-docker" data-copy-target="#inst-docker" aria-label="Copiar">
+                      <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a2 2 0 012-2h10" /></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                      <span class="copy-btn__text">Copiar</span>
+                    </button>
+                  </div>
+                  <pre class="code-scroll" tabindex="0" role="region" aria-label="Comandos de instalação com Docker Compose"><code id="inst-docker"><span class="tok-cmd">cp</span> .env.example .env
+<span class="tok-cmd">docker</span> compose up -d --build</code></pre>
+                </div>
+              </div>
+            </article>
+
+            <article class="path">
+              <span class="path__tag">pré-compilado</span>
+              <h3>Pacote da versão</h3>
+              <p>Baixe o pacote para sua plataforma, configure a conexão com o banco e inicie pelo script supervisor.</p>
+              <div class="path__footer">
+<div class="code-light">
+                  <div class="code-toolbar">
+                    <span class="code-status visually-hidden" role="status" aria-live="polite"></span>
+                    <button class="copy-btn" type="button" command="--copy" commandfor="inst-bin" data-copy-target="#inst-bin" aria-label="Copiar">
+                      <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a2 2 0 012-2h10" /></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+                      <span class="copy-btn__text">Copiar</span>
+                    </button>
+                  </div>
+                  <pre class="code-scroll" tabindex="0" role="region" aria-label="Comandos para iniciar pelo pacote da versão"><code id="inst-bin"><span class="tok-cmd">cp</span> config.example.json config.json
+<span class="tok-cmd">./start.sh</span></code></pre>
+                </div>
+              <div class="archive" aria-label="Pacotes da versão">
+                <span class="chip">Linux amd64</span>
+                <span class="chip">Linux arm64</span>
+                <span class="chip">macOS amd64</span>
+                <span class="chip">macOS arm64</span>
+                <span class="chip">Windows amd64</span>
+                <span class="chip">Imagem Docker no GHCR</span>
+              </div>
+              </div>
+            </article>
+          </div>
+
+          <p class="hero__stack install__footnote">
+            Cada pacote inclui a interface web integrada, o supervisor, as habilidades, um exemplo de configuração e o adaptador de agentes.
+            <a href="https://github.com/cskwork/scopeweaver/releases/tag/v0.1.0" rel="noopener noreferrer">Ver a versão v0.1.0 e o arquivo SHA256SUMS →</a>
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ REQUIREMENTS ============ -->
+      <section class="section section--deferred" id="requirements" aria-labelledby="req-h" tabindex="-1">
+        <div class="wrap">
+          <div class="section__head">
+            <h2 id="req-h">Pré-requisitos</h2>
+            <p>Para executar o ScopeWeaver, você precisa de um banco de dados e de um provedor de modelos.</p>
+          </div>
+          <div class="req-grid">
+            <div class="req">
+              <h3>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3" /><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3" /></svg>
+                PostgreSQL
+              </h3>
+              <p>Um servidor PostgreSQL acessível. O aplicativo cria o esquema na inicialização e reutiliza as tabelas existentes.</p>
+            </div>
+            <div class="req">
+              <h3>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2a7 7 0 00-4 12.7V18h8v-3.3A7 7 0 0012 2zM9 22h6M10 18v4M14 18v4" /></svg>
+                Provedor de modelos
+              </h3>
+              <p>Configure um LLM separadamente. Defina <code>ANTHROPIC_API_KEY</code> ou <code>OPENAI_API_KEY</code>, ou preencha a configuração pela interface. O aplicativo precisa de um modelo configurado para executar tarefas.</p>
+            </div>
+            <div class="req">
+              <h3>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8" /></svg>
+                Node.js 22+ (adaptador)
+              </h3>
+              <p>Necessário para o adaptador de agentes de programação. Instale as dependências com <code>npm ci</code> em <code>adapters/agent</code>.</p>
+            </div>
+            <div class="req">
+              <h3>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2" /><path d="M8 20h8M12 18v2" /></svg>
+                Laboratório local
+              </h3>
+              <p>Use apenas sistemas próprios em ambientes locais isolados.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ LIMITS & CREDITS ============ -->
+      <section class="section section--deferred" id="limits" aria-labelledby="limits-h" tabindex="-1">
+        <div class="wrap">
+          <div class="section__head">
+            <h2 id="limits-h">Limites</h2>
+            <p>O repositório registra o que foi verificado nesta versão e quais limitações permanecem.</p>
+          </div>
+
+          <div class="limits-wrap"><div class="limits-layout">
+            <ul class="limit-list">
+              <li><strong>Pesquisa apenas em ambientes locais isolados.</strong> As regras de uso proíbem a varredura, a sondagem e ataques a serviços on-line, mesmo com autorização. Use o aplicativo apenas em sistemas próprios isolados.</li>
+              <li><strong>Prontidão para produção e eficácia.</strong> Esta versão não tem avaliação independente de eficácia nem de prontidão para testes de segurança em produção.</li>
+              <li><strong>Ambientes com verificação pendente.</strong> Os testes de empacotamento abrangem os arquivos distribuídos. A execução da imagem Docker e do script de lote no Windows permanece sem verificação nesta versão.</li>
+              <li><strong>Pendências nas dependências.</strong> Consulte as notas de verificação para ver o comando de auditoria e as pendências de dependências.</li>
+              <li><strong>Testes do adaptador com dados locais.</strong> Os testes cobrem o contrato local de requisição e resposta. A integração completa com agentes de programação e provedores ainda carece de validação independente. Consulte os <a href="https://github.com/cskwork/scopeweaver/blob/main/docs/pt-BR/VERIFICATION.md" rel="noopener noreferrer">detalhes da verificação</a>.</li>
+            </ul>
+
+            <div class="limits-asides">
+              <div class="aside-card">
+                <span class="tagline-mark">Fluxo do mantenedor com dados anonimizados</span>
+                <h3>Orquestração observada</h3>
+                <p>
+                  O ambiente do mantenedor registrou a criação de uma tarefa pelo chat, a consulta aos registros dos agentes e atualizações de progresso em coreano. O relato omite detalhes de identificação e achados de segurança.
+                </p>
+                <p>
+                  Essa observação documenta a coordenação das tarefas. A avaliação de segurança e a validação dos achados exigem evidências próprias.
+                </p>
+              </div>
+
+              <div class="aside-card">
+                <h3>Proveniência &amp; créditos</h3>
+                <p>
+                  O ScopeWeaver é software de código aberto sob a licença AGPL-3.0. Os agentes usam o SDK
+                  <a href="https://github.com/Autumn-27/norma" rel="noopener noreferrer">norma</a>
+                  e a sincronização de ativos usa o
+                  <a href="https://github.com/Autumn-27/ScopeSentry" rel="noopener noreferrer">ScopeSentry</a>.
+                </p>
+                <p class="credits">
+                  As capturas exibem dados fictícios de demonstração. A página hospeda as fontes Schibsted Grotesk e JetBrains Mono, sob a SIL Open Font License. O texto coreano usa a fonte hangul do sistema do leitor.
+                </p>
+              </div>
+            </div>
+          </div>
+</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer section--deferred">
+      <div class="wrap">
+        <div class="footer-top">
+          <a class="brand" href="./" aria-label="Página inicial do ScopeWeaver">
+            <img src="../assets/img/scopeweaver.svg" alt="" width="30" height="30" />
+            ScopeWeaver
+          </a>
+          <nav class="footer-links" aria-label="Rodapé">
+            <a href="https://github.com/cskwork/scopeweaver" rel="noopener noreferrer">GitHub</a>
+            <a href="https://github.com/cskwork/scopeweaver/releases/tag/v0.1.0" rel="noopener noreferrer">Versão v0.1.0</a>
+            <a href="https://github.com/cskwork/scopeweaver/tree/main/docs/pt-BR" rel="noopener noreferrer">Documentação</a>
+            <a href="https://github.com/cskwork/scopeweaver/blob/main/docs/pt-BR/agent-adapter.md" rel="noopener noreferrer">Adaptador de agentes</a>
+            <a href="https://github.com/cskwork/scopeweaver/blob/main/docs/pt-BR/PROVENANCE.md" rel="noopener noreferrer">Proveniência</a>
+            <a href="https://github.com/cskwork/scopeweaver/blob/main/docs/pt-BR/VERIFICATION.md" rel="noopener noreferrer">Verificação</a>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            O ScopeWeaver é software de código aberto sob a licença AGPL-3.0. Ao oferecer uma versão modificada pela rede, publique o código-fonte. Use apenas para estudo e validação em ambientes locais isolados.
+          </p>
+          <p>Esta página apresenta o aplicativo. Para usá-lo, instale-o no seu ambiente local.</p>
+        </div>
+      </div>
+    </footer>
+
+
+    <dialog id="shot-lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
+      <div class="lightbox__header">
+        <h1 id="lightbox-title" class="lightbox__title">Painel</h1>
+        <form method="dialog">
+          <button type="submit" class="lightbox__close" autofocus>Fechar</button>
+        </form>
+      </div>
+      <div class="lightbox__body">
+        <figure class="lightbox__figure">
+          <img id="lightbox-img" src="../assets/img/en-dashboard-1440.webp" width="1440" height="1000" alt="" loading="lazy" decoding="async" />
+          <figcaption class="demo" id="lightbox-caption">Interface em inglês com dados fictícios de demonstração.</figcaption>
+        </figure>
+      </div>
+    </dialog>
+
+    <script src="../assets/js/app.js" defer></script>
+  </body>
+</html>

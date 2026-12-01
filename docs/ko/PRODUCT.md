@@ -1,6 +1,6 @@
 # ScopeWeaver 제품
 
-[English](../../PRODUCT.md) · 한국어 · [简体中文](../zh-Hans/PRODUCT.md) · [繁體中文](../zh-Hant/PRODUCT.md) · [日本語](../ja/PRODUCT.md) · [Español](../es/PRODUCT.md)
+[English](../../PRODUCT.md) · 한국어 · [简体中文](../zh-Hans/PRODUCT.md) · [繁體中文](../zh-Hant/PRODUCT.md) · [日本語](../ja/PRODUCT.md) · [Español](../es/PRODUCT.md) · [Português (Brasil)](../pt-BR/PRODUCT.md)
 
 <!-- impeccable:product-schema 1 -->
 

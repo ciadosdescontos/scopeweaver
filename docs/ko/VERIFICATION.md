@@ -1,6 +1,6 @@
 # 검증 결과와 알려진 한계
 
-[English](../VERIFICATION.md) · 한국어 · [简体中文](../zh-Hans/VERIFICATION.md) · [繁體中文](../zh-Hant/VERIFICATION.md) · [日本語](../ja/VERIFICATION.md) · [Español](../es/VERIFICATION.md)
+[English](../VERIFICATION.md) · 한국어 · [简体中文](../zh-Hans/VERIFICATION.md) · [繁體中文](../zh-Hant/VERIFICATION.md) · [日本語](../ja/VERIFICATION.md) · [Español](../es/VERIFICATION.md) · [Português (Brasil)](../pt-BR/VERIFICATION.md)
 
 ## 최신 dev 기준 PR #40 재구성 — 2026-10-25
 

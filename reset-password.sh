@@ -15,6 +15,7 @@ normalize_language() (
     ''|*-|*--*|*' '*|*';'*) printf en; return ;;
     ja|ja-*) printf ja; return ;;
     es|es-*) printf es; return ;;
+    pt|pt-*) printf pt-BR; return ;;
     zh|zh-cn|zh-sg) printf zh-Hans; return ;;
     zh-tw|zh-hk|zh-mo) printf zh-Hant; return ;;
     zh-*)
@@ -33,7 +34,7 @@ normalize_language() (
   esac
 )
 LANG_SEL=$(normalize_language "${SCOPEWEAVER_LANGUAGE:-${ARTEX_LANGUAGE:-en}}")
-# msg EN KO HANS HANT JA ES; no runtime catalog or extra packaging dependency.
+# msg EN KO HANS HANT JA ES PT-BR; no runtime catalog or extra packaging dependency.
 msg() {
   case "$LANG_SEL" in
     ko) printf '%s' "$2" ;;
@@ -41,6 +42,7 @@ msg() {
     zh-Hant) printf '%s' "$4" ;;
     ja) printf '%s' "$5" ;;
     es) printf '%s' "$6" ;;
+    pt-BR) printf '%s' "$7" ;;
     *) printf '%s' "$1" ;;
   esac
 }
@@ -58,12 +60,12 @@ EXEC_KIND=""       # compose | docker (empty = automatic)
 NEWPASS=""
 ASSUME_YES=0
 
-die() { echo "$(msg "Error: $*" "오류: $*" "错误：$*" "錯誤：$*" "エラー: $*" "Error: $*")" >&2; exit 1; }
+die() { echo "$(msg "Error: $*" "오류: $*" "错误：$*" "錯誤：$*" "エラー: $*" "Error: $*" "Erro: $*")" >&2; exit 1; }
 info() { echo "· $*" >&2; }
 
 usage() {
-  echo "$(msg 'Reset ScopeWeaver administrator password (legacy username ARTEX).' 'ScopeWeaver 관리자 비밀번호 재설정 (기존 사용자 이름 ARTEX).' "重置 ScopeWeaver 管理员密码（旧用户名为 ARTEX）。" "重設 ScopeWeaver 管理員密碼（原使用者名稱為 ARTEX）。" "ScopeWeaver の管理者パスワードをリセットします（従来のユーザー名は ARTEX）。" "Restablece la contraseña de administrador de ScopeWeaver (nombre de usuario heredado: ARTEX).")"
-  echo "$(msg 'Usage: ./reset-password.sh [options]; prompts for a password when omitted.' '사용법: ./reset-password.sh [옵션]; 비밀번호 생략 시 입력을 요청합니다.' "用法：./reset-password.sh [options]；省略密码时将提示输入。" "用法：./reset-password.sh [options]；未提供密碼時會提示輸入。" "使用法: ./reset-password.sh [options]。パスワードを省略すると入力を求めます。" "Uso: ./reset-password.sh [options]; se pedirá la contraseña si se omite.")"
+  echo "$(msg 'Reset ScopeWeaver administrator password (legacy username ARTEX).' 'ScopeWeaver 관리자 비밀번호 재설정 (기존 사용자 이름 ARTEX).' "重置 ScopeWeaver 管理员密码（旧用户名为 ARTEX）。" "重設 ScopeWeaver 管理員密碼（原使用者名稱為 ARTEX）。" "ScopeWeaver の管理者パスワードをリセットします（従来のユーザー名は ARTEX）。" "Restablece la contraseña de administrador de ScopeWeaver (nombre de usuario heredado: ARTEX)." 'Redefine a senha de administrador do ScopeWeaver (usuário legado ARTEX).')"
+  echo "$(msg 'Usage: ./reset-password.sh [options]; prompts for a password when omitted.' '사용법: ./reset-password.sh [옵션]; 비밀번호 생략 시 입력을 요청합니다.' "用法：./reset-password.sh [options]；省略密码时将提示输入。" "用法：./reset-password.sh [options]；未提供密碼時會提示輸入。" "使用法: ./reset-password.sh [options]。パスワードを省略すると入力を求めます。" "Uso: ./reset-password.sh [options]; se pedirá la contraseña si se omite." 'Uso: ./reset-password.sh [options]. Se a senha for omitida, o script solicitará uma.')"
   echo '-m/--mode local|docker; --dsn DSN; --config PATH; --sslmode MODE'
   echo '-H/--host HOST; -P/--port PORT; -U/--user USER; -W/--db-password PASSWORD'
   echo '-d/--dbname DATABASE; -c/--container NAME; --exec compose|docker'
@@ -88,7 +90,7 @@ while [[ $# -gt 0 ]]; do
     -p|--new-password) NEWPASS="${2:-}"; shift 2 ;;
     -y|--yes)         ASSUME_YES=1; shift ;;
     -h|--help)        usage ;;
-    *) die "$(msg "Unknown argument: $1 (see -h)" "알 수 없는 인수: $1 (-h 참고)" "未知参数：$1（参见 -h）" "未知的引數：$1（請參閱 -h）" "不明な引数: $1（-h を参照）" "Argumento desconocido: $1 (consulta -h)")" ;;
+    *) die "$(msg "Unknown argument: $1 (see -h)" "알 수 없는 인수: $1 (-h 참고)" "未知参数：$1（参见 -h）" "未知的引數：$1（請參閱 -h）" "不明な引数: $1（-h を参照）" "Argumento desconocido: $1 (consulta -h)" "Argumento desconhecido: $1 (consulte -h)")" ;;
   esac
 done
 
@@ -149,16 +151,16 @@ if [[ -z "$MODE" ]]; then
     MODE="local"
   fi
 fi
-info "$(msg "Deployment mode: $MODE" "배포 방식: $MODE" "部署方式：${MODE}" "部署方式：${MODE}" "デプロイ方式: ${MODE}" "Modo de despliegue: ${MODE}")"
+info "$(msg "Deployment mode: $MODE" "배포 방식: $MODE" "部署方式：${MODE}" "部署方式：${MODE}" "デプロイ方式: ${MODE}" "Modo de despliegue: ${MODE}" "Modo de implantação: $MODE")"
 
 # Collect and confirm the new password.
 if [[ -z "$NEWPASS" ]]; then
-  read -r -s -p "$(msg "New password (legacy username ARTEX): " "새 비밀번호 (기존 사용자 이름 ARTEX): " "新密码（旧用户名为 ARTEX）： " "新密碼（原使用者名稱為 ARTEX）： " "新しいパスワード（従来のユーザー名は ARTEX）: " "Nueva contraseña (nombre de usuario heredado: ARTEX): ")" NEWPASS; echo >&2
-  [[ -n "$NEWPASS" ]] || die "$(msg "Password cannot be empty" "비밀번호는 비어 있을 수 없습니다" "密码不能为空" "密碼不可為空" "パスワードは空にできません" "La contraseña no puede estar vacía")"
-  read -r -s -p "$(msg "Confirm password: " "비밀번호 확인: " "确认密码： " "確認密碼： " "パスワードの確認: " "Confirma la contraseña: ")" NEWPASS2; echo >&2
-  [[ "$NEWPASS" == "$NEWPASS2" ]] || die "$(msg "Passwords do not match" "비밀번호가 일치하지 않습니다" "两次输入的密码不一致" "兩次輸入的密碼不一致" "パスワードが一致しません" "Las contraseñas no coinciden")"
+  read -r -s -p "$(msg "New password (legacy username ARTEX): " "새 비밀번호 (기존 사용자 이름 ARTEX): " "新密码（旧用户名为 ARTEX）： " "新密碼（原使用者名稱為 ARTEX）： " "新しいパスワード（従来のユーザー名は ARTEX）: " "Nueva contraseña (nombre de usuario heredado: ARTEX): " "Nova senha (usuário legado ARTEX): ")" NEWPASS; echo >&2
+  [[ -n "$NEWPASS" ]] || die "$(msg "Password cannot be empty" "비밀번호는 비어 있을 수 없습니다" "密码不能为空" "密碼不可為空" "パスワードは空にできません" "La contraseña no puede estar vacía" "A senha não pode ficar vazia")"
+  read -r -s -p "$(msg "Confirm password: " "비밀번호 확인: " "确认密码： " "確認密碼： " "パスワードの確認: " "Confirma la contraseña: " "Confirme a senha: ")" NEWPASS2; echo >&2
+  [[ "$NEWPASS" == "$NEWPASS2" ]] || die "$(msg "Passwords do not match" "비밀번호가 일치하지 않습니다" "两次输入的密码不一致" "兩次輸入的密碼不一致" "パスワードが一致しません" "Las contraseñas no coinciden" "As senhas não coincidem")"
 fi
-[[ -n "$NEWPASS" ]] || die "$(msg "Password cannot be empty" "비밀번호는 비어 있을 수 없습니다" "密码不能为空" "密碼不可為空" "パスワードは空にできません" "La contraseña no puede estar vacía")"
+[[ -n "$NEWPASS" ]] || die "$(msg "Password cannot be empty" "비밀번호는 비어 있을 수 없습니다" "密码不能为空" "密碼不可為空" "パスワードは空にできません" "La contraseña no puede estar vacía" "A senha não pode ficar vazia")"
 
 # Pass the password through the environment for psql \getenv.
 export SCOPEWEAVER_RESET_NEWPASS="$NEWPASS"
@@ -184,20 +186,20 @@ if [[ "$MODE" == "local" ]]; then
   if [[ -z "$DSN" && -z "$HOST$USER$DBNAME" ]]; then
     cfg="${CONFIG:-config.json}"
     if [[ -f "$cfg" ]]; then
-      info "$(msg "Reading database configuration from $cfg" "${cfg}에서 데이터베이스 설정을 읽습니다" "正在从 ${cfg} 读取数据库配置" "正在從 ${cfg} 讀取資料庫設定" "${cfg} からデータベース設定を読み込んでいます" "Leyendo la configuración de la base de datos de ${cfg}")"
+      info "$(msg "Reading database configuration from $cfg" "${cfg}에서 데이터베이스 설정을 읽습니다" "正在从 ${cfg} 读取数据库配置" "正在從 ${cfg} 讀取資料庫設定" "${cfg} からデータベース設定を読み込んでいます" "Leyendo la configuración de la base de datos de ${cfg}" "Lendo a configuração do banco de dados em $cfg")"
       apply_config_fields < <(read_config_json "$cfg")
     fi
   fi
 
-  command -v psql >/dev/null 2>&1 || die "$(msg "psql not found; install postgresql-client or use -m docker" "psql이 없습니다. postgresql-client를 설치하거나 -m docker를 사용하세요" "未找到 psql；请安装 postgresql-client 或使用 -m docker" "找不到 psql；請安裝 postgresql-client 或使用 -m docker" "psql が見つかりません。postgresql-client をインストールするか、-m docker を使用してください" "No se ha encontrado psql; instala postgresql-client o usa -m docker")"
+  command -v psql >/dev/null 2>&1 || die "$(msg "psql not found; install postgresql-client or use -m docker" "psql이 없습니다. postgresql-client를 설치하거나 -m docker를 사용하세요" "未找到 psql；请安装 postgresql-client 或使用 -m docker" "找不到 psql；請安裝 postgresql-client 或使用 -m docker" "psql が見つかりません。postgresql-client をインストールするか、-m docker を使用してください" "No se ha encontrado psql; instala postgresql-client o usa -m docker" "psql não encontrado. Instale postgresql-client ou use -m docker.")"
 
   declare -a PSQL_ARGS=()
   if [[ -n "$DSN" ]]; then
     PSQL_ARGS=("$DSN")
     target="$DSN"
   else
-    [[ -n "$USER"   ]] || die "$(msg "Missing database user (-U) or valid config.json/DSN" "데이터베이스 사용자(-U) 또는 유효한 config.json/DSN이 필요합니다" "缺少数据库用户 (-U) 或有效的 config.json/DSN" "缺少資料庫使用者 (-U) 或有效的 config.json/DSN" "データベースのユーザー (-U)、または有効な config.json/DSN が必要です" "Falta el usuario de la base de datos (-U) o un config.json/DSN válido")"
-    [[ -n "$DBNAME" ]] || die "$(msg "Missing database name (-d) or valid config.json/DSN" "데이터베이스 이름(-d) 또는 유효한 config.json/DSN이 필요합니다" "缺少数据库名称 (-d) 或有效的 config.json/DSN" "缺少資料庫名稱 (-d) 或有效的 config.json/DSN" "データベース名 (-d)、または有効な config.json/DSN が必要です" "Falta el nombre de la base de datos (-d) o un config.json/DSN válido")"
+    [[ -n "$USER"   ]] || die "$(msg "Missing database user (-U) or valid config.json/DSN" "데이터베이스 사용자(-U) 또는 유효한 config.json/DSN이 필요합니다" "缺少数据库用户 (-U) 或有效的 config.json/DSN" "缺少資料庫使用者 (-U) 或有效的 config.json/DSN" "データベースのユーザー (-U)、または有効な config.json/DSN が必要です" "Falta el usuario de la base de datos (-U) o un config.json/DSN válido" "Informe o usuário do banco de dados (-U) ou forneça um config.json/DSN válido")"
+    [[ -n "$DBNAME" ]] || die "$(msg "Missing database name (-d) or valid config.json/DSN" "데이터베이스 이름(-d) 또는 유효한 config.json/DSN이 필요합니다" "缺少数据库名称 (-d) 或有效的 config.json/DSN" "缺少資料庫名稱 (-d) 或有效的 config.json/DSN" "データベース名 (-d)、または有効な config.json/DSN が必要です" "Falta el nombre de la base de datos (-d) o un config.json/DSN válido" "Informe o nome do banco de dados (-d) ou forneça um config.json/DSN válido")"
     HOST="${HOST:-127.0.0.1}"; PORT="${PORT:-5432}"; SSLMODE="${SSLMODE:-disable}"
     PSQL_ARGS=(-h "$HOST" -p "$PORT" -U "$USER" -d "$DBNAME")
     [[ -n "$SSLMODE" ]] && export PGSSLMODE="$SSLMODE"
@@ -205,19 +207,19 @@ if [[ "$MODE" == "local" ]]; then
     target="$USER@$HOST:$PORT/$DBNAME"
   fi
 
-  info "$(msg "Target database: $target" "대상 데이터베이스: $target" "目标数据库：${target}" "目標資料庫：${target}" "対象のデータベース: ${target}" "Base de datos de destino: ${target}")"
+  info "$(msg "Target database: $target" "대상 데이터베이스: $target" "目标数据库：${target}" "目標資料庫：${target}" "対象のデータベース: ${target}" "Base de datos de destino: ${target}" "Banco de dados de destino: $target")"
   if [[ "$ASSUME_YES" -ne 1 ]]; then
-    read -r -p "$(msg "Reset the administrator password in this database? [y/N] " "이 데이터베이스에서 관리자 비밀번호를 재설정할까요? [y/N] " "重置此数据库中的管理员密码？[y/N] " "重設此資料庫中的管理員密碼？[y/N] " "このデータベースの管理者パスワードをリセットしますか？[y/N] " "¿Restablecer la contraseña de administrador en esta base de datos? [y/N] ")" ans
-    [[ "$ans" == "y" || "$ans" == "Y" ]] || die "$(msg "Cancelled" "취소됨" "已取消" "已取消" "キャンセルしました" "Cancelado")"
+    read -r -p "$(msg "Reset the administrator password in this database? [y/N] " "이 데이터베이스에서 관리자 비밀번호를 재설정할까요? [y/N] " "重置此数据库中的管理员密码？[y/N] " "重設此資料庫中的管理員密碼？[y/N] " "このデータベースの管理者パスワードをリセットしますか？[y/N] " "¿Restablecer la contraseña de administrador en esta base de datos? [y/N] " "Redefinir a senha de administrador neste banco de dados? [y/N] ")" ans
+    [[ "$ans" == "y" || "$ans" == "Y" ]] || die "$(msg "Cancelled" "취소됨" "已取消" "已取消" "キャンセルしました" "Cancelado" "Cancelado")"
   fi
 
   if ! printf '%s\n' "$SQL" | psql "${PSQL_ARGS[@]}" -v ON_ERROR_STOP=1 -q >/dev/null; then
-    die "$(msg "Write failed. For pgcrypto permission/missing errors, use a role allowed to create extensions or run CREATE EXTENSION pgcrypto first." "쓰기 실패. pgcrypto 권한/누락 오류라면 확장 생성 권한이 있는 계정을 사용하거나 CREATE EXTENSION pgcrypto를 먼저 실행하세요." "写入失败。若出现 pgcrypto 权限或缺失错误，请使用有权创建扩展的角色，或先运行 CREATE EXTENSION pgcrypto。" "寫入失敗。若出現 pgcrypto 權限或缺少擴充功能的錯誤，請使用獲准建立擴充功能的角色，或先執行 CREATE EXTENSION pgcrypto。" "書き込みに失敗しました。pgcrypto の権限不足や未導入のエラーの場合は、拡張機能を作成できるロールを使用するか、先に CREATE EXTENSION pgcrypto を実行してください。" "Error de escritura. Si pgcrypto no existe o faltan permisos, usa un rol autorizado para crear extensiones o ejecuta primero CREATE EXTENSION pgcrypto.")"
+    die "$(msg "Write failed. For pgcrypto permission/missing errors, use a role allowed to create extensions or run CREATE EXTENSION pgcrypto first." "쓰기 실패. pgcrypto 권한/누락 오류라면 확장 생성 권한이 있는 계정을 사용하거나 CREATE EXTENSION pgcrypto를 먼저 실행하세요." "写入失败。若出现 pgcrypto 权限或缺失错误，请使用有权创建扩展的角色，或先运行 CREATE EXTENSION pgcrypto。" "寫入失敗。若出現 pgcrypto 權限或缺少擴充功能的錯誤，請使用獲准建立擴充功能的角色，或先執行 CREATE EXTENSION pgcrypto。" "書き込みに失敗しました。pgcrypto の権限不足や未導入のエラーの場合は、拡張機能を作成できるロールを使用するか、先に CREATE EXTENSION pgcrypto を実行してください。" "Error de escritura. Si pgcrypto no existe o faltan permisos, usa un rol autorizado para crear extensiones o ejecuta primero CREATE EXTENSION pgcrypto." "Falha na gravação. Em caso de erro de permissão ou ausência de pgcrypto, use uma função com permissão para criar extensões ou execute CREATE EXTENSION pgcrypto primeiro.")"
   fi
 
 else
   # ---- docker ----
-  command -v docker >/dev/null 2>&1 || die "$(msg "docker not found" "docker를 찾을 수 없습니다" "未找到 docker" "找不到 docker" "docker が見つかりません" "No se ha encontrado docker")"
+  command -v docker >/dev/null 2>&1 || die "$(msg "docker not found" "docker를 찾을 수 없습니다" "未找到 docker" "找不到 docker" "docker が見つかりません" "No se ha encontrado docker" "docker não encontrado")"
   CONTAINER="${CONTAINER:-postgres}"
 
   # Prefer docker compose exec by service name; otherwise docker exec by container.
@@ -239,10 +241,10 @@ else
   [[ -n "$DBPASS" ]] && export PGPASSWORD="$DBPASS"
   [[ -z "${PGPASSWORD:-}" && -n "${POSTGRES_PASSWORD:-}" ]] && export PGPASSWORD="$POSTGRES_PASSWORD"
 
-  info "$(msg "Target: container $CONTAINER, psql -U $DUSER -d $DNAME (exec=$EXEC_KIND)" "대상: 컨테이너 $CONTAINER, psql -U $DUSER -d $DNAME (exec=$EXEC_KIND)" "目标：容器 ${CONTAINER}，psql -U ${DUSER} -d ${DNAME} (exec=${EXEC_KIND})" "目標：容器 ${CONTAINER}，psql -U ${DUSER} -d ${DNAME} (exec=${EXEC_KIND})" "対象: コンテナー ${CONTAINER}、psql -U ${DUSER} -d ${DNAME} (exec=${EXEC_KIND})" "Destino: contenedor ${CONTAINER}, psql -U ${DUSER} -d ${DNAME} (exec=${EXEC_KIND})")"
+  info "$(msg "Target: container $CONTAINER, psql -U $DUSER -d $DNAME (exec=$EXEC_KIND)" "대상: 컨테이너 $CONTAINER, psql -U $DUSER -d $DNAME (exec=$EXEC_KIND)" "目标：容器 ${CONTAINER}，psql -U ${DUSER} -d ${DNAME} (exec=${EXEC_KIND})" "目標：容器 ${CONTAINER}，psql -U ${DUSER} -d ${DNAME} (exec=${EXEC_KIND})" "対象: コンテナー ${CONTAINER}、psql -U ${DUSER} -d ${DNAME} (exec=${EXEC_KIND})" "Destino: contenedor ${CONTAINER}, psql -U ${DUSER} -d ${DNAME} (exec=${EXEC_KIND})" "Destino: contêiner $CONTAINER, psql -U $DUSER -d $DNAME (exec=$EXEC_KIND)")"
   if [[ "$ASSUME_YES" -ne 1 ]]; then
-    read -r -p "$(msg "Reset the administrator password in this container database? [y/N] " "이 컨테이너 데이터베이스에서 관리자 비밀번호를 재설정할까요? [y/N] " "重置此容器数据库中的管理员密码？[y/N] " "重設此容器資料庫中的管理員密碼？[y/N] " "このコンテナーのデータベースの管理者パスワードをリセットしますか？[y/N] " "¿Restablecer la contraseña de administrador en la base de datos de este contenedor? [y/N] ")" ans
-    [[ "$ans" == "y" || "$ans" == "Y" ]] || die "$(msg "Cancelled" "취소됨" "已取消" "已取消" "キャンセルしました" "Cancelado")"
+    read -r -p "$(msg "Reset the administrator password in this container database? [y/N] " "이 컨테이너 데이터베이스에서 관리자 비밀번호를 재설정할까요? [y/N] " "重置此容器数据库中的管理员密码？[y/N] " "重設此容器資料庫中的管理員密碼？[y/N] " "このコンテナーのデータベースの管理者パスワードをリセットしますか？[y/N] " "¿Restablecer la contraseña de administrador en la base de datos de este contenedor? [y/N] " "Redefinir a senha de administrador no banco de dados deste contêiner? [y/N] ")" ans
+    [[ "$ans" == "y" || "$ans" == "Y" ]] || die "$(msg "Cancelled" "취소됨" "已取消" "已取消" "キャンセルしました" "Cancelado" "Cancelado")"
   fi
 
   # Pass only variable names to -e so secrets stay out of docker argv.
@@ -256,9 +258,9 @@ else
   fi
 
   if ! printf '%s\n' "$SQL" | "${EXEC_CMD[@]}" >/dev/null; then
-    die "$(msg "Write failed. Check container (-c), database credentials (POSTGRES_* in .env), and pgcrypto permissions." "쓰기 실패. 컨테이너(-c), 데이터베이스 계정(.env의 POSTGRES_*), pgcrypto 권한을 확인하세요." "写入失败。请检查容器 (-c)、数据库凭据（.env 中的 POSTGRES_*）以及 pgcrypto 权限。" "寫入失敗。請檢查容器 (-c)、資料庫認證資訊（.env 中的 POSTGRES_*）及 pgcrypto 權限。" "書き込みに失敗しました。コンテナー (-c)、データベースの認証情報（.env の POSTGRES_*）、pgcrypto の権限を確認してください。" "Error de escritura. Comprueba el contenedor (-c), las credenciales de la base de datos (POSTGRES_* en .env) y los permisos de pgcrypto.")"
+    die "$(msg "Write failed. Check container (-c), database credentials (POSTGRES_* in .env), and pgcrypto permissions." "쓰기 실패. 컨테이너(-c), 데이터베이스 계정(.env의 POSTGRES_*), pgcrypto 권한을 확인하세요." "写入失败。请检查容器 (-c)、数据库凭据（.env 中的 POSTGRES_*）以及 pgcrypto 权限。" "寫入失敗。請檢查容器 (-c)、資料庫認證資訊（.env 中的 POSTGRES_*）及 pgcrypto 權限。" "書き込みに失敗しました。コンテナー (-c)、データベースの認証情報（.env の POSTGRES_*）、pgcrypto の権限を確認してください。" "Error de escritura. Comprueba el contenedor (-c), las credenciales de la base de datos (POSTGRES_* en .env) y los permisos de pgcrypto." "Falha na gravação. Verifique o contêiner (-c), as credenciais do banco de dados (POSTGRES_* no .env) e as permissões de pgcrypto.")"
   fi
 fi
 
 unset SCOPEWEAVER_RESET_NEWPASS
-echo "$(msg "Administrator password reset. Sign in as ARTEX with the new password; no restart needed." "관리자 비밀번호를 재설정했습니다. ARTEX와 새 비밀번호로 로그인하세요. 재시작은 필요하지 않습니다." "管理员密码已重置。请使用 ARTEX 和新密码登录；无需重启。" "管理員密碼已重設。請使用 ARTEX 和新密碼登入；無須重新啟動。" "管理者パスワードをリセットしました。ARTEX と新しいパスワードでログインしてください。再起動は不要です。" "Contraseña de administrador restablecida. Inicia sesión como ARTEX con la nueva contraseña; no es necesario reiniciar.")"
+echo "$(msg "Administrator password reset. Sign in as ARTEX with the new password; no restart needed." "관리자 비밀번호를 재설정했습니다. ARTEX와 새 비밀번호로 로그인하세요. 재시작은 필요하지 않습니다." "管理员密码已重置。请使用 ARTEX 和新密码登录；无需重启。" "管理員密碼已重設。請使用 ARTEX 和新密碼登入；無須重新啟動。" "管理者パスワードをリセットしました。ARTEX と新しいパスワードでログインしてください。再起動は不要です。" "Contraseña de administrador restablecida. Inicia sesión como ARTEX con la nueva contraseña; no es necesario reiniciar." "Senha de administrador redefinida. Entre como ARTEX com a nova senha. O aplicativo pode continuar em execução.")"

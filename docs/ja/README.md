@@ -1,4 +1,4 @@
-[English](../README.md) | [한국어](../ko/README.md) | [简体中文](../zh-Hans/README.md) | [繁體中文](../zh-Hant/README.md) | [日本語](README.md) | [Español](../es/README.md)
+[English](../README.md) | [한국어](../ko/README.md) | [简体中文](../zh-Hans/README.md) | [繁體中文](../zh-Hant/README.md) | [日本語](README.md) | [Español](../es/README.md) | [Português (Brasil)](../pt-BR/README.md)
 
 <a id="documentation"></a>
 # ドキュメント

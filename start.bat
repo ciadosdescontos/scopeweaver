@@ -71,6 +71,8 @@ if /i "!TAG!"=="ja" set "LANG_SEL=ja"
 if /i "!TAG:~0,3!"=="ja-" set "LANG_SEL=ja"
 if /i "!TAG!"=="es" set "LANG_SEL=es"
 if /i "!TAG:~0,3!"=="es-" set "LANG_SEL=es"
+if /i "!TAG!"=="pt" set "LANG_SEL=pt-BR"
+if /i "!TAG:~0,3!"=="pt-" set "LANG_SEL=pt-BR"
 if not "!LANG_SEL!"=="en" exit /b
 for %%L in (zh zh-CN zh-SG) do if /i "!TAG!"=="%%L" set "LANG_SEL=zh-Hans"
 for %%L in (zh-TW zh-HK zh-MO) do if /i "!TAG!"=="%%L" set "LANG_SEL=zh-Hant"
@@ -97,19 +99,19 @@ exit /b
 
 :message
 if "%~1"=="missing" (
-  if "!LANG_SEL!"=="ko" (echo [ScopeWeaver] 실행 파일을 찾을 수 없습니다: !BIN!) else   if "!LANG_SEL!"=="zh-Hans" (echo [ScopeWeaver] 未找到可执行文件：!BIN!) else   if "!LANG_SEL!"=="zh-Hant" (echo [ScopeWeaver] 找不到執行檔：!BIN!) else   if "!LANG_SEL!"=="ja" (echo [ScopeWeaver] 実行ファイルが見つかりません: !BIN!) else   if "!LANG_SEL!"=="es" (echo [ScopeWeaver] No se ha encontrado el ejecutable: !BIN!) else (echo [ScopeWeaver] Executable not found: !BIN!)
+  if "!LANG_SEL!"=="ko" (echo [ScopeWeaver] 실행 파일을 찾을 수 없습니다: !BIN!) else   if "!LANG_SEL!"=="zh-Hans" (echo [ScopeWeaver] 未找到可执行文件：!BIN!) else   if "!LANG_SEL!"=="zh-Hant" (echo [ScopeWeaver] 找不到執行檔：!BIN!) else   if "!LANG_SEL!"=="ja" (echo [ScopeWeaver] 実行ファイルが見つかりません: !BIN!) else   if "!LANG_SEL!"=="es" (echo [ScopeWeaver] No se ha encontrado el ejecutable: !BIN!) else   if "!LANG_SEL!"=="pt-BR" (echo [ScopeWeaver] Executável não encontrado: !BIN!) else (echo [ScopeWeaver] Executable not found: !BIN!)
   exit /b
 )
 if "%~1"=="normal" (
-  if "!LANG_SEL!"=="ko" (echo [ScopeWeaver] 정상 종료) else   if "!LANG_SEL!"=="zh-Hans" (echo [ScopeWeaver] 已正常退出) else   if "!LANG_SEL!"=="zh-Hant" (echo [ScopeWeaver] 已正常結束) else   if "!LANG_SEL!"=="ja" (echo [ScopeWeaver] 正常終了しました) else   if "!LANG_SEL!"=="es" (echo [ScopeWeaver] Finalizó normalmente) else (echo [ScopeWeaver] Exited normally)
+  if "!LANG_SEL!"=="ko" (echo [ScopeWeaver] 정상 종료) else   if "!LANG_SEL!"=="zh-Hans" (echo [ScopeWeaver] 已正常退出) else   if "!LANG_SEL!"=="zh-Hant" (echo [ScopeWeaver] 已正常結束) else   if "!LANG_SEL!"=="ja" (echo [ScopeWeaver] 正常終了しました) else   if "!LANG_SEL!"=="es" (echo [ScopeWeaver] Finalizó normalmente) else   if "!LANG_SEL!"=="pt-BR" (echo [ScopeWeaver] Encerrado normalmente) else (echo [ScopeWeaver] Exited normally)
   exit /b
 )
 if "%~1"=="restart" (
-  if "!LANG_SEL!"=="ko" (echo [ScopeWeaver] 다시 시작 요청; 업데이트 적용 중...) else   if "!LANG_SEL!"=="zh-Hans" (echo [ScopeWeaver] 收到重启请求；正在应用更新...) else   if "!LANG_SEL!"=="zh-Hant" (echo [ScopeWeaver] 收到重新啟動要求；正在套用更新...) else   if "!LANG_SEL!"=="ja" (echo [ScopeWeaver] 再起動が要求されました。更新を適用中...) else   if "!LANG_SEL!"=="es" (echo [ScopeWeaver] Se ha solicitado reiniciar; aplicando la actualización...) else (echo [ScopeWeaver] Restart requested; applying update...)
+  if "!LANG_SEL!"=="ko" (echo [ScopeWeaver] 다시 시작 요청; 업데이트 적용 중...) else   if "!LANG_SEL!"=="zh-Hans" (echo [ScopeWeaver] 收到重启请求；正在应用更新...) else   if "!LANG_SEL!"=="zh-Hant" (echo [ScopeWeaver] 收到重新啟動要求；正在套用更新...) else   if "!LANG_SEL!"=="ja" (echo [ScopeWeaver] 再起動が要求されました。更新を適用中...) else   if "!LANG_SEL!"=="es" (echo [ScopeWeaver] Se ha solicitado reiniciar; aplicando la actualización...) else   if "!LANG_SEL!"=="pt-BR" (echo [ScopeWeaver] Reinício solicitado. Aplicando a atualização...) else (echo [ScopeWeaver] Restart requested; applying update...)
   exit /b
 )
 if "%~1"=="failed" (
-  if "!LANG_SEL!"=="ko" (echo [ScopeWeaver] 종료 코드 !code!; !delay!초 후 다시 시작) else   if "!LANG_SEL!"=="zh-Hans" (echo [ScopeWeaver] 退出码为 !code!；!delay! 秒后重启) else   if "!LANG_SEL!"=="zh-Hant" (echo [ScopeWeaver] 結束代碼為 !code!；!delay! 秒後重新啟動) else   if "!LANG_SEL!"=="ja" (echo [ScopeWeaver] 終了コード !code!。!delay! 秒後に再起動します) else   if "!LANG_SEL!"=="es" (echo [ScopeWeaver] Finalizó con el código !code!; se reiniciará en !delay! s) else (echo [ScopeWeaver] Exited with code !code!; restarting in !delay!s)
+  if "!LANG_SEL!"=="ko" (echo [ScopeWeaver] 종료 코드 !code!; !delay!초 후 다시 시작) else   if "!LANG_SEL!"=="zh-Hans" (echo [ScopeWeaver] 退出码为 !code!；!delay! 秒后重启) else   if "!LANG_SEL!"=="zh-Hant" (echo [ScopeWeaver] 結束代碼為 !code!；!delay! 秒後重新啟動) else   if "!LANG_SEL!"=="ja" (echo [ScopeWeaver] 終了コード !code!。!delay! 秒後に再起動します) else   if "!LANG_SEL!"=="es" (echo [ScopeWeaver] Finalizó con el código !code!; se reiniciará en !delay! s) else   if "!LANG_SEL!"=="pt-BR" (echo [ScopeWeaver] Encerrado com o código !code!. Reiniciando em !delay! s) else (echo [ScopeWeaver] Exited with code !code!; restarting in !delay!s)
   exit /b
 )
 exit /b

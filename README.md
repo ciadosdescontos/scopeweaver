@@ -4,7 +4,7 @@
 
 An LLM multi-agent autonomous penetration-testing system (Go backend + Next.js frontend)
 
-English · [한국어](README.ko.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [Español](README.es.md)
+English · [한국어](README.ko.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md)
 
 </div>
 
@@ -14,14 +14,22 @@ English · [한국어](README.ko.md) · [简体中文](README.zh-Hans.md) · [�
 
 ---
 
+## Fork
+
+This fork adds Brazilian Portuguese and tracks changes from the original
+ScopeWeaver repository. Clone [the fork](https://github.com/ciadosdescontos/scopeweaver)
+and follow the [fork maintenance guide](CONTRIBUTING.md#maintaining-the-fork).
+Build from the fork checkout to run its changes. The inherited release links,
+container image references, and in-app updater point to upstream distributions.
+
 ## Language
 
 English is the default. Select English, Korean, Simplified Chinese (`zh-Hans`), Traditional Chinese
-(`zh-Hant`), Japanese (`ja`) or Spanish (`es`) in the interface.
+(`zh-Hant`), Japanese (`ja`), Spanish (`es`) or Brazilian Portuguese (`pt-BR`) in the interface.
 Bare `zh`, `zh-CN` and `zh-SG` resolve to Simplified Chinese; explicit Hans tags keep their script even
 with a Traditional region. `zh-TW`, `zh-HK` and `zh-MO` select Traditional Chinese;
 explicit Hant tags keep their script even with a Simplified region. Japanese and Spanish regional
-tags resolve to `ja` and `es`. Unsupported languages fall through to the next preference. See the
+tags resolve to `ja` and `es`. Portuguese tags, including `pt` and `pt-PT`, resolve to `pt-BR`. Unsupported languages fall through to the next preference. See the
 [contributor locale guide](web/src/i18n/README.md). The server's durable default is
 `language` in system settings; `SCOPEWEAVER_LANGUAGE` supplies the environment
 fallback. Operating-system `LANG` does not select the application language.
@@ -146,7 +154,8 @@ Once it is up, open **http://localhost:8787** (the first visit lands on `/setup`
 password).
 
 > Script prompts default to English. Set `SCOPEWEAVER_LANGUAGE` to
-> `en`, `ko`, `zh-Hans`, `zh-Hant`, `ja` or `es`, for example `SCOPEWEAVER_LANGUAGE=ko ./install.sh`.
+> `en`, `ko`, `zh-Hans`, `zh-Hant`, `ja`, `es` or `pt-BR`. For Brazilian Portuguese, use
+> `SCOPEWEAVER_LANGUAGE=pt-BR ./install.sh`.
 > Response tokens such as `y/n` and command/flag names remain unchanged.
 
 ### Option 2: Docker Compose (manual)

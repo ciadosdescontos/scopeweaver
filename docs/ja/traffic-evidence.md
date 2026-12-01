@@ -1,4 +1,4 @@
-[English](../traffic-evidence.md) | [한국어](../ko/traffic-evidence.md) | [简体中文](../zh-Hans/traffic-evidence.md) | [繁體中文](../zh-Hant/traffic-evidence.md) | [日本語](traffic-evidence.md) | [Español](../es/traffic-evidence.md)
+[English](../traffic-evidence.md) | [한국어](../ko/traffic-evidence.md) | [简体中文](../zh-Hans/traffic-evidence.md) | [繁體中文](../zh-Hant/traffic-evidence.md) | [日本語](traffic-evidence.md) | [Español](../es/traffic-evidence.md) | [Português (Brasil)](../pt-BR/traffic-evidence.md)
 
 <a id="multiple-traffic-records-as-finding-evidence"></a>
 # 複数の通信記録を検出事項の証拠として使用する

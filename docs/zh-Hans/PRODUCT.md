@@ -1,4 +1,4 @@
-[English](../../PRODUCT.md) · [한국어](../ko/PRODUCT.md) · 简体中文 · [繁體中文](../zh-Hant/PRODUCT.md) · [日本語](../ja/PRODUCT.md) · [Español](../es/PRODUCT.md)
+[English](../../PRODUCT.md) · [한국어](../ko/PRODUCT.md) · 简体中文 · [繁體中文](../zh-Hant/PRODUCT.md) · [日本語](../ja/PRODUCT.md) · [Español](../es/PRODUCT.md) · [Português (Brasil)](../pt-BR/PRODUCT.md)
 
 <a id="scopeweaver-product"></a>
 

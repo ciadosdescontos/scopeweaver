@@ -39,6 +39,23 @@ func TestShippedSettingsPersistenceAndValidation(t *testing.T) {
 			locale.SetServerDefault(previousDefault)
 		}()
 		s := &Server{m: m}
+		if _, err := m.pg.Exec("DELETE FROM settings WHERE key=$1", settingLanguage); err != nil {
+			t.Fatal(err)
+		}
+		t.Setenv("SCOPEWEAVER_LANGUAGE", "pt-PT")
+		if err := loadLanguage(m.pg); err != nil || locale.ServerDefault() != locale.PtBR {
+			t.Fatalf("Portuguese environment preference did not load: %s, %v", locale.ServerDefault(), err)
+		}
+		assertDefaultResponseLanguage := func(want locale.Lang) {
+			t.Helper()
+			request := httptest.NewRequest(http.MethodGet, "/api/settings", nil)
+			response := httptest.NewRecorder()
+			withLocale(http.HandlerFunc(s.getSettings)).ServeHTTP(response, request)
+			if got := response.Header().Get("Content-Language"); response.Code != 200 || got != string(want) {
+				t.Fatalf("request without a preference got %d %q, want 200 %q", response.Code, got, want)
+			}
+		}
+		assertDefaultResponseLanguage(locale.PtBR)
 		handler := withLocale(http.HandlerFunc(s.putSettings))
 		for _, language := range locale.Languages() {
 			for _, tc := range []struct {
@@ -47,7 +64,7 @@ func TestShippedSettingsPersistenceAndValidation(t *testing.T) {
 			}{
 				{`{"language":"` + string(language) + `"}`, 200}, {`{}`, 200}, {`{"language":null}`, 200},
 				{`{"language":""}`, 400}, {`{"language":"zh-CN"}`, 400}, {`{"language":"zh-TW"}`, 400}, {`{"language":"zh-hant"}`, 400},
-				{`{"language":"ja-JP"}`, 400}, {`{"language":"es-MX"}`, 400}, {`{"language":"fr"}`, 400},
+				{`{"language":"ja-JP"}`, 400}, {`{"language":"es-MX"}`, 400}, {`{"language":"pt-PT"}`, 400}, {`{"language":"fr"}`, 400},
 			} {
 				r := httptest.NewRequest("PUT", "/api/settings?lang=zh-Hans", strings.NewReader(tc.body))
 				w := httptest.NewRecorder()
@@ -64,12 +81,21 @@ func TestShippedSettingsPersistenceAndValidation(t *testing.T) {
 				}
 			}
 			locale.SetServerDefault(locale.En)
-			t.Setenv("SCOPEWEAVER_LANGUAGE", "ko")
 			if err := loadLanguage(m.pg); err != nil {
 				t.Fatal(err)
 			}
 			if locale.ServerDefault() != language {
 				t.Fatal("durable language preference did not win over env after reload")
+			}
+			assertDefaultResponseLanguage(language)
+			if language == locale.PtBR {
+				t.Setenv("SCOPEWEAVER_LANGUAGE", "en")
+				reopened, err := NewManager(t.TempDir(), "")
+				if err != nil {
+					t.Fatal(err)
+				}
+				reopened.Close()
+				assertDefaultResponseLanguage(locale.PtBR)
 			}
 		}
 	})

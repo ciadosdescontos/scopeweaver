@@ -87,7 +87,15 @@ function checkCatalog(source, translated, locale) {
     assert.equal(typeof translated[key], "string", `${locale}:${key}`);
     assert.ok(translated[key].trim().length, `${locale}:${key}: empty`);
     assert.deepEqual(placeholders(source[key]), placeholders(translated[key]), `${locale}:${key}: placeholders`);
-    assert.deepEqual(tags(source[key]), tags(translated[key]), `${locale}:${key}: tags`);
+    const expectedTags = tags(source[key]);
+    assert.deepEqual(expectedTags, tags(translated[key]), `${locale}:${key}: tags`);
+    const openTags = [];
+    for (const [, close, tag] of translated[key].matchAll(/<(\/?)([A-Za-z][A-Za-z0-9]*)>/g)) {
+      if (!expectedTags.includes(tag)) continue;
+      if (close) assert.equal(openTags.pop(), tag, `${locale}:${key}: mismatched rich tags`);
+      else openTags.push(tag);
+    }
+    assert.deepEqual(openTags, [], `${locale}:${key}: unclosed rich tags`);
     assert.doesNotMatch(translated[key], /Untranslated|미번역|未翻译/u, `${locale}:${key}`);
     if (locale === "en" || locale === "ko") assert.doesNotMatch(translated[key], /\p{Script=Han}/u, `${locale}:${key}`);
   }
@@ -139,6 +147,16 @@ test("SDK bridge guidance preserves runtime, credential and model boundaries in 
   }
 });
 
+test("Brazilian settings and provider text preserves controls and machine literals", () => {
+  const pt = catalogs["pt-BR"];
+  assert.equal(pt["interface.chatSaveAndRun"], "Salvar e executar");
+  assert.match(pt["settings.captureDisabled"], /<b>sem configuração de proxy e sem ferramentas de tráfego<\/b>/);
+  assert.match(pt["providers.ollamaKeyHelp"], /cabeçalho Bearer/);
+  assert.match(pt["providers.ollamaCloudWarning"], /OLLAMA_NO_CLOUD=1/);
+  assert.match(pt["providers.ollamaDefaultsHelp"], /Nenhum modelo é baixado ou executado automaticamente/);
+  assert.match(pt["providers.cheaperInferenceHelp"], /^Cheaper Inference .*max_completion_tokens/);
+});
+
 test("output-limit help states what 0 actually sends on each call path", () => {
   // 0 is not omitted: agent turns send 32768, direct Anthropic calls 8192, native Ollama its own default.
   const qualifiers = {
@@ -148,6 +166,7 @@ test("output-limit help states what 0 actually sends on each call path", () => {
     "zh-Hant": [/代理|Agent|智慧體|智能體/i],
     ja: [/エージェント|agent/i],
     es: [/agent/i],
+    "pt-BR": [/agente/i],
   };
   for (const locale of LOCALES) {
     const key = "interface.m1411";
@@ -446,7 +465,7 @@ test("Chinese Intl and date-fns formatters map calendars, ranges and explicit ca
   assert.equal(formatRangeDate("zh-Hans", date), "2 10月 2026");
   assert.equal(calendarLocale("zh-Hans").code, "zh-CN");
   assert.equal(calendarLocale("zh-Hans", DATE_FNS_LOCALES.en), DATE_FNS_LOCALES.en);
-  const codes = { en: "en-US", ko: "ko", "zh-Hans": "zh-CN", "zh-Hant": "zh-TW", ja: "ja", es: "es" };
+  const codes = { en: "en-US", ko: "ko", "zh-Hans": "zh-CN", "zh-Hant": "zh-TW", ja: "ja", es: "es", "pt-BR": "pt-BR" };
   for (const locale of LOCALES) {
     const fmt = createFormatters(locale);
     assert.equal(fmt.date(date), date.toLocaleDateString(intlLocale(locale)), locale);
@@ -457,8 +476,36 @@ test("Chinese Intl and date-fns formatters map calendars, ranges and explicit ca
   }
 });
 
-test("all six languages restore preferences and carry the first API/SSE locale without altering content", async () => {
-  assert.deepEqual(LOCALES, ["en", "ko", "zh-Hans", "zh-Hant", "ja", "es"]);
+test("Brazilian Portuguese cookie fallback and explicit browser selection", () => {
+  reset();
+  try {
+    browser();
+    window.navigator = { language: "pt-BR" };
+    initializeLocale();
+    assert.equal(getLocale(), "en");
+
+    reset();
+    browser(null, "scopeweaver_locale=pt-BR");
+    const storageBlocked = () => { throw new Error("storage blocked"); };
+    window.localStorage = { getItem: storageBlocked, setItem: storageBlocked };
+    assert.equal(localeHeaders()["Accept-Language"], "pt-BR");
+    initializeLocale();
+    assert.equal(getLocale(), "pt-BR");
+    assert.equal(document.documentElement.lang, "pt-BR");
+    assert.equal(translate("common.save"), "Salvar");
+  } finally { reset(); }
+});
+
+test("Brazilian Portuguese decimal and calendar formatting", async () => {
+  const { calendarLocale, formatRangeDate } = await import("./calendar.ts");
+  const fmt = createFormatters("pt-BR");
+  assert.equal(fmt.number(1234.56, { minimumFractionDigits: 2, maximumFractionDigits: 2 }), "1.234,56");
+  assert.equal(calendarLocale("pt-BR").code, "pt-BR");
+  assert.equal(formatRangeDate("pt-BR", new Date(2026, 9, 2)), "2 out 2026");
+});
+
+test("all shipped languages restore preferences and carry the first API/SSE locale without altering content", async () => {
+  assert.deepEqual(LOCALES, ["en", "ko", "zh-Hans", "zh-Hant", "ja", "es", "pt-BR"]);
   const original = globalThis.fetch;
   try {
     for (const locale of LOCALES) {

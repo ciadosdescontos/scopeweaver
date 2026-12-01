@@ -4,13 +4,14 @@
 *.db-wal
 *.db-shm
 config.json
+!/.impeccable/config.json
 scheduler_state.json
 __pycache__/
 *.pyc
 *.pyo
 
 # frontend
-web/node_modules/
+node_modules/
 web/.next/
 /.next/
 web/tsconfig.tsbuildinfo
@@ -20,6 +21,8 @@ web/next-env.d.ts
 # development tools
 .playwright-mcp/
 .playwright-cli/
+/.impeccable/hook.cache.json
+/.specs/features/*/proofs.md
 .idea/
 .vscode/
 *.swp
@@ -47,8 +50,10 @@ Thumbs.db
 # Runtime JWT signing key; never commit
 /jwt.key
 
-# Local Docker environment with passwords/keys; never commit
+# Local environment and backups
 .env
+.env.*
+!.env.example
 
 # Scheduler test event logs
 *-events.csv

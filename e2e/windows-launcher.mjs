@@ -17,6 +17,7 @@ const messages = {
   'zh-Hant': ['找不到執行檔：scopeweaver.exe', '已正常結束', '收到重新啟動要求；正在套用更新...', '結束代碼為 7；1 秒後重新啟動'],
   ja: ['実行ファイルが見つかりません: scopeweaver.exe', '正常終了しました', '再起動が要求されました。更新を適用中...', '終了コード 7。1 秒後に再起動します'],
   es: ['No se ha encontrado el ejecutable: scopeweaver.exe', 'Finalizó normalmente', 'Se ha solicitado reiniciar; aplicando la actualización...', 'Finalizó con el código 7; se reiniciará en 1 s'],
+  'pt-BR': ['Executável não encontrado: scopeweaver.exe', 'Encerrado normalmente', 'Reinício solicitado. Aplicando a atualização...', 'Encerrado com o código 7. Reiniciando em 1 s'],
 };
 const definitions = JSON.parse(readFileSync(join(repo, 'locale/definitions.json')));
 assert.deepEqual(Object.keys(messages), definitions.locales.map(language => language.id));
@@ -59,22 +60,23 @@ func main(){root:=os.Getenv("FIXTURE_ROOT");executable,err:=os.Executable();must
   assert.ok(!existsSync(join(fixture, 'count')), 'extensionless ping was mistaken for the child');
   clear();
   for (const [language, [missing, normal, restart, failed]] of Object.entries(messages)) {
+    const input = language === 'pt-BR' ? 'pt-PT' : language;
     rmSync(join(fixture, 'scopeweaver.exe'), { force: true });
     clear();
-    const absent = launch(language);
+    const absent = launch(input);
     assert.equal(absent.status, 1, absent.error?.message || absent.stderr || absent.stdout);
     assert.equal(absent.stderr.trim(), `[ScopeWeaver] ${missing}`);
     assert.equal(absent.stdout.trim(), '');
     assert.ok(!existsSync(join(fixture, 'count')), 'missing child was invoked');
     copyFileSync(join(fixture, 'fixture.exe'), join(fixture, 'scopeweaver.exe'));
-    const exited = launch(language);
+    const exited = launch(input);
     success(exited);
     assert.equal(exited.stdout.trim(), `[ScopeWeaver] ${normal}`);
     assert.equal(exited.stderr.trim(), '');
     assert.equal(contents('count'), '1');
     assert.deepEqual(JSON.parse(contents('args.jsonl')), ['argument with spaces', '--literal=*']);
     clear();
-    const restarted = launch(language, [75, 7, 7, 7, 7, 7, 7, 7, 7, 75, 7, 0]);
+    const restarted = launch(input, [75, 7, 7, 7, 7, 7, 7, 7, 7, 75, 7, 0]);
     success(restarted);
     assert.equal(contents('count'), '12');
     assert.equal(restarted.stdout.split(`[ScopeWeaver] ${restart}`).length - 1, 2);

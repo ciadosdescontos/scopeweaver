@@ -31,7 +31,7 @@ func localizedMessage(lang locale.Lang) Message {
 }
 
 func TestNotificationRenderLanguagesPreserveRawContent(t *testing.T) {
-	for _, lang := range []locale.Lang{locale.En, locale.Ko} {
+	for _, lang := range []locale.Lang{locale.En, locale.Ko, locale.PtBR} {
 		t.Run(string(lang), func(t *testing.T) {
 			m := localizedMessage(lang)
 			md, kept := markdownBody(m, 0)
@@ -60,15 +60,21 @@ func TestNotificationRenderLanguagesPreserveRawContent(t *testing.T) {
 				if lang == locale.Ko {
 					expected = "상태 변경"
 				}
+				if lang == locale.PtBR {
+					expected = "Alteração de status"
+				}
 				if !strings.Contains(body, expected) {
 					t.Errorf("%s/%s missing localized status label: %s", lang, name, body)
 				}
 			}
-			d := newWebhookTemplateData(m)
-			if d.Items[0].Name != m.Items[0].Name || d.Items[0].Summary != m.Items[0].Summary || d.Items[0].Severity != "high" || d.Items[0].FromStatus != "pending" {
-				t.Fatalf("Webhook data changed user content or machine IDs: %+v", d.Items[0])
+			item := newWebhookTemplateData(m).Items[0]
+			source := m.Items[0]
+			if item.Name != source.Name || item.Summary != source.Summary || item.Severity != source.Severity ||
+				item.FromStatus != source.FromStatus || item.ToStatus != source.ToStatus || item.FindingID != source.FindingID ||
+				item.DetailURL != source.DetailURL || item.VulnClass != source.VulnClass {
+				t.Fatalf("Webhook data changed user content or machine IDs: %+v", item)
 			}
-			if d.Items[0].SeverityLabel != SeverityLabel("high", lang) {
+			if item.SeverityLabel != SeverityLabel(source.Severity, lang) {
 				t.Fatal("Webhook label ignored language")
 			}
 			// User-authored template text must not be translated even when it matches a built-in label.

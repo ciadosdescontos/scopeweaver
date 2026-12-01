@@ -1,4 +1,4 @@
-[English](README.md) | [한국어](README.ko.md) | [简体中文](README.zh-Hans.md) | [繁體中文](README.zh-Hant.md) | [日本語](README.ja.md) | [Español](README.es.md)
+[English](README.md) | [한국어](README.ko.md) | [简体中文](README.zh-Hans.md) | [繁體中文](README.zh-Hant.md) | [日本語](README.ja.md) | [Español](README.es.md) | [Português (Brasil)](README.pt-BR.md)
 
 <div align="center">
 
@@ -114,7 +114,7 @@ cd scopeweaver
 起動したら **http://localhost:8787** を開いてください（初回は `/setup` で管理者パスワードを設定）。
 
 > スクリプトの既定言語は英語です。`SCOPEWEAVER_LANGUAGE`を
-> `en`、`ko`、`zh-Hans`、`zh-Hant`、`ja`、`es` に設定できます。例: `SCOPEWEAVER_LANGUAGE=ko ./install.sh`。
+> `en`、`ko`、`zh-Hans`、`zh-Hant`、`ja`、`es`、`pt-BR` に設定できます。例: `SCOPEWEAVER_LANGUAGE=ko ./install.sh`。
 > `y/n` などの応答トークンやコマンド・フラグ名は変更しません。
 
 <a id="option-2-docker-compose-manual"></a>

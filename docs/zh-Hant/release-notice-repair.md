@@ -1,4 +1,4 @@
-[English](../release-notice-repair.md) · [한국어](../ko/release-notice-repair.md) · [简体中文](../zh-Hans/release-notice-repair.md) · 繁體中文 · [日本語](../ja/release-notice-repair.md) · [Español](../es/release-notice-repair.md)
+[English](../release-notice-repair.md) · [한국어](../ko/release-notice-repair.md) · [简体中文](../zh-Hans/release-notice-repair.md) · 繁體中文 · [日本語](../ja/release-notice-repair.md) · [Español](../es/release-notice-repair.md) · [Português (Brasil)](../pt-BR/release-notice-repair.md)
 
 <a id="v021-license-notice-packaging-repair"></a>
 

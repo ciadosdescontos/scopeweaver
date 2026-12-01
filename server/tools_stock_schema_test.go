@@ -26,6 +26,9 @@ import (
 // TestStockMetadataRuntimePostgres is a database-backed integration receipt, not a live
 // inference test. It uses the actual catalog HTTP handlers, wireTools resolver,
 // and PostgreSQL readback. Its owned schema isolates it from other tests.
+// These fixtures were captured before Brazilian Portuguese was shipped.
+var historicalStockLanguages = []locale.Lang{locale.En, locale.Ko, locale.ZhHans, locale.ZhHant, locale.Ja, locale.Es}
+
 func TestStockMetadataRuntimePostgres(t *testing.T) {
 	dsn := dbtest.DSN(t)
 	cfg, err := pgconn.ParseConfig(dsn)
@@ -86,7 +89,7 @@ func TestStockMetadataRuntimePostgres(t *testing.T) {
 	if err := json.Unmarshal(raw, &legacy); err != nil {
 		t.Fatal(err)
 	}
-	for _, lang := range locale.Languages() {
+	for _, lang := range historicalStockLanguages {
 		if legacy.AddIntent[string(lang)].InputSchema == nil {
 			t.Fatalf("missing %s schema fixture", lang)
 		}
@@ -95,7 +98,7 @@ func TestStockMetadataRuntimePostgres(t *testing.T) {
 	// fixtures. Re-running wireTools must not overwrite these stored values.
 	wireTools(pg, nil, variants)
 	const customDescription = "runtime proof: user tool description"
-	for _, sourceLang := range locale.Languages() {
+	for _, sourceLang := range historicalStockLanguages {
 		historical := legacy.AddIntent[string(sourceLang)].InputSchema
 		cases := []struct {
 			name        string
@@ -461,7 +464,7 @@ func proofStoredPrompts(t *testing.T, pg *db.DB, baseURL string) {
 		if err != nil || row == nil {
 			t.Fatalf("missing built-in %s: %v", key, err)
 		}
-		for _, sourceLang := range locale.Languages() {
+		for _, sourceLang := range historicalStockLanguages {
 			stock := bodies[string(sourceLang)]
 			if stock == "" {
 				t.Fatalf("missing %s %s prompt fixture", key, sourceLang)

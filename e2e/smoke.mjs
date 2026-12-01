@@ -71,7 +71,12 @@ async function openPage(locale, token) {
 
 const localeSelector = (p) => p.locator('select:has(option[value="zh-Hans"])');
 async function switchLocale(p, locale) {
-  await localeSelector(p).selectOption(locale);
+  const selector = localeSelector(p);
+  if (locale === "pt-BR") {
+    check(await selector.locator('option[value="pt-BR"]').textContent() === "Português (Brasil)",
+      "Brazilian Portuguese picker label is missing");
+  }
+  await selector.selectOption(locale);
   await p.waitForFunction((l) => document.documentElement.lang === l, locale);
   const preference = await p.evaluate(() => ({stored:localStorage.getItem("scopeweaver.locale"),cookie:document.cookie}));
   check(preference.stored === locale && preference.cookie.includes(`scopeweaver_locale=${locale}`), "preference stores disagree");
@@ -79,13 +84,25 @@ async function switchLocale(p, locale) {
 async function checkDraftSwitches(p, selector, draft) {
   await p.locator(selector).fill(draft);
   await p.locator(selector).evaluate((node) => {window.__i18nDraftNode=node;});
-  for (const locale of LOCALES) {
+  for (const locale of ["en", "pt-BR", ...LOCALES.filter(id => id !== "en" && id !== "pt-BR")]) {
     await switchLocale(p, locale);
     check(await p.locator(selector).inputValue() === draft, `${locale} lost draft`);
     check(await p.locator(selector).evaluate((node) => node === window.__i18nDraftNode), `${locale} remounted draft control`);
   }
   await switchLocale(p, "zh-Hans");
 }
+
+await step("[pt-BR] browser language alone keeps the selector in English", async () => {
+  const context = await browser.newContext({ locale: "pt-BR" });
+  try {
+    const p = await context.newPage();
+    await p.goto(`${base}/setup`);
+    await localeSelector(p).waitFor();
+    check(await p.evaluate(() => navigator.language) === "pt-BR", "Portuguese browser locale not set");
+    check(await localeSelector(p).locator("option").first().getAttribute("value") === "pt-BR", "Brazilian Portuguese is not the first option");
+    check(await localeSelector(p).inputValue() === "en", "browser language changed the explicit preference");
+  } finally { await context.close(); }
+});
 
 // 1. A database outage must not expose the first-time setup form.
 for (const locale of LOCALES) {
@@ -135,6 +152,32 @@ await step("[en] setup creates the password and login accepts it", async () => {
   await page.waitForURL(/\/function\/tasks/);
   token = await page.evaluate(() => localStorage.getItem("scopeweaver_token"));
   check(token, "login stored no token");
+});
+
+await step("[pt-BR] settings API saves only the canonical language", async () => {
+  const url = `${base}/api/settings`;
+  const anonymous = await request.newContext();
+  try {
+    for (const method of ["GET", "PUT"]) {
+      const denied = await anonymous.fetch(`${url}?lang=pt-PT`, { method });
+      check(denied.status() === 401 && denied.headers()["content-language"] === "pt-BR", "Portuguese settings authorization");
+    }
+  } finally { await anonymous.dispose(); }
+  const headers = { Authorization: `Bearer ${token}` };
+  const initial = await page.request.get(url, { headers });
+  check(initial.status() === 200, "could not read initial settings");
+  const { language } = await initial.json();
+  try {
+    const saved = await page.request.put(url, { headers, data: { language: "pt-BR" } });
+    check(saved.status() === 200 && (await saved.json()).language === "pt-BR", "could not save pt-BR settings");
+    const denied = await page.request.put(url, { headers, data: { language: "pt-PT" } });
+    check(denied.status() === 400, "settings accepted a noncanonical Portuguese tag");
+    const loaded = await page.request.get(url, { headers });
+    check(loaded.status() === 200 && (await loaded.json()).language === "pt-BR", "settings did not preserve pt-BR");
+  } finally {
+    const restored = await page.request.put(url, { headers, data: { language } });
+    check(restored.status() === 200, "could not restore settings after Portuguese fixture");
+  }
 });
 
 await step("[zh-Hans] login draft and persisted reload preserve preference", async () => {

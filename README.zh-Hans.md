@@ -4,7 +4,7 @@
 
 由 LLM 驱动的多智能体自主渗透测试系统（Go 后端 + Next.js 前端）
 
-[English](README.md) · [한국어](README.ko.md) · 简体中文 · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [Español](README.es.md)
+[English](README.md) · [한국어](README.ko.md) · 简体中文 · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md)
 
 </div>
 
@@ -113,7 +113,7 @@ cd scopeweaver
 
 启动后开启 **http://localhost:8787**；首次造访会进入 `/setup`，配置管理员密码。
 
-> 脚本提示默认为英文。请将 `SCOPEWEAVER_LANGUAGE`设为 `en`、`ko`、`zh-Hans`、`zh-Hant`、`ja` 或 `es`，例如 `SCOPEWEAVER_LANGUAGE=ko ./install.sh`。`y/n` 等响应及命令与旗标名称维持不变。
+> 脚本提示默认为英文。请将 `SCOPEWEAVER_LANGUAGE`设为 `en`、`ko`、`zh-Hans`、`zh-Hant`、`ja`、`es` 或 `pt-BR`，例如 `SCOPEWEAVER_LANGUAGE=ko ./install.sh`。`y/n` 等响应及命令与旗标名称维持不变。
 
 <a id="option-2-docker-compose-manual"></a>
 

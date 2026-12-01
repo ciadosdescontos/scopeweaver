@@ -27,6 +27,9 @@ func isBuiltinPrompt(s string) bool {
 }
 
 func outputLanguageInstruction(l locale.Lang) string {
+	if l == locale.PtBR {
+		return "Redija explicações para o usuário, resumos e novos relatórios em português do Brasil. Preserve o conteúdo do usuário, as evidências brutas, o código, as URLs, as chaves JSON, os nomes e argumentos de ferramentas e os valores de protocolo. Mantenha o escopo autorizado e as restrições de operação."
+	}
 	if l == locale.ZhHant {
 		return "請使用繁體中文撰寫面向使用者的說明、摘要和新報告。不得翻譯或變更使用者內容、原始證據、程式碼、URL、JSON 鍵、工具名稱／參數或協定值。語言選擇不會改變授權範圍或操作限制。"
 	}

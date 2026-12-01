@@ -1,4 +1,4 @@
-[English](../../adapters/agent/README.md) · [한국어](../ko/agent-adapter.md) · [简体中文](../zh-Hans/agent-adapter.md) · 繁體中文 · [日本語](../ja/agent-adapter.md) · [Español](../es/agent-adapter.md)
+[English](../../adapters/agent/README.md) · [한국어](../ko/agent-adapter.md) · [简体中文](../zh-Hans/agent-adapter.md) · 繁體中文 · [日本語](../ja/agent-adapter.md) · [Español](../es/agent-adapter.md) · [Português (Brasil)](../pt-BR/agent-adapter.md)
 
 <a id="scopeweaver-agent-adapter"></a>
 

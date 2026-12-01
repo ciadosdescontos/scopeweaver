@@ -1,6 +1,6 @@
 # Corrección de empaquetado de avisos de licencia v0.2.1
 
-[English](../release-notice-repair.md) · [한국어](../ko/release-notice-repair.md) · [简体中文](../zh-Hans/release-notice-repair.md) · [繁體中文](../zh-Hant/release-notice-repair.md) · [日本語](../ja/release-notice-repair.md) · Español
+[English](../release-notice-repair.md) · [한국어](../ko/release-notice-repair.md) · [简体中文](../zh-Hans/release-notice-repair.md) · [繁體中文](../zh-Hant/release-notice-repair.md) · [日本語](../ja/release-notice-repair.md) · Español · [Português (Brasil)](../pt-BR/release-notice-repair.md)
 
 `repair-release-notices.yml` es una corrección manual y única de la versión v0.2.1
 existente. Añade `THIRD_PARTY_NOTICES.txt` a los cinco ZIP publicados y a la

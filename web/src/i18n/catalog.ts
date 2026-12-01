@@ -11,6 +11,7 @@ import * as es from "./messages/es.ts";
 import * as interfaceMessages from "./messages/interface.ts";
 import * as ja from "./messages/ja.ts";
 import * as providers from "./messages/providers.ts";
+import * as ptBR from "./messages/pt-br.ts";
 import * as settings from "./messages/settings.ts";
 import * as zhHans from "./messages/zh-hans.ts";
 import * as zhHant from "./messages/zh-hant.ts";
@@ -47,6 +48,7 @@ const resources = {
   "zh-Hant": zhHant,
   ja,
   es,
+  "pt-BR": ptBR,
 } satisfies Record<Locale, NamespaceCatalogs>;
 
 export const catalogLocales = Object.keys(resources);

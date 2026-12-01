@@ -4,7 +4,7 @@
 
 由 LLM 驅動的多代理程式自主滲透測試系統（Go 後端 + Next.js 前端）
 
-[English](README.md) · [한국어](README.ko.md) · [简体中文](README.zh-Hans.md) · 繁體中文 · [日本語](README.ja.md) · [Español](README.es.md)
+[English](README.md) · [한국어](README.ko.md) · [简体中文](README.zh-Hans.md) · 繁體中文 · [日本語](README.ja.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md)
 
 </div>
 
@@ -113,7 +113,7 @@ cd scopeweaver
 
 啟動後開啟 **http://localhost:8787**；首次造訪會進入 `/setup`，設定管理員密碼。
 
-> 指令碼提示預設為英文。請將 `SCOPEWEAVER_LANGUAGE`設為 `en`、`ko`、`zh-Hans`、`zh-Hant`、`ja` 或 `es`，例如 `SCOPEWEAVER_LANGUAGE=ko ./install.sh`。`y/n` 等回應及指令與旗標名稱維持不變。
+> 指令碼提示預設為英文。請將 `SCOPEWEAVER_LANGUAGE`設為 `en`、`ko`、`zh-Hans`、`zh-Hant`、`ja`、`es` 或 `pt-BR`，例如 `SCOPEWEAVER_LANGUAGE=ko ./install.sh`。`y/n` 等回應及指令與旗標名稱維持不變。
 
 <a id="option-2-docker-compose-manual"></a>
 

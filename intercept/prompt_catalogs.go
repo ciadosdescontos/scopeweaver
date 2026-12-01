@@ -11,6 +11,9 @@ var translatedPromptFiles embed.FS
 
 func init() {
 	templates := map[string]string{"JudgeContextBoundary": JudgeContextBoundary, "JudgeOutputContract": JudgeOutputContract, "DefaultJudgePrompt": DefaultJudgePrompt}
+	for _, source := range templates {
+		locale.RegisterAll(map[string]map[locale.Lang]string{source: {locale.PtBR: source}})
+	}
 	for _, lang := range []locale.Lang{locale.ZhHans, locale.ZhHant, locale.Ja, locale.Es} {
 		raw, err := translatedPromptFiles.ReadFile("prompt_" + string(lang) + ".json")
 		if err != nil {

@@ -151,7 +151,7 @@ jobs:
         with:
           go-version-file: go.mod
           cache: true
-      - name: Test native six-language Windows launcher
+      - name: Test native seven-language Windows launcher
         run: node e2e/windows-launcher.mjs
       - uses: actions/setup-python@v7
         with:
@@ -211,7 +211,7 @@ jobs:
         run: |
           for script in *.sh; do bash -n "$script"; done
           sh -n start.sh
-      - name: Test six-language script messages and isolated launchers
+      - name: Test seven-language script messages and isolated launchers
         run: node e2e/script-locales.mjs
       - name: Test local installer with isolated fixtures
         run: bash e2e/install-local.sh

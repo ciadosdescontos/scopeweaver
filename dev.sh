@@ -10,6 +10,7 @@ normalize_language() (
     ''|*-|*--*|*' '*|*';'*) printf en; return ;;
     ja|ja-*) printf ja; return ;;
     es|es-*) printf es; return ;;
+    pt|pt-*) printf pt-BR; return ;;
     zh|zh-cn|zh-sg) printf zh-Hans; return ;;
     zh-tw|zh-hk|zh-mo) printf zh-Hant; return ;;
     zh-*)
@@ -28,7 +29,7 @@ normalize_language() (
   esac
 )
 LANG_SEL=$(normalize_language "${SCOPEWEAVER_LANGUAGE:-${ARTEX_LANGUAGE:-en}}")
-# msg EN KO HANS HANT JA ES; no runtime catalog or extra packaging dependency.
+# msg EN KO HANS HANT JA ES PT-BR; no runtime catalog or extra packaging dependency.
 msg() {
   case "$LANG_SEL" in
     ko) printf '%s' "$2" ;;
@@ -36,18 +37,25 @@ msg() {
     zh-Hant) printf '%s' "$4" ;;
     ja) printf '%s' "$5" ;;
     es) printf '%s' "$6" ;;
+    pt-BR) printf '%s' "$7" ;;
     *) printf '%s' "$1" ;;
   esac
 }
 
 cd "$(dirname "$0")"
 
-cleanup() { kill 0 2>/dev/null || true; }
-trap cleanup EXIT INT TERM
+cleanup() {
+  # Forward termination to the development processes without reentering the trap.
+  trap '' TERM
+  kill -TERM 0 2>/dev/null || true
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
 
 go run ./cmd/scopeweaver -addr :8787 -proxy 127.0.0.1:8788 &
 
 ( cd web && npm run dev ) &
 
-echo "[dev] $(msg "Backend :8787 / proxy :8788 / frontend http://localhost:5173 (Ctrl-C to stop)" "백엔드 :8787 / 프록시 :8788 / 프런트엔드 http://localhost:5173 (Ctrl-C로 종료)" "后端 :8787 / 代理 :8788 / 前端 http://localhost:5173（按 Ctrl-C 停止）" "後端 :8787 / Proxy :8788 / 前端 http://localhost:5173（按 Ctrl-C 停止）" "バックエンド :8787 / プロキシ :8788 / フロントエンド http://localhost:5173（Ctrl-C で停止）" "Backend :8787 / proxy :8788 / frontend http://localhost:5173 (Ctrl-C para detener)")"
+echo "[dev] $(msg "Backend :8787 / proxy :8788 / frontend http://localhost:5173 (Ctrl-C to stop)" "백엔드 :8787 / 프록시 :8788 / 프런트엔드 http://localhost:5173 (Ctrl-C로 종료)" "后端 :8787 / 代理 :8788 / 前端 http://localhost:5173（按 Ctrl-C 停止）" "後端 :8787 / Proxy :8788 / 前端 http://localhost:5173（按 Ctrl-C 停止）" "バックエンド :8787 / プロキシ :8788 / フロントエンド http://localhost:5173（Ctrl-C で停止）" "Backend :8787 / proxy :8788 / frontend http://localhost:5173 (Ctrl-C para detener)" "Backend :8787 / proxy :8788 / frontend http://localhost:5173 (Ctrl-C para encerrar)")"
 wait

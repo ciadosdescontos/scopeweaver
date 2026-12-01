@@ -25,8 +25,10 @@ for name in start.sh start.bat config.example.json README.md README.ko.md LICENS
 done
 "$PACKAGE_FIXTURE_PYTHON" - "$repo" "$fixture" <<'PYDOCS'
 import json
+import re
 from pathlib import Path
 import sys
+from urllib.parse import urlsplit
 repo, fixture = map(Path, sys.argv[1:])
 languages = [locale["id"] for locale in json.loads((repo / "locale/definitions.json").read_text())["locales"]]
 # Keep the fixture tied to maintained source guides, without shipping their source trees.
@@ -42,7 +44,13 @@ for language in languages:
         for guide in (repo / "docs/ko").rglob("*.md"):
             documents.add(Path("docs") / language / guide.relative_to(repo / "docs/ko"))
 for document in sorted(documents):
-    assert (repo / document).is_file(), f"Missing maintained document: {document}"
+    source = repo / document
+    assert source.is_file(), f"Missing maintained document: {document}"
+    if document.name.endswith(".pt-BR.md") or document.parts[:2] == ("docs", "pt-BR"):
+        for link in re.findall(r"\]\(([^)]+)\)", source.read_text(encoding="utf-8")):
+            url = urlsplit(link)
+            if not url.scheme and not url.netloc and url.path:
+                assert (source.parent / url.path).is_file(), f"Broken link in {document}: {link}"
     target = fixture / document
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(f"fixture {document.as_posix()}\n")
@@ -85,7 +93,12 @@ SH
 fi
 for language in $(cat "$fixture/languages.txt"); do
   (cd "$fixture" && PATH="$fixture/bin:$PATH" SCOPEWEAVER_LANGUAGE="$language" \
-    SCOPEWEAVER_BUILD_VERSION=v0.2.1 SCOPEWEAVER_SKIP_FRONTEND=1 SCOPEWEAVER_OUTPUT_DIR="dist-$language" bash ./build.sh --release)
+    SCOPEWEAVER_BUILD_VERSION=v0.2.1 SCOPEWEAVER_SKIP_FRONTEND=1 SCOPEWEAVER_OUTPUT_DIR="dist-$language" bash ./build.sh --release) > "$fixture/build-$language.log"
+  cat "$fixture/build-$language.log"
+  if [[ "$language" == pt-BR ]]; then
+    grep -Fq 'Compilando para linux/amd64, versão 0.2.1' "$fixture/build-$language.log"
+    grep -Fq 'Pacote da versão:' "$fixture/build-$language.log"
+  fi
   "$PACKAGE_FIXTURE_PYTHON" - "$fixture/dist-$language" "$repo/THIRD_PARTY_NOTICES.txt" "$fixture/expected-documents.txt" <<'PY'
 import hashlib
 from pathlib import Path

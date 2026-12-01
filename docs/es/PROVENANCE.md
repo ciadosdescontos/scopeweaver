@@ -1,6 +1,6 @@
 # Procedencia y modificaciones de ScopeWeaver
 
-[English](../PROVENANCE.md) · [한국어](../ko/PROVENANCE.md) · [简体中文](../zh-Hans/PROVENANCE.md) · [繁體中文](../zh-Hant/PROVENANCE.md) · [日本語](../ja/PROVENANCE.md) · Español
+[English](../PROVENANCE.md) · [한국어](../ko/PROVENANCE.md) · [简体中文](../zh-Hans/PROVENANCE.md) · [繁體中文](../zh-Hant/PROVENANCE.md) · [日本語](../ja/PROVENANCE.md) · Español · [Português (Brasil)](../pt-BR/PROVENANCE.md)
 
 ScopeWeaver es una obra derivada independiente de [Autumn-27/ARTEX](https://github.com/Autumn-27/ARTEX), basada en el commit `160fe13`. Se mantiene por separado en [cskwork/scopeweaver](https://github.com/cskwork/scopeweaver), sin relación en la red de bifurcaciones de GitHub.
 

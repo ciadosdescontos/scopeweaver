@@ -11,7 +11,7 @@ const landing = path.join(root, "landing");
 const locales = JSON.parse(fs.readFileSync(path.join(root, "locale/definitions.json"))).locales;
 const out = path.resolve(process.env.E2E_OUT || path.join(root, "e2e/e2e-results"), "landing-locales");
 fs.mkdirSync(out, { recursive: true });
-const copied = { en: "Copied", ko: "복사됨", "zh-Hans": "已复制", "zh-Hant": "已複製", ja: "コピーしました", es: "Copiado" };
+const copied = { en: "Copied", ko: "복사됨", "zh-Hans": "已复制", "zh-Hant": "已複製", ja: "コピーしました", es: "Copiado", "pt-BR": "Copiado" };
 const contentTypes = {
   ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript",
   ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".woff2": "font/woff2",
@@ -39,8 +39,9 @@ try {
   await new Promise((resolve, reject) => { server.once("error", reject); server.listen(0, "127.0.0.1", resolve); });
   const base = `http://127.0.0.1:${server.address().port}${mount}`;
   browser = await chromium.launch();
-  for (const [index, { id }] of locales.entries()) for (const width of [1440, 390]) {
-    const context = await browser.newContext({ viewport: { width, height: 900 } });
+  for (const [index, { id }] of locales.entries()) for (const width of id === "pt-BR" ? [1440, 390, 320] : [1440, 390]) {
+    const hasTouch = width < 600;
+    const context = await browser.newContext({ viewport: { width, height: 900 }, hasTouch });
     await context.addInitScript(() => Object.defineProperty(navigator, "clipboard", {
       configurable: true, value: { writeText: async text => { window.__copiedText = text; } },
     }));
@@ -61,7 +62,8 @@ try {
       await page.screenshot({ path: path.join(out, `${id}-${width}-hero.png`) });
 
       const menu = page.locator(".language-menu"), summary = menu.locator("summary");
-      await summary.click();
+      if (hasTouch) await summary.tap();
+      else await summary.click();
       assert.notEqual(await menu.getAttribute("open"), null);
       const names = await menu.locator(".language-options > *").allTextContents();
       assert.deepEqual(names.map(text => text.trim()).sort(), locales.map(locale => locale.nativeName).sort());
@@ -85,8 +87,10 @@ try {
       assert.ok(geometry.options.every(option => option.width >= 44 && option.height >= 44), "language option targets must be at least 44px");
       assert.ok(geometry.options.every(option => option.hit), `language options clipped or covered: ${JSON.stringify(geometry)}`);
       await page.screenshot({ path: path.join(out, `${id}-${width}-menu.png`) });
-      const next = locales[(index + 1) % locales.length].id;
-      await menu.locator(`a[hreflang="${next}"]`).click();
+      const next = id === "pt-BR" ? locales[(index + 1) % locales.length].id : "pt-BR";
+      const nextOption = menu.locator(`a[hreflang="${next}"]`);
+      if (hasTouch) await nextOption.tap();
+      else await nextOption.click();
       await checkNavigation(next);
 
       await page.goto(url, { waitUntil: "networkidle" });
@@ -106,6 +110,10 @@ try {
       await button.scrollIntoViewIfNeeded();
       await button.click();
       await page.waitForFunction(() => typeof window.__copiedText === "string");
+      await page.waitForFunction(label => {
+        const status = document.querySelector('[data-copy-target="#inst-docker"]')?.parentElement?.querySelector('[role="status"]');
+        return status?.textContent.trim() === label && status.getAttribute("aria-live") === "polite";
+      }, copied[id]);
       const command = await page.evaluate(() => window.__copiedText);
       if (id === "en" && width === 1440) englishCommand = command;
       assert.equal(command, englishCommand);

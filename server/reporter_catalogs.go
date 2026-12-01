@@ -11,6 +11,7 @@ import (
 var translatedReporterFiles embed.FS
 
 func init() {
+	locale.RegisterAll(map[string]map[locale.Lang]string{reporterToolCallMessage: {locale.PtBR: reporterToolCallMessage}})
 	for _, lang := range []locale.Lang{locale.ZhHant, locale.Ja, locale.Es} {
 		raw, err := translatedReporterFiles.ReadFile("reporter_" + string(lang) + ".json")
 		if err != nil {

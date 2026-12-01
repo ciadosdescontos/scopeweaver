@@ -4,6 +4,7 @@ import (
 	"archive/zip"
 	"bytes"
 	"context"
+	"encoding/csv"
 	"encoding/json"
 	"fmt"
 	"go/ast"
@@ -13,18 +14,19 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
 	"time"
 	"unicode"
 
+	actool "github.com/Autumn-27/norma/tool"
 	"github.com/cskwork/scopeweaver/agent"
 	"github.com/cskwork/scopeweaver/db"
 	"github.com/cskwork/scopeweaver/internal/dbtest"
 	"github.com/cskwork/scopeweaver/locale"
 	"github.com/cskwork/scopeweaver/traffic"
-	actool "github.com/Autumn-27/norma/tool"
 )
 
 func trafficEvidenceServer(t *testing.T) (*Server, *db.RecordedFinding, func(string, string, string) *httptest.ResponseRecorder) {
@@ -238,6 +240,76 @@ func TestFindingTrafficAPIAndExport(t *testing.T) {
 	if binaries != 3 || !linked {
 		t.Fatalf("missing attachments/links: %d %v", binaries, linked)
 	}
+	t.Run("Brazilian Portuguese export preserves evidence", func(t *testing.T) {
+		csvURL := strings.Replace(exportURL, "format=md-zip", "format=csv", 1)
+		readCSV := func(language string) [][]string {
+			t.Helper()
+			response := req("GET", csvURL+"&lang="+language, "")
+			if response.Code != 200 {
+				t.Fatal(response.Code, response.Body)
+			}
+			rows, err := csv.NewReader(response.Body).ReadAll()
+			if err != nil || len(rows) != 2 {
+				t.Fatalf("%s CSV: %v %v", language, rows, err)
+			}
+			return rows
+		}
+		enCSV, ptCSV := readCSV("en"), readCSV("pt-BR")
+		if !slices.Contains(ptCSV[0], "Quantidade de evidências de tráfego") || !slices.Equal(ptCSV[1], enCSV[1]) || ptCSV[1][0] != strconv.FormatInt(f.FindingID, 10) {
+			t.Fatalf("localized CSV altered stored fields: %v", ptCSV)
+		}
+		mdURL := strings.Replace(exportURL, "format=md-zip", "format=md-single", 1)
+		md := req("GET", mdURL+"&lang=pt-BR", "")
+		if md.Code != 200 || !strings.HasPrefix(md.Body.String(), "# Relatório de achados de segurança") ||
+			!strings.Contains(md.Body.String(), "Evidence API") || !strings.Contains(md.Body.String(), "bound evidence") {
+			t.Fatalf("localized Markdown lost a heading or stored value: %d %s", md.Code, md.Body)
+		}
+		response := req("GET", exportURL+"&lang=pt-BR", "")
+		if response.Code != 200 {
+			t.Fatal(response.Code, response.Body)
+		}
+		ptArchive, err := zip.NewReader(bytes.NewReader(response.Body.Bytes()), int64(response.Body.Len()))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(ptArchive.File) != len(archive.File) {
+			t.Fatal("localized archive changed the number of entries")
+		}
+		translated, attachments := false, 0
+		for _, entry := range ptArchive.File {
+			file, err := entry.Open()
+			if err != nil {
+				t.Fatal(err)
+			}
+			content, err := io.ReadAll(file)
+			file.Close()
+			if err != nil {
+				t.Fatal(err)
+			}
+			if strings.HasSuffix(entry.Name, ".md") {
+				translated = bytes.Contains(content, []byte("## Visão geral")) && bytes.Contains(content, []byte("bound evidence"))
+			} else {
+				original, err := archive.Open(entry.Name)
+				if err != nil {
+					t.Fatal(err)
+				}
+				originalContent, err := io.ReadAll(original)
+				original.Close()
+				if err != nil || !bytes.Equal(content, originalContent) {
+					t.Fatalf("localized archive changed %s: %v", entry.Name, err)
+				}
+			}
+			if strings.HasSuffix(entry.Name, "/response.bin") {
+				attachments++
+				if !bytes.Equal(content, body) {
+					t.Fatal("localized export changed binary evidence")
+				}
+			}
+		}
+		if !translated || attachments != 3 {
+			t.Fatalf("localized report or attachments missing: translated=%v attachments=%d", translated, attachments)
+		}
+	})
 	// Reports can use snapshots with capture stopped and original rows gone.
 	result, err := s.toolGetFindingTraffic().Call(context.Background(), json.RawMessage(fmt.Sprintf(`{"finding_id":"%d"}`, f.FindingID)), nil)
 	if err != nil || !strings.Contains(result.Flatten(), "proof note") {

@@ -1,4 +1,6 @@
 .git
+.specs
+.impeccable/hook.cache.json
 **/node_modules
 web/.next
 web/out
@@ -16,7 +18,9 @@ bench/entrypoint_v2.sh
 bench/seed_v2.sh
 /scopeweaver
 /scopeweaver.exe
-.env
+**/.env
+**/.env.*
+!**/.env.example
 config.json
 jwt.key
 dist
