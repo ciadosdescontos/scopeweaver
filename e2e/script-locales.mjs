@@ -163,6 +163,30 @@ try {
   assert.ok(output.includes('Stopped'));
   console.log('PASS: POSIX supervisor forwards termination and waits for graceful child shutdown');
 
+  executable('dev.sh', text('dev.sh'));
+  mkdirSync(join(fixture, 'web'));
+  executable('bin/go', '#!/bin/sh\nprintf "%s\\n" "$PWD" "$@" > "$FIXTURE/dev-go"\n');
+  executable('bin/npm', '#!/bin/sh\nprintf "%s\\n" "$PWD" "$@" > "$FIXTURE/dev-npm"\n');
+  // The script signals its whole process group during cleanup.
+  const dev = spawn('bash', [join(fixture, 'dev.sh')], {
+    cwd: tmpdir(), env: { ...fixtureEnv, SCOPEWEAVER_LANGUAGE: 'pt-BR' },
+    detached: true, stdio: ['ignore', 'pipe', 'pipe'],
+    signal: AbortSignal.timeout(5000),
+  });
+  let devOutput = '';
+  let devError = '';
+  dev.stdout.on('data', data => { devOutput += data; });
+  dev.stderr.on('data', data => { devError += data; });
+  const result = await new Promise((resolve, reject) => {
+    dev.once('error', reject);
+    dev.once('close', (code, signal) => resolve({ code, signal }));
+  });
+  assert.deepEqual(result, { code: 0, signal: null }, devError);
+  assert.ok(devOutput.includes('[dev] Backend :8787 / proxy :8788 / frontend http://localhost:5173 (Ctrl-C para encerrar)'));
+  assert.deepEqual(contents('dev-go').trim().split('\n'), [fixture, 'run', './cmd/scopeweaver', '-addr', ':8787', '-proxy', '127.0.0.1:8788']);
+  assert.deepEqual(contents('dev-npm').trim().split('\n'), [join(fixture, 'web'), 'run', 'dev']);
+  console.log('PASS [pt-BR] dev launcher prints the Brazilian message and starts both stub commands with original arguments');
+
   const batch = text('start.bat');
   assert.ok(batch.includes('chcp 65001'));
   for (const name of ['missing', 'normal', 'restart', 'failed']) {

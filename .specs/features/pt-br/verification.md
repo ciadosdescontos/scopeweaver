@@ -73,3 +73,24 @@ O teste no Chromium da instância local confirmou Português (Brasil) no topo,
 a ordem dos demais idiomas e a preferência após recarregar. O smoke inclui
 a verificação da primeira opção e do inglês em um navegador sem preferência.
 O relatório bruto gerado em `proofs.md` fica no checkout local.
+
+## Fechamento
+
+- C10 ganhou um teste que salva `pt-BR` pela API, encerra o servidor e inicia
+  outro processo com a mesma base descartável e o padrão `en`. Uma nova
+  sessão autenticada verifica o valor persistido e o cabeçalho da resposta.
+- C16 ganhou um teste do `dev.sh` que verifica a mensagem brasileira, os
+  diretórios e os argumentos recebidos pelos dois comandos simulados. A
+  alteração do tratamento de sinais evita reentrar na rotina de encerramento.
+- C19 ganhou procedimentos em português para instalação, atualização,
+  verificação, configuração de idioma do adaptador e recuperação de avisos de
+  licença. A comparação com a edição espanhola encontrou os mesmos 26 guias
+  no inventário. Os 102 links locais conferidos em 29 arquivos resolvem.
+  As referências operacionais e os registros históricos continuam remetendo
+  ao texto de origem. O inventário e a inspeção de links não demonstram
+  paridade de conteúdo nesses documentos.
+- C14 teve revisão de rótulos comuns da interface, incluindo estados,
+  unidades e ações. A revisão editorial de todos os catálogos segue aberta.
+
+C17 depende do resultado do job nativo no Windows. A publicação da landing
+depende da integração e do GitHub Pages da distribuição correspondente.

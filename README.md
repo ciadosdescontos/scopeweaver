@@ -154,7 +154,8 @@ Once it is up, open **http://localhost:8787** (the first visit lands on `/setup`
 password).
 
 > Script prompts default to English. Set `SCOPEWEAVER_LANGUAGE` to
-> `en`, `ko`, `zh-Hans`, `zh-Hant`, `ja` or `es`, for example `SCOPEWEAVER_LANGUAGE=ko ./install.sh`.
+> `en`, `ko`, `zh-Hans`, `zh-Hant`, `ja`, `es` or `pt-BR`. For Brazilian Portuguese, use
+> `SCOPEWEAVER_LANGUAGE=pt-BR ./install.sh`.
 > Response tokens such as `y/n` and command/flag names remain unchanged.
 
 ### Option 2: Docker Compose (manual)

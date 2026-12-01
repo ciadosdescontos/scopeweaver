@@ -113,7 +113,7 @@ cd scopeweaver
 
 啟動後開啟 **http://localhost:8787**；首次造訪會進入 `/setup`，設定管理員密碼。
 
-> 指令碼提示預設為英文。請將 `SCOPEWEAVER_LANGUAGE`設為 `en`、`ko`、`zh-Hans`、`zh-Hant`、`ja` 或 `es`，例如 `SCOPEWEAVER_LANGUAGE=ko ./install.sh`。`y/n` 等回應及指令與旗標名稱維持不變。
+> 指令碼提示預設為英文。請將 `SCOPEWEAVER_LANGUAGE`設為 `en`、`ko`、`zh-Hans`、`zh-Hant`、`ja`、`es` 或 `pt-BR`，例如 `SCOPEWEAVER_LANGUAGE=ko ./install.sh`。`y/n` 等回應及指令與旗標名稱維持不變。
 
 <a id="option-2-docker-compose-manual"></a>
 

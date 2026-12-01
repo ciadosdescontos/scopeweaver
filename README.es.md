@@ -141,7 +141,7 @@ Una vez iniciado, abre **http://localhost:8787** (la primera visita lleva a `/se
 de administrador).
 
 > Las indicaciones de los scripts usan inglés por defecto. Establece `SCOPEWEAVER_LANGUAGE` en
-> `en`, `ko`, `zh-Hans`, `zh-Hant`, `ja` o `es`, por ejemplo `SCOPEWEAVER_LANGUAGE=ko ./install.sh`.
+> `en`, `ko`, `zh-Hans`, `zh-Hant`, `ja`, `es` o `pt-BR`, por ejemplo `SCOPEWEAVER_LANGUAGE=ko ./install.sh`.
 > Los tokens de respuesta como `y/n` y los nombres de comandos/opciones no cambian.
 
 ### Opción 2: Docker Compose (manual)

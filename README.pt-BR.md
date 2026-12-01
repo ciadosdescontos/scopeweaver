@@ -37,20 +37,98 @@ operacionais dos agentes usam o texto de origem.
 
 ## Instalação e configuração
 
-Escolha uma das distribuições existentes e siga as instruções da
-[instalação](README.md#installation) para a sua plataforma. Prepare um banco
-PostgreSQL antes de iniciar o servidor. Para configurar a conta de administrador
-em uma instalação local, abra `http://localhost:8787/setup` no primeiro acesso.
+O ScopeWeaver requer PostgreSQL. Cada banco e diretório de dados deve ter uma
+única instância ativa. Se já houver uma instalação, faça backup do banco e de
+`data/` antes de substituir a instância.
 
-- [Instalador interativo](README.md#option-1-one-click-install-script-recommended)
-- [Docker Compose](README.md#option-2-docker-compose-manual)
-- [Binário pré-compilado](README.md#option-3-download-a-prebuilt-binary-releases)
-- [Compilação a partir do código-fonte](README.md#option-4-build-a-single-binary-from-source)
+### Instalador interativo
 
-O guia de [provedores de LLM](docs/pt-BR/llm-providers.md) explica a separação
-entre a configuração do aplicativo e as credenciais do provedor. Consulte
-[atualização](README.md#updating) para escolher o procedimento correspondente à
-forma de instalação.
+Em um checkout do fork, execute `SCOPEWEAVER_LANGUAGE=pt-BR ./install.sh`.
+O instalador oferece duas opções.
+
+- **Docker** inicia a aplicação e o PostgreSQL. A senha do banco fica em
+  `.env`. Pressione Enter no campo de senha para gerar uma.
+- **Compilação local** usa um PostgreSQL existente ou inicia o banco com
+  Docker. O instalador grava a conexão em `config.json`, compila o frontend e
+  o servidor e inicia a aplicação.
+
+As respostas `y/n`, os nomes dos comandos e as opções de linha de comando
+mantêm a grafia original.
+
+### Docker Compose
+
+Para montar a imagem a partir do checkout, crie `.env` usando `.env.example`
+como base, caso ainda não exista. Defina `POSTGRES_PASSWORD` nesse arquivo
+antes de iniciar os serviços.
+
+```bash
+docker compose up -d --build
+```
+
+O volume PostgreSQL e os diretórios `data/` e `skills/` persistem entre
+recriações do serviço. Abra `http://localhost:8787/setup` no primeiro acesso
+para definir a senha de administrador.
+
+### Binário pré-compilado
+
+Extraia o arquivo `scopeweaver-<versão>-<sistema>-<arquitetura>.zip` para a sua
+plataforma e prepare o PostgreSQL separadamente. Para uma instalação nova,
+copie `config.example.json` para `config.json` e preencha os campos de
+conexão. Em uma instalação existente, preserve o arquivo e confirme quais
+variáveis de ambiente estão ativas.
+
+Em PowerShell, você pode verificar a conexão com os mesmos dados do
+`config.json` antes de iniciar. Substitua a porta, o usuário e o banco pelos
+valores reais.
+
+```powershell
+Test-NetConnection 127.0.0.1 -Port 5432
+psql -h 127.0.0.1 -p 5432 -U artex -d artex -W -c "SELECT current_database(), current_user, inet_server_port();"
+```
+
+Inicie com `.\start.bat` no Windows ou `./start.sh` no Linux e no macOS.
+O launcher supervisiona o processo e aplica o reinício após atualizações.
+Se aparecer `connection refused`, interrompa com Ctrl+C e confirme que
+o PostgreSQL aceita login no host e na porta configurados. O log de
+inicialização informa qual arquivo de configuração a aplicação usou.
+`SCOPEWEAVER_CONFIG` seleciona outro arquivo e `SCOPEWEAVER_PG_DSN`
+prevalece sobre os campos de conexão. Se uma instalação existente abrir
+`/setup` inesperadamente, confirme a conexão e o nome do banco antes de
+continuar.
+
+### Compilação a partir do código-fonte
+
+Com Node.js e Go nas versões indicadas no repositório, execute a partir da raiz.
+
+```bash
+(cd web && npm ci && npm run build:static)
+mkdir -p server/webui/dist
+rsync -a --delete web/out/ server/webui/dist/
+CGO_ENABLED=0 go build -tags embedui -o scopeweaver ./cmd/scopeweaver
+```
+
+A tag de build `embedui` inclui a interface estática no binário.
+`./build.sh --release` gera os arquivos de distribuição para Linux e macOS
+em amd64/arm64 e Windows em amd64. Os pacotes incluem os avisos de licença.
+
+## Atualização
+
+Revise as mudanças do fork pelo [fluxo de manutenção](CONTRIBUTING.pt-BR.md#manutenção-do-fork)
+e faça backup antes de atualizar. Os procedimentos de atualização reiniciam o
+serviço e podem interromper operações em andamento.
+
+- **Docker Compose do fork.** Com o checkout na revisão desejada, execute
+  `docker compose up -d --build scopeweaver` para recriar o serviço a partir
+  do código dessa revisão.
+- **Instalação local do fork.** Recompile a interface e o binário da revisão
+  desejada e depois reinicie o serviço com o launcher da sua plataforma.
+- **Pacote de release.** Compare a soma do arquivo com o `SHA256SUMS` da
+  mesma release. Pare o processo antes de substituir o executável e preserve
+  `config.json`, `data/` e o banco. O botão de atualização do aplicativo
+  usa as releases do projeto original.
+
+O guia de [provedores de LLM](docs/pt-BR/llm-providers.md) descreve a
+configuração do aplicativo e o armazenamento de credenciais.
 
 ## Documentação
 

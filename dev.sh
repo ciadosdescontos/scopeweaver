@@ -44,8 +44,14 @@ msg() {
 
 cd "$(dirname "$0")"
 
-cleanup() { kill 0 2>/dev/null || true; }
-trap cleanup EXIT INT TERM
+cleanup() {
+  # Forward termination to the development processes without reentering the trap.
+  trap '' TERM
+  kill -TERM 0 2>/dev/null || true
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
 
 go run ./cmd/scopeweaver -addr :8787 -proxy 127.0.0.1:8788 &
 

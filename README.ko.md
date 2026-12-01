@@ -147,7 +147,7 @@ cd scopeweaver
 연결됩니다).
 
 > 스크립트 안내는 기본이 영어입니다. `SCOPEWEAVER_LANGUAGE`에
-> `en`, `ko`, `zh-Hans`, `zh-Hant`, `ja`, `es` 중 하나를 설정하세요. 예:
+> `en`, `ko`, `zh-Hans`, `zh-Hant`, `ja`, `es`, `pt-BR` 중 하나를 설정하세요. 예:
 > `SCOPEWEAVER_LANGUAGE=ko ./install.sh`. `y/n` 같은 응답과 명령·플래그 이름은 그대로 사용합니다.
 
 ### 방법 2: Docker Compose (수동)

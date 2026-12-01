@@ -7,6 +7,7 @@ Run scripts: `node e2e/script-locales.mjs`
 Run installer: `bash e2e/install-local.sh`
 Run adapter: `cd adapters/agent && npm test`
 Run browser: `cd e2e && node smoke.mjs`
+Run restart: `node e2e/settings-locale-restart.mjs`
 Run landing: `node e2e/landing-locales.mjs`
 Run windows: `node e2e/windows-launcher.mjs`
 Run package: `bash e2e/package-notices.sh`
@@ -53,6 +54,7 @@ Proof: run go | --- PASS: TestPortugueseLocaleMiddlewarePrecedenceAndFallback
 **C10** - A API aceita pt-BR com 200, rejeita pt-PT com 400 e preserva o idioma após reinício (AC 10)
 Proof: run go | --- PASS: TestShippedSettingsPersistenceAndValidation
 Proof: run browser | PASS [pt-BR] settings API saves only the canonical language
+Proof: run restart | PASS [pt-BR] server restart preserves the saved language over the environment default
 
 **C11** - A tarefa anterior com pt-BR conserva esse idioma após mudança do padrão do servidor (AC 11)
 Proof: run go | --- PASS: TestPortugueseTaskLocaleRemainsDurable
@@ -76,6 +78,7 @@ Proof: run go | --- PASS: TestShippedSettingsPersistenceAndValidation
 
 **C16** - Os seis scripts distribuem mensagens brasileiras e mantêm argumentos lidos dos fixtures (AC 16)
 Proof: run scripts | PASS: six script helpers
+Proof: run scripts | PASS [pt-BR] dev launcher prints the Brazilian message and starts both stub commands with original arguments
 Proof: run installer | PASS: pt-BR explicit host Ollama selection and existing config preservation
 Proof: run package | PASS: pt-BR: all five archives contain exact notices
 
@@ -135,7 +138,7 @@ Proof: `node tools/validate-landing.mjs`
 
 ## Handoff
 
-- **Settled mid-build:** none
+- **Settled mid-build:** User approved proceeding with the reported closing criteria and requested a final double-check, commit, merge, and cleanup of completed worktrees.
 - **Dispatched:** Verifier at d8620cb, review of the presentation locale and proof coverage, returned
 - **Boundary:** commits locais 6d28a8e, d8620cb, d1ae2aa e 5e20a57 em feat/pt-br. C17 depende de execução nativa no Windows. As referências mais extensas e certas mensagens operacionais ainda usam o texto de origem.
 - **Abandoned:** the approved plan required broader language parity than the Brazilian guides currently provide. The new guides summarize the existing references and operational agent instructions use the source language. Catálogos de apresentação usam tradução assistida pelo OPUS-MT e revisão das telas e mensagens verificadas. The model was used locally and is not a runtime dependency. https://huggingface.co/Helsinki-NLP/opus-mt-tc-big-en-pt
