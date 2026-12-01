@@ -79,6 +79,10 @@ O relatório bruto gerado em `proofs.md` fica no checkout local.
 - C10 ganhou um teste que salva `pt-BR` pela API, encerra o servidor e inicia
   outro processo com a mesma base descartável e o padrão `en`. Uma nova
   sessão autenticada verifica o valor persistido e o cabeçalho da resposta.
+  A verificação independente em `9ac1332` apontou parâmetros que poderiam
+  selecionar outro banco e diferenças no ambiente dos processos. A correção
+  posterior bloqueia os parâmetros e usa a mesma configuração de conexão
+  no cliente PostgreSQL e no servidor.
 - C16 ganhou um teste do `dev.sh` que verifica a mensagem brasileira, os
   diretórios e os argumentos recebidos pelos dois comandos simulados. A
   alteração do tratamento de sinais evita reentrar na rotina de encerramento.
@@ -92,5 +96,7 @@ O relatório bruto gerado em `proofs.md` fica no checkout local.
 - C14 teve revisão de rótulos comuns da interface, incluindo estados,
   unidades e ações. A revisão editorial de todos os catálogos segue aberta.
 
-C17 depende do resultado do job nativo no Windows. A publicação da landing
-depende da integração e do GitHub Pages da distribuição correspondente.
+A etapa nativa de C17 passou no Windows no commit `9ac1332`, no
+[job do PR](https://github.com/ciadosdescontos/scopeweaver/actions/runs/46556891198/job/142334120422).
+A publicação da landing depende da integração e do GitHub Pages da
+distribuição correspondente.

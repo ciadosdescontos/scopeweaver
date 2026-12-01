@@ -1843,7 +1843,7 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   m1367: "Restaure agora: limpe o disjuntor e tente novamente este perfil na próxima chamada",
   m1368: "Sem perfis ainda",
   m1369:
-    "The active profile is always first; others follow descending priority set in each profile. Failed profiles cool down (60s → 5min → 30min) and are skipped, then automatically rejoin. Profiles with insufficient context windows are skipped. Agents and tasks with specified models do not rotate by default.",
+    "O perfil ativo fica sempre em primeiro lugar. Os demais seguem a ordem decrescente de prioridade definida em cada perfil. Perfis com falha saem da rotação durante a espera (60 s → 5 min → 30 min) e voltam automaticamente. Perfis com janela de contexto insuficiente são ignorados. Agentes e tarefas com modelo definido ficam fora da rotação por padrão.",
   m1370: "Modelos {p0} carregados",
   m1371: "Falha ao carregar modelos: {p0}",
   m1372: "Nenhum modelo retornou.",

@@ -11,13 +11,30 @@ import { setTimeout as delay } from "node:timers/promises";
 const dsn = new URL(process.env.SCOPEWEAVER_PG_DSN || process.env.ARTEX_PG_DSN || "");
 assert.ok(["postgres:", "postgresql:"].includes(dsn.protocol), "requires PostgreSQL");
 assert.match(dsn.pathname, /^\/scopeweaver_test_[a-z0-9_]+$/, "requires a disposable database");
+for (const key of ["dbname", "database", "service"]) {
+  assert.ok(!dsn.searchParams.has(key), `database must be selected by the DSN path, not the ${key} option`);
+}
 assert.ok(process.env.SCOPEWEAVER_BINARY, "requires SCOPEWEAVER_BINARY");
 const binary = resolve(process.env.SCOPEWEAVER_BINARY);
 const admin = new URL(dsn);
 admin.pathname = "/postgres";
 const database = `scopeweaver_test_locale_${randomUUID().replaceAll("-", "")}`;
 dsn.pathname = `/${database}`;
+// Use the same connection defaults for psql and the isolated backend.
+const dbEnv = {
+  PATH: process.env.PATH,
+  PGHOST: process.env.PGHOST,
+  PGPORT: process.env.PGPORT,
+  PGUSER: process.env.PGUSER,
+  PGPASSWORD: process.env.PGPASSWORD,
+  PGPASSFILE: process.env.PGPASSFILE,
+  PGSSLMODE: process.env.PGSSLMODE,
+  PGSSLROOTCERT: process.env.PGSSLROOTCERT,
+  PGSSLCERT: process.env.PGSSLCERT,
+  PGSSLKEY: process.env.PGSSLKEY,
+};
 const sql = (statement) => execFileSync("psql", ["-X", "-v", "ON_ERROR_STOP=1", "-d", admin.href, "-c", statement], {
+  env: dbEnv,
   stdio: ["ignore", "ignore", "inherit"],
 });
 
@@ -31,7 +48,7 @@ async function withServer(dir, callback) {
   const child = spawn(join(dir, "scopeweaver"), ["-addr", `127.0.0.1:${port}`, "-proxy", "", "-data", join(dir, "data")], {
     cwd: dir,
     env: {
-      PATH: process.env.PATH,
+      ...dbEnv,
       SCOPEWEAVER_PG_DSN: dsn.href,
       SCOPEWEAVER_LANGUAGE: "en",
       SCOPEWEAVER_SKILL_DIR: join(dir, "skills"),

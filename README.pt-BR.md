@@ -30,8 +30,8 @@ Clientes HTTP seguem a ordem `lang`, `Accept-Language`,
 `scopeweaver_locale` e padrão do servidor. Configurações que aceitam apenas IDs
 canônicos, como o adaptador independente, usam `pt-BR`.
 
-Os rótulos da interface, os instaladores e as mensagens para o operador usam
-português do Brasil. A interface preserva os rascunhos, os registros existentes,
+O catálogo brasileiro abrange a interface, os instaladores e as mensagens para
+o operador. A interface preserva os rascunhos, os registros existentes,
 os nomes de campos e as evidências brutas ao trocar de idioma. As instruções
 operacionais dos agentes usam o texto de origem.
 
